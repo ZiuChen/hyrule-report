@@ -7,7 +7,8 @@ leaves your machine.
 [中文说明](#中文) · [Supported layouts](#supported-save-layouts) · [Data provenance](#data-provenance)
 
 - **Report**: play time, shrines / towers / Divine Beasts / Koroks / places / compendium,
-  the kill board (82 monster types), hearts, stamina, rupees, inventory counts.
+  the kill board (82 monster types, each with its compendium portrait), hearts, stamina,
+  rupees, inventory counts.
 - **Card**: a 4:5 card with a pointer-driven 3D parallax preview, exported to PNG at 2160×2700.
 - **Privacy scan**: tells you what the file reveals about you (device name, user id,
   exact coordinates, the save screenshot, when you last played).
@@ -15,12 +16,15 @@ leaves your machine.
   It never claims a save is edited — one file is never proof.
 - **Compare**: keep reports locally and diff two of them.
 - **i18n**: English, 简体中文, 日本語.
+- **Theme**: Sheikah slate (dark) and Hyrule parchment (light). Follows the system by default,
+  switchable in the header; the exported card uses the same palette.
 
-![home](docs/screenshots/home.jpg)
+![home](docs/screenshots/dark-home.jpg)
 
-| Report | Card (pointer-driven 3D) |
+| Dark | Light |
 |---|---|
-| ![report](docs/screenshots/report.jpg) | ![card](docs/screenshots/card.jpg) |
+| ![report dark](docs/screenshots/dark-report.jpg) | ![report light](docs/screenshots/light-report.jpg) |
+| ![card dark](docs/screenshots/dark-card.jpg) | ![card light](docs/screenshots/light-card.jpg) |
 
 ## Quick start
 

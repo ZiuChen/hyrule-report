@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue"
 import type { CardModel } from "@hyrule-report/card"
-import Ring from "@/components/ui/Ring.vue"
 
 const props = defineProps<{ model: CardModel }>()
 const W = 1080
@@ -47,8 +46,8 @@ function move(e: PointerEvent): void {
   const ny = (e.clientY - r.top) / r.height
   target.mx = nx
   target.my = ny
-  target.ry = (nx - 0.5) * 26
-  target.rx = -(ny - 0.5) * 18
+  target.ry = (nx - 0.5) * 24
+  target.rx = -(ny - 0.5) * 16
   target.active = 1
   window.clearTimeout(idleTimer)
   idleTimer = window.setTimeout(() => { target.active = 0; kick() }, 60)
@@ -85,13 +84,11 @@ onBeforeUnmount(() => {
 
 const scalerStyle = computed(() => ({ transform: "scale(" + scale.value.toFixed(4) + ")" }))
 const cardStyle = computed(() => ({
-  transform: "rotateX(" + cur.rx.toFixed(2) + "deg) rotateY(" + cur.ry.toFixed(2) + "deg)",
-  transformOrigin: "center center"
+  transform: "rotateX(" + cur.rx.toFixed(2) + "deg) rotateY(" + cur.ry.toFixed(2) + "deg)"
 }))
-
 const sheenStyle = computed(() => ({
   background:
-    "radial-gradient(circle at " + (cur.mx * 100).toFixed(1) + "% " + (cur.my * 100).toFixed(1) + "%, rgba(255,255,255,0.16), rgba(255,255,255,0.02) 38%, transparent 62%)"
+    "radial-gradient(circle at " + (cur.mx * 100).toFixed(1) + "% " + (cur.my * 100).toFixed(1) + "%, rgba(255,255,255,0.13), rgba(255,255,255,0.02) 34%, transparent 56%)"
 }))
 
 const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
@@ -101,93 +98,102 @@ const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
   <div ref="stage" class="stage relative w-full" @pointermove="move" @pointerleave="leave" @pointerdown="move">
     <div class="card-shell" :style="{ height: H * scale + 'px' }">
       <div class="card-scaler" :style="scalerStyle">
-      <div class="card3d" :style="cardStyle">
-        <!-- base -->
-        <div class="layer base" :style="layer(0)">
-          <div class="sheen-ring" />
-          <div class="noise" />
-        </div>
-
-        <!-- header -->
-        <div class="layer" :style="layer(28)">
-          <div class="title">{{ model.title }}</div>
-          <div class="subtitle">{{ model.subtitle }}</div>
-          <div class="corner">
-            <div class="corner-dim">{{ model.slotLabel }}</div>
-            <div class="corner-accent">{{ model.versionLabel }}</div>
+        <div class="card3d" :style="cardStyle">
+          <div class="layer base" :style="layer(0)">
+            <svg class="compass" viewBox="0 0 900 900" fill="none">
+              <circle cx="450" cy="450" r="200" stroke="currentColor" stroke-width="1" opacity="0.55" />
+              <circle cx="450" cy="450" r="300" stroke="currentColor" stroke-width="0.8" opacity="0.35" />
+              <circle cx="450" cy="450" r="390" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 6" opacity="0.3" />
+              <g stroke="currentColor" stroke-width="0.8" opacity="0.4">
+                <path v-for="i in 60" :key="i" d="M450 250 L450 300" :transform="'rotate(' + i * 6 + ' 450 450)'" />
+              </g>
+            </svg>
+            <div class="noise" />
           </div>
-        </div>
 
-        <!-- hero -->
-        <div class="layer" :style="layer(48)">
-          <div class="caption">{{ model.playtimeCaption.toUpperCase() }}</div>
-          <div class="playtime">{{ model.playtimeText }}</div>
-          <div v-if="model.hostPlaytimeText" class="host">{{ model.hostPlaytimeCaption }} · {{ model.hostPlaytimeText }}</div>
-        </div>
-
-        <!-- score -->
-        <div class="layer" :style="layer(38)">
-          <div class="score">
-            <div class="score-num">{{ model.score }}</div>
-            <div class="score-cap">{{ model.scoreCaption }}</div>
+          <div class="layer" :style="layer(28)">
+            <div class="title">{{ model.title }}</div>
+            <div class="subtitle">{{ model.subtitle }}</div>
+            <div class="corner">
+              <div class="corner-dim">{{ model.slotLabel }}</div>
+              <div class="corner-accent">{{ model.versionLabel }}</div>
+            </div>
+            <span class="br br-tl" /><span class="br br-tr" /><span class="br br-bl" /><span class="br br-br" />
           </div>
-        </div>
 
-        <!-- rings -->
-        <div class="layer" :style="layer(64)">
-          <div class="rings">
-            <div v-for="r in model.rings" :key="r.id" class="ring-cell">
-              <Ring :pct="r.pct" :size="104" :stroke="9" :color="r.color" />
-              <div class="ring-text">
-                <span class="ring-have">{{ r.have }}</span>
-                <span class="ring-total">/{{ r.total }}</span>
+          <div class="layer" :style="layer(46)">
+            <div class="caption">{{ model.playtimeCaption.toUpperCase() }}</div>
+            <div class="playtime">{{ model.playtimeText }}</div>
+            <div v-if="model.hostPlaytimeText" class="host">{{ model.hostPlaytimeCaption }} · {{ model.hostPlaytimeText }}</div>
+            <div class="hero-rule"><span /></div>
+          </div>
+
+          <div class="layer" :style="layer(36)">
+            <div class="score">
+              <div class="score-num">{{ model.score }}</div>
+              <div class="score-cap">{{ model.scoreCaption }}</div>
+            </div>
+          </div>
+
+          <div class="layer" :style="layer(62)">
+            <div class="rings">
+              <div v-for="r in model.rings" :key="r.id" class="ring-cell">
+                <svg width="86" height="86" viewBox="0 0 86 86" class="ring-svg">
+                  <circle cx="43" cy="43" r="40" fill="none" stroke="var(--color-line-strong)" stroke-width="1" stroke-dasharray="1 4" />
+                  <circle
+                    cx="43" cy="43" r="40" fill="none" :stroke="r.color" stroke-width="6" stroke-linecap="round"
+                    :stroke-dasharray="2 * Math.PI * 40 * r.pct + ' ' + 2 * Math.PI * 40"
+                  />
+                </svg>
+                <div class="ring-text">
+                  <span class="ring-have">{{ r.have }}</span>
+                  <span class="ring-total">/ {{ r.total }}</span>
+                </div>
+                <div class="ring-label">{{ r.label }}</div>
               </div>
-              <div class="ring-label">{{ r.label }}</div>
             </div>
           </div>
-        </div>
 
-        <!-- kills -->
-        <div class="layer" :style="layer(40)">
-          <div class="kills-head">
-            <span class="cap">{{ model.killsCaption.toUpperCase() }}</span>
-            <span class="kills-total">{{ model.killTotalText }}</span>
-          </div>
-          <div v-for="(k, i) in model.kills" :key="k.label + i" class="kill-row" :style="{ top: 748 + i * 62 + 'px' }">
-            <span class="kill-name">{{ k.label }}</span>
-            <span class="kill-track"><span class="kill-fill" :style="{ width: Math.max(4, k.pct * 100) + '%' }" /></span>
-            <span class="kill-n">{{ k.n }}</span>
-          </div>
-        </div>
-
-        <!-- chips -->
-        <div class="layer" :style="layer(34)">
-          <div class="chips">
-            <div v-for="c in model.chips" :key="c.label" class="chip">
-              <div class="chip-label">{{ c.label.toUpperCase() }}</div>
-              <div class="chip-value">{{ c.value }}</div>
+          <div class="layer" :style="layer(40)">
+            <div class="kills-head">
+              <span class="cap">{{ model.killsCaption.toUpperCase() }}</span>
+              <span class="kills-total">{{ model.killTotalText }}</span>
+            </div>
+            <div v-for="(k, i) in model.kills" :key="k.slug" class="kill-row" :style="{ top: 770 + i * 66 + 'px' }">
+              <span class="kill-ico">
+                <img v-if="k.icon" :src="k.icon" alt="" loading="lazy" @error="(e) => ((e.target as HTMLImageElement).style.display = 'none')" />
+                <span v-else class="kill-dot" />
+              </span>
+              <span class="kill-name">{{ k.label }}</span>
+              <span class="kill-track"><span class="kill-fill" :style="{ width: Math.max(4, k.pct * 100) + '%' }" /></span>
+              <span class="kill-n">{{ k.n }}</span>
             </div>
           </div>
-        </div>
 
-        <!-- achievements -->
-        <div class="layer" :style="layer(30)">
-          <div class="ach">
-            <div class="ach-num">{{ model.achievementsUnlocked }} / {{ model.achievementsTotal }}</div>
-            <div class="ach-cap">{{ model.achievementsCaption }}</div>
+          <div class="layer" :style="layer(34)">
+            <div class="chips">
+              <div v-for="c in model.chips" :key="c.label" class="chip">
+                <div class="chip-label">{{ c.label.toUpperCase() }}</div>
+                <div class="chip-value">{{ c.value }}</div>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <!-- footer -->
-        <div class="layer" :style="layer(26)">
-          <div class="foot-line" />
-          <div class="foot-left">{{ model.footer }}</div>
-          <div class="foot-right">{{ model.privacyNote }}</div>
-        </div>
+          <div class="layer" :style="layer(30)">
+            <div class="ach">
+              <div class="ach-num">{{ model.achievementsUnlocked }} / {{ model.achievementsTotal }}</div>
+              <div class="ach-cap">{{ model.achievementsCaption }}</div>
+            </div>
+          </div>
 
-        <!-- sheen -->
-        <div class="layer sheen" :style="{ ...layer(96), ...sheenStyle }" />
-      </div>
+          <div class="layer" :style="layer(26)">
+            <div class="foot-line" />
+            <div class="foot-left">{{ model.footer }}</div>
+            <div class="foot-right">{{ model.privacyNote }}</div>
+          </div>
+
+          <div class="layer sheen" :style="{ ...layer(96), ...sheenStyle }" />
+        </div>
       </div>
     </div>
   </div>
@@ -200,63 +206,74 @@ const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
 .card3d {
   position: absolute; inset: 0;
   transform-style: preserve-3d;
-  border-radius: 28px;
+  border-radius: 18px;
   overflow: hidden;
-  background: linear-gradient(135deg, #08110f 0%, #0a1518 45%, #111a20 100%);
-  box-shadow: 0 40px 90px -30px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.06) inset;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow), 0 0 0 1px var(--color-line) inset;
 }
 .layer { position: absolute; inset: 0; }
-.base { background: radial-gradient(700px 500px at 82% 8%, rgba(127,245,212,0.16), transparent 62%); }
+.base { color: var(--color-gold); }
+.compass { position: absolute; right: -230px; top: -250px; width: 900px; height: 900px; }
 .noise {
   position: absolute; inset: 0; opacity: 0.5;
-  background-image: radial-gradient(rgba(255,255,255,0.08) 0.5px, transparent 0.5px);
-  background-size: 3px 3px; mix-blend-mode: overlay;
+  background-image: radial-gradient(var(--card-grain) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
 }
-.sheen-ring {
-  position: absolute; right: -160px; top: -220px; width: 900px; height: 900px; border-radius: 9999px;
-  background:
-    repeating-radial-gradient(circle at center, rgba(127,245,212,0.10) 0 1px, transparent 1px 92px),
-    radial-gradient(circle at center, rgba(127,245,212,0.08), transparent 70%);
-  mask-image: radial-gradient(circle at center, black 40%, transparent 72%);
-}
-.title { position: absolute; left: 76px; top: 82px; font-family: var(--font-display); font-size: 26px; letter-spacing: 6px; color: #7ff5d4; }
-.subtitle { position: absolute; left: 76px; top: 120px; font-size: 19px; color: rgba(234,246,242,0.55); }
-.corner { position: absolute; right: 76px; top: 80px; text-align: right; font-size: 18px; }
-.corner-dim { color: rgba(234,246,242,0.2); }
-.corner-accent { margin-top: 8px; color: rgba(127,245,212,0.75); font-weight: 600; }
-.caption { position: absolute; left: 76px; top: 200px; font-size: 22px; letter-spacing: 3px; color: rgba(234,246,242,0.55); }
-.playtime { position: absolute; left: 72px; top: 232px; font-family: var(--font-display); font-weight: 700; font-size: 116px; line-height: 1.1; color: #eaf6f2; }
-.host { position: absolute; left: 76px; top: 352px; font-size: 20px; color: rgba(255,212,121,0.8); }
+
+.br { position: absolute; width: 26px; height: 26px; border: 1px solid var(--color-line-strong); }
+.br-tl { top: 30px; left: 30px; border-right: 0; border-bottom: 0; }
+.br-tr { top: 30px; right: 30px; border-left: 0; border-bottom: 0; }
+.br-bl { bottom: 30px; left: 30px; border-right: 0; border-top: 0; }
+.br-br { bottom: 30px; right: 30px; border-left: 0; border-top: 0; }
+
+.title { position: absolute; left: 74px; top: 88px; font-family: var(--font-display); font-size: 25px; letter-spacing: 7px; color: var(--color-gold); }
+.subtitle { position: absolute; left: 74px; top: 122px; font-size: 18px; color: var(--color-dim); }
+.corner { position: absolute; right: 74px; top: 82px; text-align: right; font-size: 17px; }
+.corner-dim { color: var(--color-faint); }
+.corner-accent { margin-top: 8px; color: var(--color-gold); font-weight: 500; }
+.caption { position: absolute; left: 74px; top: 208px; font-family: var(--font-display); font-size: 20px; letter-spacing: 3px; color: var(--color-dim); }
+.playtime { position: absolute; left: 70px; top: 232px; font-family: var(--font-display); font-weight: 700; font-size: 108px; line-height: 1.15; color: var(--color-ink); }
+.host { position: absolute; left: 74px; top: 352px; font-size: 19px; color: var(--color-gold-soft); }
+.hero-rule { position: absolute; left: 74px; right: 74px; top: 418px; height: 1px; background: var(--color-line); }
+.hero-rule span { position: absolute; left: 0; top: -2.5px; width: 5px; height: 5px; transform: rotate(45deg); background: var(--color-gold); }
 .score {
-  position: absolute; right: 76px; top: 170px; width: 190px; height: 150px; border-radius: 22px;
-  background: rgba(255,255,255,0.035); border: 1px solid rgba(127,245,212,0.2);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  position: absolute; right: 74px; top: 168px; width: 186px; height: 146px; border-radius: 12px;
+  background: var(--color-panel); border: 1px solid var(--color-line);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
 }
-.score-num { font-family: var(--font-display); font-weight: 700; font-size: 64px; color: #7ff5d4; }
-.score-cap { font-size: 16px; color: rgba(234,246,242,0.55); }
-.rings { position: absolute; left: 76px; right: 76px; top: 505px; display: grid; grid-template-columns: repeat(6, 1fr); }
+.score-num { font-family: var(--font-display); font-weight: 700; font-size: 60px; color: var(--color-gold); }
+.score-cap { font-size: 15px; color: var(--color-dim); }
+.rings { position: absolute; left: 74px; right: 74px; top: 522px; display: grid; grid-template-columns: repeat(6, 1fr); }
 .ring-cell { position: relative; display: flex; flex-direction: column; align-items: center; }
-.ring-text { position: absolute; top: 30px; display: flex; flex-direction: column; align-items: center; }
-.ring-have { font-family: var(--font-display); font-weight: 700; font-size: 26px; color: #eaf6f2; }
-.ring-total { font-size: 13px; color: rgba(234,246,242,0.55); }
-.ring-label { margin-top: 16px; font-size: 16px; color: rgba(234,246,242,0.72); }
-.kills-head { position: absolute; left: 76px; right: 76px; top: 700px; display: flex; justify-content: space-between; }
-.cap { font-size: 18px; letter-spacing: 3px; color: rgba(234,246,242,0.55); }
-.kills-total { font-size: 18px; font-weight: 600; color: rgba(127,245,212,0.85); }
-.kill-row { position: absolute; left: 76px; right: 76px; display: flex; align-items: center; gap: 16px; }
-.kill-name { width: 264px; font-size: 24px; font-weight: 600; color: #eaf6f2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.kill-track { flex: 1; height: 18px; border-radius: 9px; background: rgba(255,255,255,0.07); overflow: hidden; }
-.kill-fill { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, rgba(127,245,212,0.95), rgba(120,200,255,0.85)); }
-.kill-n { width: 48px; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 26px; color: #7ff5d4; }
-.chips { position: absolute; left: 76px; right: 76px; top: 1060px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.chip { height: 84px; border-radius: 18px; background: rgba(255,255,255,0.035); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-.chip-label { font-size: 14px; letter-spacing: 1px; color: rgba(234,246,242,0.5); }
-.chip-value { font-family: var(--font-display); font-weight: 700; font-size: 28px; color: #eaf6f2; }
+.ring-svg { transform: rotate(-90deg); }
+.ring-text { position: absolute; top: 26px; display: flex; flex-direction: column; align-items: center; }
+.ring-have { font-family: var(--font-display); font-weight: 700; font-size: 23px; color: var(--color-ink); }
+.ring-total { font-size: 12px; color: var(--color-faint); }
+.ring-label { margin-top: 14px; font-size: 15px; color: var(--color-dim); }
+.kills-head { position: absolute; left: 74px; right: 74px; top: 712px; display: flex; justify-content: space-between; }
+.cap { font-family: var(--font-display); font-size: 17px; letter-spacing: 3px; color: var(--color-dim); }
+.kills-total { font-size: 17px; color: var(--color-gold); }
+.kill-row { position: absolute; left: 74px; right: 74px; display: flex; align-items: center; gap: 14px; }
+.kill-ico {
+  width: 42px; height: 42px; border-radius: 9999px; border: 1px solid var(--color-line-strong);
+  display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--color-panel);
+  flex-shrink: 0;
+}
+.kill-ico img { width: 100%; height: 100%; object-fit: cover; padding: 2px; }
+.kill-dot { width: 6px; height: 6px; transform: rotate(45deg); background: var(--color-gold); opacity: 0.7; }
+.kill-name { width: 224px; font-size: 22px; font-weight: 500; color: var(--color-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kill-track { flex: 1; height: 6px; border-radius: 3px; background: var(--color-line); position: relative; overflow: hidden; }
+.kill-fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: linear-gradient(90deg, var(--color-gold), var(--color-gold-soft)); }
+.kill-n { width: 54px; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 24px; color: var(--color-gold); }
+.chips { position: absolute; left: 74px; right: 74px; top: 1082px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.chip { height: 80px; border-radius: 10px; background: var(--color-panel); border: 1px solid var(--color-line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.chip-label { font-size: 13px; letter-spacing: 1px; color: var(--color-faint); }
+.chip-value { font-family: var(--font-display); font-weight: 700; font-size: 27px; color: var(--color-ink); }
 .ach { position: absolute; left: 0; right: 0; top: 1200px; text-align: center; }
-.ach-num { font-family: var(--font-display); font-weight: 700; font-size: 34px; color: #ffd479; }
-.ach-cap { font-size: 15px; color: rgba(234,246,242,0.55); }
-.foot-line { position: absolute; left: 76px; right: 76px; top: 1244px; height: 1px; background: rgba(234,246,242,0.16); }
-.foot-left { position: absolute; left: 76px; top: 1270px; font-size: 15px; color: rgba(234,246,242,0.42); }
-.foot-right { position: absolute; right: 76px; top: 1270px; font-size: 15px; color: rgba(127,245,212,0.55); }
-.sheen { pointer-events: none; mix-blend-mode: screen; }
+.ach-num { font-family: var(--font-display); font-weight: 700; font-size: 32px; color: var(--color-gold); }
+.ach-cap { font-size: 14px; color: var(--color-dim); }
+.foot-line { position: absolute; left: 74px; right: 74px; top: 1272px; height: 1px; background: var(--color-line); }
+.foot-left { position: absolute; left: 74px; top: 1296px; font-size: 14px; color: var(--color-faint); }
+.foot-right { position: absolute; right: 74px; top: 1296px; font-size: 14px; color: var(--color-gold); }
+.sheen { pointer-events: none; opacity: 0.75; }
 </style>

@@ -1,52 +1,166 @@
 @import "tailwindcss";
 
+/*
+  Two palettes, one design language: Sheikah slate (dark) and Hyrule parchment (light).
+  Utilities reference the CSS variables, so flipping data-theme is enough.
+*/
 @theme {
-  --color-ink: #eaf6f2;
-  --color-dim: #94b3ad;
-  --color-faint: #5d7975;
-  --color-accent: #7ff5d4;
-  --color-sky: #78c8ff;
-  --color-gold: #ffd479;
-  --color-danger: #ff8f7a;
-  --color-canvas: #070d0e;
-  --font-display: "SF Pro Display", "Helvetica Neue", "PingFang SC", "Hiragino Sans", Arial, sans-serif;
-  --font-ui: "SF Pro Text", "PingFang SC", "Hiragino Sans", Arial, sans-serif;
+  --color-canvas: #0b0f10;
+  --color-panel: rgba(246, 238, 222, 0.045);
+  --color-panel-strong: rgba(246, 238, 222, 0.07);
+  --color-line: rgba(216, 178, 106, 0.18);
+  --color-line-strong: rgba(216, 178, 106, 0.38);
+  --color-ink: #f2e9d8;
+  --color-dim: #a89d88;
+  --color-faint: #6f665a;
+  --color-gold: #d8b26a;
+  --color-gold-soft: #efcb8b;
+  --color-accent: #79e0d2;
+  --color-sky: #8fb8d8;
+  --color-danger: #e08a6e;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+  --font-ui: "SF Pro Text", "PingFang SC", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
 }
 
-:root { color-scheme: dark; }
+html {
+  color-scheme: dark;
+  /* the shareable card has its own surface, but it follows the theme */
+  --card-bg: linear-gradient(135deg, #080d0e 0%, #0a1214 55%, #101a1c 100%);
+  --card-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.8);
+  --card-grain: rgba(255, 255, 255, 0.10);
+}
 
-html, body, #app { height: 100%; }
+html[data-theme="light"] {
+  color-scheme: light;
+  --card-bg: linear-gradient(135deg, #f8f1e5 0%, #f3e8d5 55%, #ece0cb 100%);
+  --card-shadow: 0 40px 90px -55px rgba(80, 60, 30, 0.45);
+  --card-grain: rgba(60, 40, 20, 0.12);
+  --color-canvas: #f2e9da;
+  --color-panel: rgba(255, 253, 246, 0.72);
+  --color-panel-strong: rgba(255, 253, 246, 0.92);
+  --color-line: rgba(122, 92, 44, 0.22);
+  --color-line-strong: rgba(122, 92, 44, 0.45);
+  --color-ink: #2a2118;
+  --color-dim: #6b5c46;
+  --color-faint: #9a8a72;
+  --color-gold: #8e6b2e;
+  --color-gold-soft: #a9843c;
+  --color-accent: #1c6f65;
+  --color-sky: #35617a;
+  --color-danger: #a8482f;
+}
+
+html, body, #app { min-height: 100%; }
 
 body {
   margin: 0;
-  background:
-    radial-gradient(1200px 700px at 82% -10%, rgba(127,245,212,0.10), transparent 60%),
-    radial-gradient(900px 600px at 10% 110%, rgba(120,200,255,0.08), transparent 60%),
-    #070d0e;
   color: var(--color-ink);
   font-family: var(--font-ui);
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(900px 520px at 78% -8%, color-mix(in oklab, var(--color-gold) 16%, transparent), transparent 62%),
+    radial-gradient(760px 480px at 4% 104%, color-mix(in oklab, var(--color-accent) 12%, transparent), transparent 60%),
+    linear-gradient(180deg, color-mix(in oklab, var(--color-canvas) 88%, #000) 0%, var(--color-canvas) 40%, color-mix(in oklab, var(--color-canvas) 92%, #000) 100%);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: rgba(127,245,212,0.25); }
-
-.panel {
-  background: rgba(255,255,255,0.035);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 20px;
-  backdrop-filter: blur(8px);
+html[data-theme="light"] body {
+  background-image:
+    radial-gradient(900px 520px at 78% -8%, color-mix(in oklab, var(--color-gold) 14%, transparent), transparent 62%),
+    radial-gradient(760px 480px at 4% 104%, color-mix(in oklab, var(--color-accent) 8%, transparent), transparent 60%),
+    linear-gradient(180deg, #f6efe2 0%, var(--color-canvas) 45%, #ece0cc 100%);
 }
 
-.grain::after {
+::selection { background: color-mix(in oklab, var(--color-gold) 32%, transparent); }
+
+/* parchment / slate grain */
+body::before {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.5;
-  background-image: radial-gradient(rgba(255,255,255,0.08) 0.5px, transparent 0.5px);
+  z-index: 0;
+  opacity: 0.35;
+  background-image: radial-gradient(color-mix(in oklab, var(--color-ink) 22%, transparent) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
   mix-blend-mode: overlay;
 }
+
+/* ---------- surfaces ---------- */
+
+.panel {
+  position: relative;
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--color-line-strong);
+  pointer-events: none;
+}
+.ornament::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+.ornament::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-line-strong), transparent);
+}
+
+.label-caps {
+  font-family: var(--font-display);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: var(--color-dim);
+}
+
+.serif { font-family: var(--font-display); }
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.18em;
+  font-size: 0.8rem;
+  color: var(--color-dim);
+}
+.section-title::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--color-gold);
+  opacity: 0.8;
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-line-strong), transparent);
+}
+
+/* drop zone */
+.dropzone {
+  border: 1px dashed var(--color-line-strong);
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--color-gold) 8%, transparent), transparent 70%),
+    var(--color-panel);
+}
+.dropzone:hover { border-color: var(--color-gold); }
+
+/* scrollbar-ish accents */
+option { background: var(--color-canvas); color: var(--color-ink); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }

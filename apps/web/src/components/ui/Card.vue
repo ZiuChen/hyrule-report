@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { cn } from "@/lib/cn"
-const props = defineProps<{ class?: string; glow?: boolean }>()
+const props = defineProps<{ class?: string; glow?: boolean; ornament?: boolean }>()
 </script>
 
 <template>
-  <section :class="cn('panel relative overflow-hidden p-5', props.glow && 'shadow-[0_0_60px_-30px_rgba(127,245,212,0.6)]', props.class)">
+  <section
+    :class="cn('panel p-6', props.ornament !== false && 'ornament', props.glow && 'shadow-[0_18px_60px_-40px_rgba(0,0,0,0.9)]', props.class)"
+  >
     <slot />
   </section>
 </template>

@@ -1,7 +1,7 @@
 import type { Report } from "@hyrule-report/botw"
 
 export interface RingModel { id: string; label: string; have: number; total: number; pct: number; color: string }
-export interface KillModel { label: string; n: number; pct: number }
+export interface KillModel { slug: string; label: string; n: number; pct: number; icon: string | null }
 export interface ChipModel { label: string; value: string }
 
 export interface CardLabels {
@@ -27,6 +27,7 @@ export interface CardLabels {
   ringLocations: string
   ringCompendium: string
   killName: (k: { family: string; element: string | null; rank: string | null }) => string
+  killIcon?: (slug: string) => string | null
 }
 
 export interface CardModel {
@@ -52,7 +53,7 @@ export interface CardModel {
   scoreCaption: string
 }
 
-const RING_COLORS = ["#7ff5d4", "#78c8ff", "#ffd479", "#c39bff", "#ff9f8a", "#8ff0a4"]
+const RING_COLORS = ["#d8b26a", "#79e0d2", "#efcb8b", "#d8b26a", "#79e0d2", "#8fb8d8"]
 
 export function formatDuration(sec: number, locale: string): string {
   const h = Math.floor(sec / 3600)
@@ -83,9 +84,11 @@ export function buildCardModel(report: Report, labels: CardLabels): CardModel {
   const topKills = report.kills.kinds.slice(0, 4)
   const maxKill = topKills.length > 0 ? topKills[0].n : 1
   const kills: KillModel[] = topKills.map((k) => ({
+    slug: k.slug,
     label: labels.killName(k),
     n: k.n,
-    pct: maxKill > 0 ? k.n / maxKill : 0
+    pct: maxKill > 0 ? k.n / maxKill : 0,
+    icon: labels.killIcon ? labels.killIcon(k.slug) : null
   }))
 
   const unlocked = report.achievements.filter((a) => a.unlocked).length

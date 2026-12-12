@@ -6,15 +6,16 @@ import { buildCardModel, renderCard, CARD_WIDTH, CARD_HEIGHT, type CardModel } f
 import type { Report } from "@hyrule-report/botw"
 import { useReportStore } from "@/stores/report"
 import { buildLabels } from "@/lib/cardLabels"
+import { useTheme } from "@/lib/theme"
 import { type AppLocale } from "@/i18n"
 import CardLive from "@/components/CardLive.vue"
 import Button from "@/components/ui/Button.vue"
-import Card from "@/components/ui/Card.vue"
 
 const props = defineProps<{ id: string }>()
 const { t, locale } = useI18n()
 const router = useRouter()
 const store = useReportStore()
+const { resolved } = useTheme()
 const report = ref<Report | null>(null)
 const exporting = ref(false)
 const copied = ref(false)
@@ -29,43 +30,51 @@ const model = computed<CardModel | null>(() => {
   return buildCardModel(report.value, buildLabels(t, locale.value as AppLocale))
 })
 
-function download(): void {
+function loadImage(url: string | null): Promise<HTMLImageElement | null> {
+  if (!url) return Promise.resolve(null)
+  return new Promise((resolve) => {
+    const img = new Image()
+    img.crossOrigin = "anonymous"
+    img.onload = () => resolve(img)
+    img.onerror = () => resolve(null)
+    img.src = url
+  })
+}
+
+async function download(): Promise<void> {
   if (!report.value || !model.value) return
   exporting.value = true
-  const scale = 2
-  const canvas = document.createElement("canvas")
-  canvas.width = CARD_WIDTH * scale
-  canvas.height = CARD_HEIGHT * scale
-  const ctx = canvas.getContext("2d")
-  if (!ctx) { exporting.value = false; return }
-  ctx.scale(scale, scale)
-  renderCard(ctx, model.value)
-  canvas.toBlob((blob) => {
+  try {
+    const scale = 2
+    const canvas = document.createElement("canvas")
+    canvas.width = CARD_WIDTH * scale
+    canvas.height = CARD_HEIGHT * scale
+    const ctx = canvas.getContext("2d")
+    if (!ctx) return
+    const images = await Promise.all(model.value.kills.map((k) => loadImage(k.icon)))
+    ctx.scale(scale, scale)
+    renderCard(ctx, model.value, CARD_WIDTH, CARD_HEIGHT, { theme: resolved.value, images })
+    canvas.toBlob((blob) => {
+      if (!blob) return
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement("a")
+      a.href = url
+      a.download = "hyrule-report-" + report.value!.slot + ".png"
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(url), 2000)
+    }, "image/png")
+  } finally {
     exporting.value = false
-    if (!blob) return
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement("a")
-    a.href = url
-    a.download = "hyrule-report-" + report.value!.slot + ".png"
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(url), 2000)
-  }, "image/png")
+  }
 }
 
 async function copyLink(): Promise<void> {
   if (!report.value) return
   const r = report.value
   const payload = {
-    s: r.slot + 1,
-    p: r.playtimeSec,
-    h: r.player.hearts,
-    k: r.kills.total,
-    sh: r.progress.shrines.have,
-    t: r.progress.towers.have,
-    b: r.progress.beasts.have,
-    ko: r.progress.koroks.have,
-    l: r.progress.locations.have,
-    c: r.progress.compendium.have,
+    s: r.slot + 1, p: r.playtimeSec, h: r.player.hearts, k: r.kills.total,
+    sh: r.progress.shrines.have, t: r.progress.towers.have, b: r.progress.beasts.have,
+    ko: r.progress.koroks.have, l: r.progress.locations.have, c: r.progress.compendium.have,
     v: r.source.versionLabel
   }
   const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
@@ -78,30 +87,30 @@ async function copyLink(): Promise<void> {
 <template>
   <div v-if="!report || !model" class="py-24 text-center text-sm text-faint">{{ t("common.loading") }}</div>
 
-  <div v-else class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-    <div class="min-w-0">
+  <div v-else class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
+    <div class="min-w-0 scroll-mt-24">
       <CardLive :model="model" />
-      <p class="mt-4 text-center text-[11px] tracking-wide text-faint">{{ t("card.hint") }}</p>
+      <p class="serif mt-5 text-center text-[11px] tracking-[0.16em] text-faint">{{ t("card.hint") }}</p>
     </div>
 
     <div class="flex flex-col gap-4">
-      <Card>
-        <h2 class="mb-3 font-display text-sm font-semibold tracking-[0.18em] text-dim">{{ t("card.title").toUpperCase() }}</h2>
+      <div class="panel ornament p-5">
+        <div class="section-title mb-4">{{ t("card.title") }}</div>
         <div class="flex flex-col gap-2">
           <Button :disabled="exporting" @click="download">{{ exporting ? t("card.exporting") : t("card.export") }}</Button>
           <Button variant="outline" @click="copyLink">{{ copied ? t("card.copied") : t("card.share") }}</Button>
           <Button variant="ghost" @click="router.back()">{{ t("common.back") }}</Button>
         </div>
-      </Card>
+      </div>
 
-      <Card>
-        <h3 class="mb-3 font-display text-xs font-semibold tracking-[0.18em] text-faint">{{ t("report.consistency").toUpperCase() }}</h3>
+      <div class="panel ornament p-5">
+        <div class="section-title mb-3">{{ t("report.consistency") }}</div>
         <div class="flex items-baseline gap-2">
-          <span class="font-display text-3xl text-ink">{{ model.score }}</span>
-          <span class="text-xs text-faint">/ 100</span>
+          <span class="serif text-[30px] leading-none text-ink">{{ model.score }}</span>
+          <span class="text-[11px] text-faint">/ 100</span>
         </div>
-        <p class="mt-2 text-[11px] leading-relaxed text-faint">{{ t("consistency.explain") }}</p>
-      </Card>
+        <p class="mt-3 text-[10.5px] leading-relaxed text-faint">{{ t("consistency.explain") }}</p>
+      </div>
     </div>
   </div>
 </template>

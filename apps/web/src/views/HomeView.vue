@@ -8,8 +8,6 @@ import { fromDataTransfer, fromFileList, loadFolder, type PickedFile } from "@/l
 import { useReportStore } from "@/stores/report"
 import { type AppLocale } from "@/i18n"
 import Button from "@/components/ui/Button.vue"
-import Card from "@/components/ui/Card.vue"
-import Badge from "@/components/ui/Badge.vue"
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -58,65 +56,78 @@ function open(id: string): void {
 </script>
 
 <template>
-  <div class="flex flex-col gap-10">
-    <section class="relative overflow-hidden rounded-3xl border border-white/8 bg-white/[0.02] px-6 py-14 grain">
-      <div class="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-accent/10 blur-3xl" />
-      <div class="pointer-events-none absolute -left-20 bottom-0 h-80 w-80 rounded-full bg-sky/10 blur-3xl" />
+  <div class="flex flex-col gap-14">
+    <section class="relative overflow-hidden px-4 pt-10 pb-6">
+      <!-- compass ornament -->
+      <svg class="pointer-events-none absolute left-1/2 top-[-170px] -translate-x-1/2 opacity-[0.10]" width="620" height="620" viewBox="0 0 620 620" fill="none">
+        <circle cx="310" cy="310" r="250" stroke="var(--color-gold)" stroke-width="1" />
+        <circle cx="310" cy="310" r="190" stroke="var(--color-gold)" stroke-width="1" stroke-dasharray="2 6" />
+        <g stroke="var(--color-gold)" stroke-width="1">
+          <path v-for="i in 60" :key="i" :d="'M310 60 L310 ' + (i % 5 === 0 ? 84 : 72)" :transform="'rotate(' + i * 6 + ' 310 310)'" />
+        </g>
+      </svg>
 
-      <div class="relative mx-auto max-w-2xl text-center">
-        <Badge tone="accent" class="mb-6">BOTW · SAVE REPORT</Badge>
-        <h1 class="font-display text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">
+      <div class="relative mx-auto max-w-3xl text-center">
+        <div class="mb-7 flex items-center justify-center gap-4">
+          <span class="h-px w-14 bg-gradient-to-r from-transparent to-line-strong" />
+          <span class="label-caps">Breath of the Wild</span>
+          <span class="h-px w-14 bg-gradient-to-l from-transparent to-line-strong" />
+        </div>
+
+        <h1 class="serif text-[34px] leading-[1.25] tracking-tight text-ink sm:text-[46px]">
           {{ t("home.hero") }}
         </h1>
-        <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-dim">{{ t("home.sub") }}</p>
+        <p class="mx-auto mt-5 max-w-xl text-[13.5px] leading-[1.9] text-dim">{{ t("home.sub") }}</p>
 
         <label
-          class="mt-10 flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border border-dashed px-6 py-12 transition-all"
-          :class="dragging ? 'border-accent bg-accent/10' : 'border-white/15 bg-white/[0.02] hover:border-accent/50 hover:bg-white/[0.04]'"
+          class="dropzone ornament group mt-11 flex cursor-pointer flex-col items-center justify-center gap-3 rounded-[14px] px-6 py-14 transition-colors"
+          :class="dragging ? 'border-gold bg-gold/8' : ''"
           @dragover.prevent="dragging = true"
           @dragleave.prevent="dragging = false"
           @drop.prevent="onDrop"
         >
           <input type="file" class="hidden" webkitdirectory directory multiple @change="onPick" />
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" class="text-accent">
-            <path d="M12 16V4m0 0L7 9m5-5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" class="text-gold">
+            <path d="M12 15V4m0 0L8 8m4-4 4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
           </svg>
-          <span class="text-base font-medium text-ink">{{ loading ? t("home.loading") : t("home.drop") }}</span>
-          <span class="text-xs text-faint">{{ t("home.dropHint") }}</span>
-          <span class="text-[11px] text-faint/70">{{ t("home.single") }}</span>
+          <span class="serif text-[15px] tracking-wide text-ink">{{ loading ? t("home.loading") : t("home.drop") }}</span>
+          <span class="text-[11.5px] text-faint">{{ t("home.dropHint") }}</span>
         </label>
 
-        <p v-if="error" class="mt-4 rounded-xl border border-danger/30 bg-danger/10 px-4 py-2 text-xs text-danger">{{ error }}</p>
+        <p v-if="error" class="mx-auto mt-5 max-w-lg rounded-[8px] border border-danger/40 bg-danger/8 px-4 py-2 text-xs text-danger">{{ error }}</p>
 
-        <p class="mt-6 text-[11px] tracking-wide text-faint">{{ t("home.supported") }}</p>
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10.5px] tracking-[0.12em] text-faint">
+          <span>MacNativeGames</span><span class="text-gold/50">✦</span>
+          <span>Cemu</span><span class="text-gold/50">✦</span>
+          <span>Yuzu</span><span class="text-gold/50">✦</span>
+          <span>Ryujinx</span><span class="text-gold/50">✦</span>
+          <span>iCloud</span>
+        </div>
+        <p class="mt-2 text-[10.5px] text-faint/80">{{ t("home.single") }}</p>
       </div>
     </section>
 
     <section>
-      <div class="mb-4 flex items-baseline justify-between">
-        <h2 class="font-display text-sm font-semibold tracking-[0.18em] text-dim">{{ t("home.history").toUpperCase() }}</h2>
-        <span class="text-[11px] text-faint">{{ t("app.privacy") }}</span>
-      </div>
-      <div v-if="store.history.length === 0" class="panel px-5 py-8 text-center text-sm text-faint">
-        {{ t("home.noHistory") }}
+      <div class="section-title mb-5">{{ t("home.history") }}</div>
+
+      <div v-if="store.history.length === 0" class="panel ornament px-6 py-10 text-center">
+        <p class="serif text-[13px] text-faint">{{ t("home.noHistory") }}</p>
       </div>
       <div v-else class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <button
           v-for="item in store.history"
           :key="item.id"
-          class="panel group flex items-center justify-between p-4 text-left transition-colors hover:border-accent/30 hover:bg-accent/5"
+          class="panel group flex items-center justify-between px-5 py-4 text-left transition-colors hover:border-line-strong hover:bg-panel-strong"
           @click="open(item.id)"
         >
           <div>
-            <div class="font-display text-lg text-ink">{{ formatDuration(item.report.playtimeSec, item.report.locale) }}</div>
-            <div class="mt-1 text-[11px] text-faint">{{ item.report.source.versionLabel }} · {{ item.label }}</div>
+            <div class="serif text-[19px] tracking-wide text-ink">{{ formatDuration(item.report.playtimeSec, item.report.locale) }}</div>
+            <div class="mt-1.5 text-[10.5px] tracking-wide text-faint">{{ item.report.source.versionLabel }} · {{ item.label }}</div>
           </div>
-          <div class="flex items-center gap-3 text-xs text-dim">
-            <span>{{ item.report.progress.shrines.have }} / {{ item.report.progress.shrines.total }}</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-accent opacity-0 transition-opacity group-hover:opacity-100">
-              <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+          <div class="flex items-center gap-3 text-[11px] text-dim">
+            <span class="serif">{{ item.report.progress.shrines.have }}<span class="text-faint">/{{ item.report.progress.shrines.total }}</span></span>
+            <span class="text-gold opacity-0 transition-opacity group-hover:opacity-100">→</span>
           </div>
         </button>
       </div>

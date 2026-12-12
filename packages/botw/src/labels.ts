@@ -6,14 +6,29 @@ function humanise(slug: string): string {
 }
 
 export function familyName(family: string, locale: Locale): string {
-  return localise(ENEMY_FAMILY, family, locale) === family ? humanise(family) : localise(ENEMY_FAMILY, family, locale)
+  const known = localise(ENEMY_FAMILY, family, locale)
+  return known === family ? humanise(family) : known
 }
 
-/** "Enemy_Bokoblin_Junior" -> "Red Bokoblin" / "红波克布林" / "赤ボコブリン" */
+/** Skeletal enemies get their own names in every language, and no rank prefix. */
+const STAL_EN: Record<string, string> = {
+  Bokoblin: "Stalkoblin",
+  Moriblin: "Stalmoblin",
+  Lizalfos: "Stalizalfos"
+}
+
 export function killDisplayName(k: Pick<KillCount, "family" | "element" | "rank">, locale: Locale): string {
+  const family = familyName(k.family, locale)
+
+  if (k.element === "Bone") {
+    if (locale === "en") return STAL_EN[k.family] ?? "Stal" + family.toLowerCase()
+    if (locale === "zh-CN") return "骷髅" + family
+    return "スタル" + family
+  }
+
   const parts: string[] = []
   if (k.element) parts.push(localise(ELEMENT, k.element, locale))
   if (k.rank) parts.push(localise(RANK, k.rank, locale))
-  parts.push(familyName(k.family, locale))
+  parts.push(family)
   return locale === "en" ? parts.join(" ") : parts.join("")
 }

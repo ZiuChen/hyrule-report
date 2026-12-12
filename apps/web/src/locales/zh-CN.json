@@ -36,7 +36,6 @@
     "size": "文件大小",
     "keys": "键数",
     "achievements": "成就",
-    "consistency": "数据一致性",
     "privacy": "隐私扫描",
     "progress": "进度",
     "kills": "击杀榜",
@@ -69,20 +68,6 @@
     "screenshotTruncated": "包含存档截图（文件被截断）",
     "mtime": "能看到最后游玩时间",
     "hostPlaytime": "能看到启动器记录的时长"
-  },
-  "consistency": {
-    "score": "{n} / 100",
-    "clean": "没有发现矛盾",
-    "explain": "只检查这些数字能否同时成立。单份存档不能证明任何事。",
-    "playtime-zero": "时长为 0 却有进度",
-    "shrines-fast": "{hours} 小时内完成 {shrines} 座神庙不可能",
-    "hearts-over": "{hearts} 颗心超过了当前进度能提供的 {ceiling} 颗",
-    "kill-rate": "平均每秒击杀 {rate} 只，不合理",
-    "rich-early": "只去过 {locations} 个地点却有 {rupees} 卢比",
-    "korok-overflow": "{have} 颗呀哈哈超过了全游戏的 {total}",
-    "version-unknown": "存档版本未知",
-    "size-mismatch": "文件大小与版本不匹配",
-    "inventory-empty": "背包为空但物品标记已置位"
   },
   "card": {
     "title": "卡片",

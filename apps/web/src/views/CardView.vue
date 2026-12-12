@@ -78,7 +78,6 @@ async function copyLink(): Promise<void> {
     w: r.progress.weapons.have, k: r.kills.total,
     sh: r.progress.shrines.have, t: r.progress.towers.have, b: r.progress.beasts.have,
     ko: r.progress.koroks.have, l: r.progress.locations.have, c: r.progress.compendium.have,
-    q: r.consistency.score,
     tk: r.kills.kinds.slice(0, 4).map((x) => [x.slug, x.n] as [string, number])
   }
   await navigator.clipboard.writeText(location.origin + location.pathname + "#/s?d=" + encodeShare(payload))
@@ -104,15 +103,6 @@ async function copyLink(): Promise<void> {
           <Button variant="outline" @click="copyLink">{{ copied ? t("card.copied") : t("card.share") }}</Button>
           <Button variant="ghost" @click="router.back()">{{ t("common.back") }}</Button>
         </div>
-      </div>
-
-      <div class="panel ornament p-5">
-        <div class="section-title mb-3">{{ t("report.consistency") }}</div>
-        <div class="flex items-baseline gap-2">
-          <span class="serif text-[30px] leading-none text-ink">{{ model.score }}</span>
-          <span class="text-[11px] text-faint">/ 100</span>
-        </div>
-        <p class="mt-3 text-[10.5px] leading-relaxed text-faint">{{ t("consistency.explain") }}</p>
       </div>
     </div>
   </div>

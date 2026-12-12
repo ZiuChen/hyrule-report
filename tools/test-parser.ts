@@ -34,7 +34,6 @@ const out = {
   kills: { total: report.kills.total, top: report.kills.kinds.slice(0, 5) },
   achievements: report.achievements.filter((a) => a.unlocked).map((a) => a.id),
   privacy: report.privacy.risks.map((r) => r.id + ":" + r.level),
-  consistency: report.consistency,
   slots: report.slots
 }
 console.log(JSON.stringify(out, null, 2))

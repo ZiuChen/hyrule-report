@@ -116,9 +116,6 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
             <Badge tone="gold">{{ t("report.slot") }} {{ report.slot + 1 }}</Badge>
             <Badge>{{ report.source.versionLabel }}</Badge>
             <Badge v-if="report.source.kind !== 'directory'">{{ report.source.kind }}</Badge>
-            <Badge :tone="report.consistency.score >= 90 ? 'accent' : report.consistency.score >= 60 ? 'gold' : 'danger'">
-              {{ t("report.consistency") }} {{ report.consistency.score }}
-            </Badge>
           </div>
           <div class="label-caps mt-6">{{ t("report.playtime") }}</div>
           <div class="serif mt-1 text-[44px] leading-[1.15] tracking-tight text-ink sm:text-[54px]">
@@ -160,9 +157,9 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
       </div>
     </section>
 
-    <div class="grid items-start gap-5 lg:grid-cols-2">
+    <div class="grid items-start gap-5 lg:grid-cols-3">
       <!-- kills -->
-      <section class="panel ornament px-6 py-5">
+      <section class="panel ornament px-6 py-5 lg:col-span-2">
         <div class="section-title mb-1">{{ t("report.kills") }}</div>
         <div class="mb-3 text-right text-[11px] text-gold">{{ t("report.killTotal", { n: report.kills.total }) }}</div>
 
@@ -173,7 +170,7 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
               <img
                 v-if="k.icon"
                 :src="k.icon"
-                class="h-full w-full object-cover p-[2px]"
+                class="h-full w-full scale-[1.3] object-cover"
                 loading="lazy"
                 alt=""
                 @error="(e) => ((e.target as HTMLImageElement).style.display = 'none')"
@@ -189,20 +186,8 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
         </div>
       </section>
 
-      <!-- consistency + privacy -->
+      <!-- privacy -->
       <section class="panel ornament px-6 py-5">
-        <div class="flex items-baseline justify-between">
-          <div class="section-title flex-1">{{ t("report.consistency") }}</div>
-          <span class="serif ml-4 text-[20px] text-ink">{{ t("consistency.score", { n: report.consistency.score }) }}</span>
-        </div>
-        <p v-if="report.consistency.issues.length === 0" class="mt-3 text-[13px] text-accent">{{ t("consistency.clean") }}</p>
-        <ul v-else class="mt-3 flex flex-col gap-2">
-          <li v-for="issue in report.consistency.issues" :key="issue.id" class="flex gap-2 text-[12px] text-gold">
-            <span class="mt-1.5 h-1 w-1 shrink-0 rotate-45 bg-gold" />
-            <span>{{ t("consistency." + issue.id, issue.params ?? {}) }}</span>
-          </li>
-        </ul>
-        <p class="mt-3 text-[10.5px] leading-relaxed text-faint">{{ t("consistency.explain") }}</p>
 
         <div class="mt-6 hairline" />
         <div class="section-title mt-5 mb-3">{{ t("report.privacy") }}</div>

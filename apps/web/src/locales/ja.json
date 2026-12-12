@@ -36,7 +36,6 @@
     "size": "ファイルサイズ",
     "keys": "キー数",
     "achievements": "実績",
-    "consistency": "データ整合性",
     "privacy": "プライバシー診断",
     "progress": "進捗",
     "kills": "討伐ランキング",
@@ -69,20 +68,6 @@
     "screenshotTruncated": "セーブ時のスクリーンショットを含む（破損ファイル）",
     "mtime": "最終プレイ時刻が見えます",
     "hostPlaytime": "ランチャーの記録時間が見えます"
-  },
-  "consistency": {
-    "score": "{n} / 100",
-    "clean": "矛盾は見つかりません",
-    "explain": "数値が同時に成立するかだけを確認します。1つのセーブでは何も証明できません。",
-    "playtime-zero": "プレイ時間が0なのに進行度がある",
-    "shrines-fast": "{hours}時間で試練{shrines}件は不可能",
-    "hearts-over": "ハート{hearts}は現在の進行度が出せる{ceiling}を超えています",
-    "kill-rate": "毎秒{rate}体の討伐は不自然",
-    "rich-early": "{locations}か所しか訪れていないのに{rupees}ルピー",
-    "korok-overflow": "コログ{have}はゲーム内の{total}を超えています",
-    "version-unknown": "不明なセーブバージョン",
-    "size-mismatch": "ファイルサイズがバージョンと一致しません",
-    "inventory-empty": "ポーチが空なのにアイテムフラグが立っています"
   },
   "card": {
     "title": "カード",

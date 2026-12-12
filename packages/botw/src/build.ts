@@ -4,7 +4,6 @@ import {
 } from "@hyrule-report/core"
 import tablesRaw from "./gen/tables.json"
 import { ACHIEVEMENTS, type AchievementInput } from "./achievements.js"
-import { checkConsistency } from "./consistency.js"
 import { scanPrivacy } from "./privacy.js"
 import type {
   BuildOptions, KillCount, Locale, ProgressMetric, Report, SaveFolder, SlotSummary,
@@ -173,18 +172,6 @@ export function buildReport(folder: SaveFolder, opts: BuildOptions = {}): Report
     mtime: slotInput.mtime
   })
 
-  const sizeWarning = save.warnings.some((w) => w.indexOf("unexpected size") >= 0)
-  const consistency = checkConsistency({
-    playtimeSec, heartQuarter: maxHartQuarter, rupees,
-    shrines: progress.shrines,
-    beasts: progress.beasts,
-    koroks: progress.koroks,
-    locations: progress.locations,
-    killsTotal: kills.total,
-    versionKnown: save.versionKnown,
-    sizeWarning,
-    inventoryEmpty: inventory.length === 0 && itemsOwned > 0
-  })
 
   const rings = [progress.shrines, progress.towers, progress.beasts, progress.koroks, progress.locations, progress.compendium]
   const allRingsFull = rings.every((r) => r.total > 0 && r.have >= r.total)
@@ -238,7 +225,6 @@ export function buildReport(folder: SaveFolder, opts: BuildOptions = {}): Report
     kills,
     achievements,
     privacy: { risks: privacy },
-    consistency,
     slots: summaries,
     meta: {
       parsedAt: opts.parsedAt ?? Date.now(),

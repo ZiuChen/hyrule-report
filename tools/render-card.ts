@@ -36,7 +36,6 @@ const labels: CardLabels = {
   kills: locale === "zh-CN" ? "击杀榜" : locale === "ja" ? "討伐ランキング" : "Kill board",
   killTotal: locale === "zh-CN" ? "合计 {n}" : locale === "ja" ? "合計 {n}" : "{n} defeats",
   achievements: locale === "zh-CN" ? "成就" : locale === "ja" ? "実績" : "Achievements",
-  consistency: locale === "zh-CN" ? "数据一致性" : locale === "ja" ? "データ整合性" : "Consistency",
   noUpload: locale === "zh-CN" ? "本地解析 · 零上传" : locale === "ja" ? "ローカル解析 · 送信なし" : "LOCAL · NO UPLOAD",
   slot: locale === "zh-CN" ? "档位" : locale === "ja" ? "スロット" : "Slot",
   footer: "hyrule-report",

@@ -13,7 +13,6 @@ export function buildLabels(t: Composer["t"], locale: AppLocale): CardLabels {
     kills: t("report.kills"),
     killTotal: t("report.killTotal", { n: "{n}" }),
     achievements: t("report.achievements"),
-    consistency: t("report.consistency"),
     noUpload: t("card.local"),
     slot: t("report.slot"),
     footer: "hyrule-report",

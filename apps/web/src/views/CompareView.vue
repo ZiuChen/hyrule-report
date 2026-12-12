@@ -33,8 +33,7 @@ function rows(a: StoredReport, b: StoredReport) {
     { label: t("card.labelTowers"), a: String(a.report.progress.towers.have), b: String(b.report.progress.towers.have) },
     { label: t("card.labelKoroks"), a: String(a.report.progress.koroks.have), b: String(b.report.progress.koroks.have) },
     { label: t("report.kills"), a: String(a.report.kills.total), b: String(b.report.kills.total) },
-    { label: t("report.achievements"), a: String(a.report.achievements.filter((x) => x.unlocked).length), b: String(b.report.achievements.filter((x) => x.unlocked).length) },
-    { label: t("report.consistency"), a: String(a.report.consistency.score), b: String(b.report.consistency.score) }
+    { label: t("report.achievements"), a: String(a.report.achievements.filter((x) => x.unlocked).length), b: String(b.report.achievements.filter((x) => x.unlocked).length) }
   ]
 }
 </script>

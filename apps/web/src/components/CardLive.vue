@@ -128,13 +128,6 @@ const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
             <div class="hero-rule"><span /></div>
           </div>
 
-          <div class="layer" :style="layer(36)">
-            <div class="score">
-              <div class="score-num">{{ model.score }}</div>
-              <div class="score-cap">{{ model.scoreCaption }}</div>
-            </div>
-          </div>
-
           <div class="layer" :style="layer(62)">
             <div class="rings">
               <div v-for="r in model.rings" :key="r.id" class="ring-cell">
@@ -159,7 +152,7 @@ const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
               <span class="cap">{{ model.killsCaption.toUpperCase() }}</span>
               <span class="kills-total">{{ model.killTotalText }}</span>
             </div>
-            <div v-for="(k, i) in model.kills" :key="k.slug" class="kill-row" :style="{ top: 770 + i * 66 + 'px' }">
+            <div v-for="(k, i) in model.kills" :key="k.slug" class="kill-row" :style="{ top: 766 + i * 74 + 'px' }">
               <span class="kill-ico">
                 <img v-if="k.icon" :src="k.icon" alt="" loading="lazy" @error="(e) => ((e.target as HTMLImageElement).style.display = 'none')" />
                 <span v-else class="kill-dot" />
@@ -219,61 +212,56 @@ const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
   background-image: radial-gradient(var(--card-grain) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
 }
-
 .br { position: absolute; width: 26px; height: 26px; border: 1px solid var(--color-line-strong); }
 .br-tl { top: 30px; left: 30px; border-right: 0; border-bottom: 0; }
 .br-tr { top: 30px; right: 30px; border-left: 0; border-bottom: 0; }
 .br-bl { bottom: 30px; left: 30px; border-right: 0; border-top: 0; }
 .br-br { bottom: 30px; right: 30px; border-left: 0; border-top: 0; }
 
-.title { position: absolute; left: 74px; top: 88px; font-family: var(--font-display); font-size: 25px; letter-spacing: 7px; color: var(--color-gold); }
-.subtitle { position: absolute; left: 74px; top: 122px; font-size: 18px; color: var(--color-dim); }
-.corner { position: absolute; right: 74px; top: 82px; text-align: right; font-size: 17px; }
+.title { position: absolute; left: 74px; top: 84px; font-family: var(--font-display); font-size: 30px; letter-spacing: 7px; color: var(--color-gold); }
+.subtitle { position: absolute; left: 74px; top: 124px; font-size: 20px; color: var(--color-dim); }
+.corner { position: absolute; right: 74px; top: 82px; text-align: right; font-size: 19px; }
 .corner-dim { color: var(--color-faint); }
 .corner-accent { margin-top: 8px; color: var(--color-gold); font-weight: 500; }
-.caption { position: absolute; left: 74px; top: 208px; font-family: var(--font-display); font-size: 20px; letter-spacing: 3px; color: var(--color-dim); }
-.playtime { position: absolute; left: 70px; top: 232px; font-family: var(--font-display); font-weight: 700; font-size: 108px; line-height: 1.15; color: var(--color-ink); }
-.host { position: absolute; left: 74px; top: 352px; font-size: 19px; color: var(--color-gold-soft); }
+.caption { position: absolute; left: 74px; top: 206px; font-family: var(--font-display); font-size: 26px; letter-spacing: 3px; color: var(--color-dim); }
+.playtime { position: absolute; left: 70px; top: 234px; font-family: var(--font-display); font-weight: 700; font-size: 112px; line-height: 1.15; color: var(--color-ink); }
+.host { position: absolute; left: 74px; top: 356px; font-size: 21px; color: var(--color-gold-soft); }
 .hero-rule { position: absolute; left: 74px; right: 74px; top: 418px; height: 1px; background: var(--color-line); }
 .hero-rule span { position: absolute; left: 0; top: -2.5px; width: 5px; height: 5px; transform: rotate(45deg); background: var(--color-gold); }
-.score {
-  position: absolute; right: 74px; top: 168px; width: 186px; height: 146px; border-radius: 12px;
-  background: var(--color-panel); border: 1px solid var(--color-line);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-}
-.score-num { font-family: var(--font-display); font-weight: 700; font-size: 60px; color: var(--color-gold); }
-.score-cap { font-size: 15px; color: var(--color-dim); }
+
 .rings { position: absolute; left: 74px; right: 74px; top: 522px; display: grid; grid-template-columns: repeat(6, 1fr); }
 .ring-cell { position: relative; display: flex; flex-direction: column; align-items: center; }
 .ring-svg { transform: rotate(-90deg); }
-.ring-text { position: absolute; top: 26px; display: flex; flex-direction: column; align-items: center; }
-.ring-have { font-family: var(--font-display); font-weight: 700; font-size: 23px; color: var(--color-ink); }
-.ring-total { font-size: 12px; color: var(--color-faint); }
-.ring-label { margin-top: 14px; font-size: 15px; color: var(--color-dim); }
-.kills-head { position: absolute; left: 74px; right: 74px; top: 712px; display: flex; justify-content: space-between; }
-.cap { font-family: var(--font-display); font-size: 17px; letter-spacing: 3px; color: var(--color-dim); }
-.kills-total { font-size: 17px; color: var(--color-gold); }
-.kill-row { position: absolute; left: 74px; right: 74px; display: flex; align-items: center; gap: 14px; }
+.ring-text { position: absolute; top: 24px; display: flex; flex-direction: column; align-items: center; }
+.ring-have { font-family: var(--font-display); font-weight: 700; font-size: 25px; color: var(--color-ink); }
+.ring-total { font-size: 14px; color: var(--color-faint); }
+.ring-label { margin-top: 16px; font-size: 19px; color: var(--color-dim); }
+
+.kills-head { position: absolute; left: 74px; right: 74px; top: 708px; display: flex; justify-content: space-between; }
+.cap { font-family: var(--font-display); font-size: 22px; letter-spacing: 3px; color: var(--color-dim); }
+.kills-total { font-size: 20px; color: var(--color-gold); }
+.kill-row { position: absolute; left: 74px; right: 74px; display: flex; align-items: center; gap: 16px; }
 .kill-ico {
-  width: 42px; height: 42px; border-radius: 9999px; border: 1px solid var(--color-line-strong);
+  width: 60px; height: 60px; border-radius: 9999px; border: 1px solid var(--color-line-strong);
   display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--color-panel);
   flex-shrink: 0;
 }
-.kill-ico img { width: 100%; height: 100%; object-fit: cover; padding: 2px; }
-.kill-dot { width: 6px; height: 6px; transform: rotate(45deg); background: var(--color-gold); opacity: 0.7; }
-.kill-name { width: 224px; font-size: 22px; font-weight: 500; color: var(--color-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kill-ico img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); }
+.kill-dot { width: 8px; height: 8px; transform: rotate(45deg); background: var(--color-gold); opacity: 0.7; }
+.kill-name { width: 230px; font-size: 26px; font-weight: 500; color: var(--color-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kill-track { flex: 1; height: 6px; border-radius: 3px; background: var(--color-line); position: relative; overflow: hidden; }
 .kill-fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: linear-gradient(90deg, var(--color-gold), var(--color-gold-soft)); }
-.kill-n { width: 54px; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 24px; color: var(--color-gold); }
+.kill-n { width: 54px; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--color-gold); }
+
 .chips { position: absolute; left: 74px; right: 74px; top: 1082px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .chip { height: 80px; border-radius: 10px; background: var(--color-panel); border: 1px solid var(--color-line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
-.chip-label { font-size: 13px; letter-spacing: 1px; color: var(--color-faint); }
-.chip-value { font-family: var(--font-display); font-weight: 700; font-size: 27px; color: var(--color-ink); }
-.ach { position: absolute; left: 0; right: 0; top: 1200px; text-align: center; }
-.ach-num { font-family: var(--font-display); font-weight: 700; font-size: 32px; color: var(--color-gold); }
-.ach-cap { font-size: 14px; color: var(--color-dim); }
+.chip-label { font-size: 16px; letter-spacing: 1px; color: var(--color-faint); }
+.chip-value { font-family: var(--font-display); font-weight: 700; font-size: 30px; color: var(--color-ink); }
+.ach { position: absolute; left: 0; right: 0; top: 1198px; text-align: center; }
+.ach-num { font-family: var(--font-display); font-weight: 700; font-size: 36px; color: var(--color-gold); }
+.ach-cap { font-size: 17px; color: var(--color-dim); }
 .foot-line { position: absolute; left: 74px; right: 74px; top: 1272px; height: 1px; background: var(--color-line); }
-.foot-left { position: absolute; left: 74px; top: 1296px; font-size: 14px; color: var(--color-faint); }
-.foot-right { position: absolute; right: 74px; top: 1296px; font-size: 14px; color: var(--color-gold); }
+.foot-left { position: absolute; left: 74px; top: 1294px; font-size: 16px; color: var(--color-faint); }
+.foot-right { position: absolute; right: 74px; top: 1294px; font-size: 16px; color: var(--color-gold); }
 .sheen { pointer-events: none; opacity: 0.75; }
 </style>

@@ -13,8 +13,6 @@ leaves your machine.
 - **Card**: a 4:5 card with a pointer-driven 3D parallax preview, exported to PNG at 2160×2700.
 - **Privacy scan**: tells you what the file reveals about you (device name, user id,
   exact coordinates, the save screenshot, when you last played).
-- **Consistency check**: hard contradictions only (e.g. 120 shrines in under two hours).
-  It never claims a save is edited — one file is never proof.
 - **Compare**: keep reports locally and diff two of them.
 - **i18n**: English, 简体中文, 日本語.
 - **Theme**: Sheikah slate (dark) and Hyrule parchment (light). Follows the system by default,
@@ -106,7 +104,7 @@ Icons are **hot-linked, never bundled**: `cdn.jsdelivr.net/gh/Chalmoro/BotW-Icon
 
 ```
 packages/core   binary reader, CRC-32, version table, value decoding (no DOM)
-packages/botw   tables + report builder + achievements + consistency + privacy
+packages/botw   tables + report builder + achievements + privacy + official names
 packages/card   CardModel + a framework-free canvas renderer (node + browser)
 apps/web        Vue 3 · Vite · Tailwind v4 · shadcn-vue style components · vue-i18n
 tools/          data generation, CLI checks, screenshots
@@ -130,7 +128,6 @@ path on purpose: DOM 3D cannot be screenshotted reliably.
 - 报告：游玩时长、神庙/塔/神兽/呀哈哈/地点/图鉴、击杀榜（82 类魔物）、红心精力卢比、收集数
 - 卡片：4:5，鼠标跟随的 3D 视差预览，导出 2160×2700 PNG
 - 隐私扫描：这个文件会暴露你什么（设备名、用户 ID、精确坐标、存档截图、上次游玩时间）
-- 一致性体检：只报硬矛盾，不下"改档"结论
 - 中文 / English / 日本語
 
 `pnpm install` 后 `pnpm --filter @hyrule-report/web dev`，把存档文件夹拖进页面即可。

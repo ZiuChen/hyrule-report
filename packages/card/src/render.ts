@@ -173,39 +173,39 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
 
   /* header */
   ctx.fillStyle = p.gold
-  ctx.font = serif(600, 25)
+  ctx.font = serif(600, 30)
   ctx.letterSpacing = "7px"
   ctx.fillText(m.title, pad, pad + 22)
   ctx.letterSpacing = "0px"
 
   ctx.fillStyle = p.dim
-  ctx.font = sans(400, 18)
+  ctx.font = sans(400, 20)
   ctx.fillText(m.subtitle, pad, pad + 54)
 
   ctx.textAlign = "right"
   ctx.fillStyle = p.faint
-  ctx.font = sans(400, 17)
+  ctx.font = sans(400, 19)
   ctx.fillText(m.slotLabel, width - pad, pad + 18)
   ctx.fillStyle = p.gold
-  ctx.font = sans(500, 17)
+  ctx.font = sans(500, 19)
   ctx.fillText(m.versionLabel, width - pad, pad + 44)
   ctx.textAlign = "left"
 
   /* hero */
   const heroY = 300
   ctx.fillStyle = p.dim
-  ctx.font = serif(500, 20)
+  ctx.font = serif(500, 26)
   ctx.letterSpacing = "3px"
   ctx.fillText(m.playtimeCaption.toUpperCase(), pad, heroY - 74)
   ctx.letterSpacing = "0px"
 
   ctx.fillStyle = p.ink
-  ctx.font = serif(700, 108)
+  ctx.font = serif(700, 112)
   ctx.fillText(m.playtimeText, pad - 4, heroY + 22)
 
   if (m.hostPlaytimeText) {
     ctx.fillStyle = p.goldSoft
-    ctx.font = sans(400, 19)
+    ctx.font = sans(400, 21)
     ctx.fillText(m.hostPlaytimeCaption + " · " + m.hostPlaytimeText, pad, heroY + 66)
   }
 
@@ -224,25 +224,6 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
   ctx.fillRect(-2.5, -2.5, 5, 5)
   ctx.restore()
 
-  /* score */
-  const bx = width - pad - 186
-  const by = heroY - 132
-  ctx.fillStyle = p.panel
-  roundRect(ctx, bx, by, 186, 146, 12)
-  ctx.fill()
-  ctx.strokeStyle = p.line
-  ctx.lineWidth = 1
-  roundRect(ctx, bx, by, 186, 146, 12)
-  ctx.stroke()
-  ctx.textAlign = "center"
-  ctx.fillStyle = p.gold
-  ctx.font = serif(700, 60)
-  ctx.fillText(String(m.score), bx + 93, by + 86)
-  ctx.fillStyle = p.dim
-  ctx.font = sans(400, 15)
-  ctx.fillText(m.scoreCaption, bx + 93, by + 116)
-  ctx.textAlign = "left"
-
   /* rings */
   const ringY = 566
   const colW = (width - pad * 2) / m.rings.length
@@ -252,13 +233,13 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
     drawRing(ctx, cx, ringY, r, ring.pct, ring.color, p)
     ctx.textAlign = "center"
     ctx.fillStyle = p.ink
-    ctx.font = serif(700, 23)
+    ctx.font = serif(700, 25)
     ctx.fillText(String(ring.have), cx, ringY + 6)
     ctx.fillStyle = p.faint
-    ctx.font = sans(400, 12)
+    ctx.font = sans(400, 14)
     ctx.fillText("/" + String(ring.total), cx, ringY + 25)
     ctx.fillStyle = p.dim
-    ctx.font = sans(400, 15)
+    ctx.font = sans(400, 19)
     ctx.fillText(ring.label, cx, ringY + 74)
   })
   ctx.textAlign = "left"
@@ -267,29 +248,34 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
   if (m.kills.length > 0) {
   const killsTop = 730
   ctx.fillStyle = p.dim
-  ctx.font = serif(500, 17)
+  ctx.font = serif(500, 22)
   ctx.letterSpacing = "3px"
   ctx.fillText(m.killsCaption.toUpperCase(), pad, killsTop)
   ctx.letterSpacing = "0px"
   ctx.textAlign = "right"
   ctx.fillStyle = p.gold
-  ctx.font = sans(500, 17)
+  ctx.font = sans(500, 20)
   ctx.fillText(m.killTotalText, width - pad, killsTop)
   ctx.textAlign = "left"
 
   const rowH = 66
   m.kills.forEach((k, i) => {
     const y = killsTop + 40 + i * rowH
-    const cx = pad + 21
+    const cx = pad + 30
     const cy = y - 4
-    const r = 21
+    const r = 30
     const img = opts.images ? opts.images[i] : null
     if (img) {
+      const w = (img as { width?: number }).width ?? 0
+      const h = (img as { height?: number }).height ?? 0
+      // crop the artwork's white margin instead of showing it inside the circle
+      const insetX = w * 0.12
+      const insetY = h * 0.12
       ctx.save()
       ctx.beginPath()
       ctx.arc(cx, cy, r, 0, Math.PI * 2)
       ctx.clip()
-      ctx.drawImage(img, cx - r, cy - r, r * 2, r * 2)
+      ctx.drawImage(img, insetX, insetY, w - insetX * 2, h - insetY * 2, cx - r, cy - r, r * 2, r * 2)
       ctx.restore()
     } else {
       ctx.fillStyle = p.panel
@@ -303,18 +289,18 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
     ctx.arc(cx, cy, r, 0, Math.PI * 2)
     ctx.stroke()
 
-    const textX = pad + 56
+    const textX = pad + 72
     ctx.fillStyle = p.ink
-    ctx.font = sans(500, 22)
+    ctx.font = sans(500, 26)
     let label = k.label
-    const maxLabel = 224
+    const maxLabel = 210
     while (ctx.measureText(label).width > maxLabel && label.length > 3) {
       label = label.slice(0, -2)
     }
     if (label !== k.label) label = label.trimEnd() + "…"
     ctx.fillText(label, textX, y + 6)
 
-    const barX = pad + 306
+    const barX = pad + 320
     const barW = width - pad - 122 - barX
     ctx.fillStyle = p.line
     roundRect(ctx, barX, y - 6, barW, 6, 3)
@@ -328,7 +314,7 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
 
     ctx.textAlign = "right"
     ctx.fillStyle = p.gold
-    ctx.font = serif(700, 24)
+    ctx.font = serif(700, 28)
     ctx.fillText(String(k.n), width - pad, y + 6)
     ctx.textAlign = "left"
   })
@@ -348,10 +334,10 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
     ctx.stroke()
     ctx.textAlign = "center"
     ctx.fillStyle = p.faint
-    ctx.font = sans(400, 13)
+    ctx.font = sans(400, 16)
     ctx.fillText(chip.label.toUpperCase(), x + chipW / 2, chipY + 30)
     ctx.fillStyle = p.ink
-    ctx.font = serif(700, 27)
+    ctx.font = serif(700, 30)
     ctx.fillText(chip.value, x + chipW / 2, chipY + 62)
     ctx.textAlign = "left"
   })
@@ -360,10 +346,10 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
   const achY = 1226
   ctx.textAlign = "center"
   ctx.fillStyle = p.gold
-  ctx.font = serif(700, 32)
+  ctx.font = serif(700, 36)
   ctx.fillText(m.achievementsUnlocked + " / " + m.achievementsTotal, width / 2 - 120, achY)
   ctx.fillStyle = p.dim
-  ctx.font = sans(400, 14)
+  ctx.font = sans(400, 17)
   ctx.fillText(m.achievementsCaption, width / 2 - 120, achY + 22)
   ctx.textAlign = "left"
 
@@ -375,11 +361,11 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
   ctx.lineTo(width - pad, height - 78)
   ctx.stroke()
   ctx.fillStyle = p.faint
-  ctx.font = sans(400, 14)
+  ctx.font = sans(400, 16)
   ctx.fillText(m.footer, pad, height - 46)
   ctx.textAlign = "right"
   ctx.fillStyle = p.gold
-  ctx.font = sans(400, 14)
+  ctx.font = sans(400, 16)
   ctx.fillText(m.privacyNote, width - pad, height - 46)
   ctx.textAlign = "left"
 }

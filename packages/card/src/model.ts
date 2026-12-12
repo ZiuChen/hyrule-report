@@ -12,7 +12,6 @@ export interface CardLabels {
   kills: string
   killTotal: string
   achievements: string
-  consistency: string
   noUpload: string
   slot: string
   footer: string
@@ -49,8 +48,6 @@ export interface CardModel {
   chips: ChipModel[]
   footer: string
   privacyNote: string
-  score: number
-  scoreCaption: string
 }
 
 const RING_COLORS = ["#d8b26a", "#79e0d2", "#efcb8b", "#d8b26a", "#79e0d2", "#8fb8d8"]
@@ -118,7 +115,5 @@ export function buildCardModel(report: Report, labels: CardLabels): CardModel {
     chips,
     footer: labels.footer,
     privacyNote: labels.noUpload,
-    score: report.consistency.score,
-    scoreCaption: labels.consistency
   }
 }

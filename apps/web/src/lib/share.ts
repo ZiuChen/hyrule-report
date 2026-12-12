@@ -17,7 +17,6 @@ export interface SharePayload {
   ko: number
   l: number
   c: number
-  q: number
   /** top kills: [slug, count] */
   tk?: [string, number][]
 }
@@ -105,8 +104,6 @@ export function modelFromShare(p: SharePayload, labels: CardLabels, locale: stri
       { label: labels.chipWeapons, value: String(p.w) }
     ],
     footer: labels.footer,
-    privacyNote: labels.noUpload,
-    score: p.q,
-    scoreCaption: labels.consistency
+    privacyNote: labels.noUpload
   }
 }

@@ -44,12 +44,6 @@ export interface PrivacyRisk {
   params?: Record<string, string | number>
 }
 
-export interface ConsistencyIssue {
-  id: string
-  severity: 1 | 2 | 3
-  params?: Record<string, string | number>
-}
-
 export interface Achievement { id: string; unlocked: boolean; progress: number }
 
 export interface Report {
@@ -96,7 +90,6 @@ export interface Report {
   kills: { total: number; kinds: KillCount[] }
   achievements: Achievement[]
   privacy: { risks: PrivacyRisk[] }
-  consistency: { score: number; issues: ConsistencyIssue[] }
   slots: SlotSummary[]
   meta: { parsedAt: number; toolVersion: string; tablesBuiltAt: string }
 }

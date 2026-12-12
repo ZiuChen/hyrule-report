@@ -36,7 +36,6 @@
     "size": "File size",
     "keys": "Keys",
     "achievements": "Achievements",
-    "consistency": "Data consistency",
     "privacy": "Privacy scan",
     "progress": "Progress",
     "kills": "Kill board",
@@ -69,20 +68,6 @@
     "screenshotTruncated": "Save screenshot included (truncated file)",
     "mtime": "Last played time is visible",
     "hostPlaytime": "Launcher play time is visible"
-  },
-  "consistency": {
-    "score": "{n} / 100",
-    "clean": "No contradictions found",
-    "explain": "Only checks whether the numbers can be true at the same time. A single save is never proof of anything.",
-    "playtime-zero": "Play time is 0 but progress is not",
-    "shrines-fast": "{shrines} shrines in {hours}h is impossible",
-    "hearts-over": "{hearts} hearts exceeds the {ceiling} this progress can provide",
-    "kill-rate": "A kill rate of {rate} per second is implausible",
-    "rich-early": "{rupees} rupees after visiting only {locations} places",
-    "korok-overflow": "{have} koroks exceeds the {total} in the game",
-    "version-unknown": "Unknown save version",
-    "size-mismatch": "File size does not match this version",
-    "inventory-empty": "Inventory is empty but item flags are set"
   },
   "card": {
     "title": "Card",

@@ -226,7 +226,7 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
           <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-[2px] border border-line" />{{ t("report.shrineUntouched") }} {{ report.shrineStates.filter((s) => s === 0).length }}</span>
         </div>
       </div>
-      <div class="mt-5 grid gap-1" style="grid-template-columns: repeat(20, minmax(0, 1fr))">
+      <div class="mt-5 grid gap-1.5" style="grid-template-columns: repeat(auto-fill, minmax(16px, 1fr))">
         <span
           v-for="(state, i) in report.shrineStates"
           :key="i"

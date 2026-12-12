@@ -29,6 +29,8 @@ export function hasOfficialNames(kind?: NameKind): boolean {
 export function officialName(kind: NameKind, key: string, locale: Locale): string | null {
   const entry = names[kind][key]
   if (!entry) return null
+  // Japanese entries with ruby annotations are dropped by the extractor, so fall
+  // back to English rather than showing an internal id.
   const value = entry[locale] ?? entry.en
   return value && value.length > 0 ? value : null
 }

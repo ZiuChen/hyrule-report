@@ -1,11 +1,4592 @@
 {
-  "meta": {
-    "source": "none",
-    "generatedAt": null,
-    "note": "Official display names, filled by tools/build-names.mjs. Empty means we fall back to derived names."
+ "meta": {
+  "source": "botw_names_3lang.json",
+  "generatedAt": "2026-12-12T10:58:04.685Z",
+  "note": "Official display names taken from the game's message files. Names only, no descriptions."
+ },
+ "enemy": {
+  "AirOctarock": {
+   "en": "Sky Octorok",
+   "zh-CN": "天空八爪怪",
+   "ja": "空オクタ"
   },
-  "enemy": {},
-  "shrine": {},
-  "compendium": {},
-  "armor": {}
+  "Assassin_Junior": {
+   "en": "Yiga Footsoldier",
+   "zh-CN": "依盖队 成员",
+   "ja": "イーガ"
+  },
+  "Assassin_Middle": {
+   "en": "Yiga Blademaster",
+   "zh-CN": "依盖队 干部",
+   "ja": "イーガ"
+  },
+  "Assassin_Senior": {
+   "en": "Master Kohga",
+   "zh-CN": "可盖大人",
+   "ja": "コーガ"
+  },
+  "Bokoblin_Bone_Junior": {
+   "en": "Stalkoblin",
+   "zh-CN": "骷髅波克布林",
+   "ja": "スタルボコブリン"
+  },
+  "Bokoblin_Dark": {
+   "en": "Silver Bokoblin",
+   "zh-CN": "白银波克布林"
+  },
+  "Bokoblin_Gold": {
+   "en": "Golden Bokoblin",
+   "zh-CN": "黄金波克布林"
+  },
+  "Bokoblin_Junior": {
+   "en": "Bokoblin",
+   "zh-CN": "波克布林",
+   "ja": "ボコブリン"
+  },
+  "Bokoblin_Middle": {
+   "en": "Blue Bokoblin",
+   "zh-CN": "蓝色波克布林"
+  },
+  "Bokoblin_Senior": {
+   "en": "Black Bokoblin",
+   "zh-CN": "黑色波克布林"
+  },
+  "Chuchu_Electric_Junior": {
+   "en": "Electric Chuchu",
+   "zh-CN": "电丘丘",
+   "ja": "エレキチュチュ"
+  },
+  "Chuchu_Fire_Junior": {
+   "en": "Fire Chuchu",
+   "zh-CN": "火丘丘",
+   "ja": "ファイアチュチュ"
+  },
+  "Chuchu_Ice_Junior": {
+   "en": "Ice Chuchu",
+   "zh-CN": "冰丘丘",
+   "ja": "アイスチュチュ"
+  },
+  "Chuchu_Junior": {
+   "en": "Chuchu",
+   "zh-CN": "丘丘",
+   "ja": "チュチュ"
+  },
+  "GanonBeast": {
+   "en": "Dark Beast Ganon",
+   "zh-CN": "魔兽 盖侬"
+  },
+  "GanonGrudge": {
+   "en": "Cursed Bokoblin",
+   "zh-CN": "厄咒波克布林",
+   "ja": "カースボコブリン"
+  },
+  "GanonGrudge_01": {
+   "en": "Cursed Moblin",
+   "zh-CN": "厄咒莫力布林",
+   "ja": "カースモリブリン"
+  },
+  "GanonGrudge_02": {
+   "en": "Cursed Lizalfos",
+   "zh-CN": "厄咒蜥蜴战士",
+   "ja": "カースリザルフォス"
+  },
+  "Giant_Bone": {
+   "en": "Stalnox",
+   "zh-CN": "骷髅西诺克斯",
+   "ja": "スタルヒノックス"
+  },
+  "Giant_Junior": {
+   "en": "Hinox",
+   "zh-CN": "西诺克斯",
+   "ja": "ヒノックス"
+  },
+  "Giant_Middle": {
+   "en": "Blue Hinox",
+   "zh-CN": "蓝色西诺克斯"
+  },
+  "Giant_Senior": {
+   "en": "Black Hinox",
+   "zh-CN": "黑色西诺克斯"
+  },
+  "Golem_Fire": {
+   "en": "Igneo Talus",
+   "zh-CN": "熔岩巨人",
+   "ja": "マグロック"
+  },
+  "Golem_Fire_R": {
+   "en": "Igneo Talus Titan",
+   "zh-CN": "超级熔岩巨人",
+   "ja": "メガマグロック"
+  },
+  "Golem_Ice": {
+   "en": "Frost Talus",
+   "zh-CN": "冰岩巨人",
+   "ja": "ガチロック"
+  },
+  "Golem_Junior": {
+   "en": "Stone Talus",
+   "zh-CN": "岩石巨人",
+   "ja": "イワロック"
+  },
+  "Golem_Little": {
+   "en": "Stone Pebblit",
+   "zh-CN": "岩石人",
+   "ja": "イシロック"
+  },
+  "Golem_Little_Fire": {
+   "en": "Igneo Pebblit",
+   "zh-CN": "熔岩人",
+   "ja": "マクロック"
+  },
+  "Golem_Little_Ice": {
+   "en": "Frost Pebblit",
+   "zh-CN": "冰岩人",
+   "ja": "カチロック"
+  },
+  "Golem_Middle": {
+   "en": "Stone Talus (Luminous)",
+   "zh-CN": "岩石巨人（夜光）",
+   "ja": "イワロック(夜光)"
+  },
+  "Golem_Senior": {
+   "en": "Stone Talus (Rare)",
+   "zh-CN": "岩石巨人（稀有）",
+   "ja": "イワロック(希少)"
+  },
+  "Guardian_A": {
+   "en": "Guardian Stalker",
+   "zh-CN": "守护者（步行型）",
+   "ja": "ガーディアン（"
+  },
+  "Guardian_A_Fixed_Moss": {
+   "en": "Decayed Guardian",
+   "zh-CN": "腐蚀守护者"
+  },
+  "Guardian_B": {
+   "en": "Guardian Turret",
+   "zh-CN": "守护者（炮台型）",
+   "ja": "ガーディアン（"
+  },
+  "Guardian_C": {
+   "en": "Guardian Skywatcher",
+   "zh-CN": "守护者（飞行型）",
+   "ja": "ガーディアン（"
+  },
+  "Guardian_Mini_Baby": {
+   "en": "Guardian Scout I",
+   "zh-CN": "小型守护者"
+  },
+  "Guardian_Mini_Junior": {
+   "en": "Guardian Scout II",
+   "zh-CN": "小型守护者（初阶）"
+  },
+  "Guardian_Mini_Middle": {
+   "en": "Guardian Scout III",
+   "zh-CN": "小型守护者（高阶）"
+  },
+  "Guardian_Mini_Senior": {
+   "en": "Guardian Scout IV",
+   "zh-CN": "小型守护者（终阶）"
+  },
+  "Keese": {
+   "en": "Keese",
+   "zh-CN": "蝙蝠",
+   "ja": "キース"
+  },
+  "Keese_Electric": {
+   "en": "Electric Keese",
+   "zh-CN": "电蝙蝠",
+   "ja": "エレキース"
+  },
+  "Keese_Fire": {
+   "en": "Fire Keese",
+   "zh-CN": "火蝙蝠",
+   "ja": "ファイアキース"
+  },
+  "Keese_Ice": {
+   "en": "Ice Keese",
+   "zh-CN": "冰蝙蝠",
+   "ja": "アイスキース"
+  },
+  "Lizalfos_Bone_Junior": {
+   "en": "Stalizalfos",
+   "zh-CN": "骷髅蜥蜴战士",
+   "ja": "スタルリザルフォス"
+  },
+  "Lizalfos_Dark": {
+   "en": "Silver Lizalfos",
+   "zh-CN": "白银蜥蜴战士"
+  },
+  "Lizalfos_Electric": {
+   "en": "Electric Lizalfos",
+   "zh-CN": "电麻蜥蜴战士",
+   "ja": "シビレリザルフォス"
+  },
+  "Lizalfos_Fire": {
+   "en": "Fire-Breath Lizalfos",
+   "zh-CN": "喷火蜥蜴战士"
+  },
+  "Lizalfos_Gold": {
+   "en": "Golden Lizalfos",
+   "zh-CN": "黄金蜥蜴战士"
+  },
+  "Lizalfos_Ice": {
+   "en": "Ice-Breath Lizalfos",
+   "zh-CN": "吐雹蜥蜴战士"
+  },
+  "Lizalfos_Junior": {
+   "en": "Lizalfos",
+   "zh-CN": "蜥蜴战士",
+   "ja": "リザルフォス"
+  },
+  "Lizalfos_Middle": {
+   "en": "Blue Lizalfos",
+   "zh-CN": "蓝色蜥蜴战士"
+  },
+  "Lizalfos_Senior": {
+   "en": "Black Lizalfos",
+   "zh-CN": "黑色蜥蜴战士"
+  },
+  "Lynel_Dark": {
+   "en": "Silver Lynel",
+   "zh-CN": "白银莱尼尔"
+  },
+  "Lynel_Gold": {
+   "en": "Golden Lynel",
+   "zh-CN": "黄金莱尼尔"
+  },
+  "Lynel_Junior": {
+   "en": "Lynel",
+   "zh-CN": "莱尼尔",
+   "ja": "ライネル"
+  },
+  "Lynel_Middle": {
+   "en": "Blue-Maned Lynel",
+   "zh-CN": "蓝鬃莱尼尔",
+   "ja": "青髪のライネル"
+  },
+  "Lynel_Senior": {
+   "en": "White-Maned Lynel",
+   "zh-CN": "白鬃莱尼尔"
+  },
+  "Moriblin_Bone_Junior": {
+   "en": "Stalmoblin",
+   "zh-CN": "骷髅莫力布林",
+   "ja": "スタルモリブリン"
+  },
+  "Moriblin_Dark": {
+   "en": "Silver Moblin",
+   "zh-CN": "白银莫力布林",
+   "ja": "白銀モリブリン"
+  },
+  "Moriblin_Gold": {
+   "en": "Golden Moblin",
+   "zh-CN": "黄金莫力布林"
+  },
+  "Moriblin_Junior": {
+   "en": "Moblin",
+   "zh-CN": "莫力布林",
+   "ja": "モリブリン"
+  },
+  "Moriblin_Middle": {
+   "en": "Blue Moblin",
+   "zh-CN": "蓝色莫力布林"
+  },
+  "Moriblin_Senior": {
+   "en": "Black Moblin",
+   "zh-CN": "黑色莫力布林"
+  },
+  "Octarock": {
+   "en": "Water Octorok",
+   "zh-CN": "水八爪怪"
+  },
+  "Octarock_Desert": {
+   "en": "Treasure Octorok",
+   "zh-CN": "宝八爪怪"
+  },
+  "Octarock_Forest": {
+   "en": "Forest Octorok",
+   "zh-CN": "森八爪怪"
+  },
+  "Octarock_Snow": {
+   "en": "Snow Octorok",
+   "zh-CN": "雪八爪怪"
+  },
+  "Octarock_Stone": {
+   "en": "Rock Octorok",
+   "zh-CN": "岩八爪怪"
+  },
+  "Sandworm": {
+   "en": "Molduga",
+   "zh-CN": "莫尔德拉吉克",
+   "ja": "モルドラジーク"
+  },
+  "SandwormR": {
+   "en": "Molduking",
+   "zh-CN": "王拉吉克",
+   "ja": "キングラジーク"
+  },
+  "SiteBoss_Bow": {
+   "en": "Windblight Ganon",
+   "zh-CN": "风咒盖侬"
+  },
+  "SiteBoss_Lsword": {
+   "en": "Fireblight Ganon",
+   "zh-CN": "火咒盖侬"
+  },
+  "SiteBoss_Spear": {
+   "en": "Waterblight Ganon",
+   "zh-CN": "水咒盖侬"
+  },
+  "SiteBoss_Sword": {
+   "en": "Thunderblight Ganon",
+   "zh-CN": "雷咒盖侬"
+  },
+  "Wizzrobe_Electric": {
+   "en": "Electric Wizzrobe",
+   "zh-CN": "电击长袍魔法师",
+   "ja": "エレキウィズローブ"
+  },
+  "Wizzrobe_Electric_Senior": {
+   "en": "Thunder Wizzrobe",
+   "zh-CN": "雷电长袍魔法师",
+   "ja": "ボルトウィズローブ"
+  },
+  "Wizzrobe_Fire": {
+   "en": "Fire Wizzrobe",
+   "zh-CN": "火焰长袍魔法师",
+   "ja": "ファイアウィズローブ"
+  },
+  "Wizzrobe_Fire_Senior": {
+   "en": "Meteo Wizzrobe",
+   "zh-CN": "陨石长袍魔法师",
+   "ja": "メテオウィズローブ"
+  },
+  "Wizzrobe_Ice": {
+   "en": "Ice Wizzrobe",
+   "zh-CN": "冰雪长袍魔法师",
+   "ja": "アイスウィズローブ"
+  },
+  "Wizzrobe_Ice_Senior": {
+   "en": "Blizzrobe",
+   "zh-CN": "冰冻长袍魔法师",
+   "ja": "フリーズウィズローブ"
+  }
+ },
+ "shrine": {
+  "Dungeon000": {
+   "en": "Tah Muhl Shrine",
+   "zh-CN": "塔·姆尔神庙",
+   "ja": "タ・ムールの祠"
+  },
+  "Dungeon001": {
+   "en": "Jee Noh Shrine",
+   "zh-CN": "吉诺·耀神庙",
+   "ja": "ジノ・ヨーの祠"
+  },
+  "Dungeon002": {
+   "en": "Sah Dahaj Shrine",
+   "zh-CN": "萨·达究神庙",
+   "ja": "サ・ダージュの祠"
+  },
+  "Dungeon003": {
+   "en": "Hawa Koth Shrine",
+   "zh-CN": "哈瓦·卡伊神庙",
+   "ja": "ハワ・カイの祠"
+  },
+  "Dungeon004": {
+   "en": "Zalta Wa Shrine",
+   "zh-CN": "基瓦·扎塔斯神庙",
+   "ja": "キワ・ザタスの祠"
+  },
+  "Dungeon005": {
+   "en": "Ne'ez Yohma Shrine",
+   "zh-CN": "奈兹·耀玛神庙",
+   "ja": "ネヅ・ヨマの祠"
+  },
+  "Dungeon006": {
+   "en": "Yah Rin Shrine",
+   "zh-CN": "亚奥·玛耀神庙",
+   "ja": "ヤオ・マーヨの祠"
+  },
+  "Dungeon007": {
+   "en": "Bosh Kala Shrine",
+   "zh-CN": "瓦希·辽科神庙",
+   "ja": "ヴァシ・リャコの祠"
+  },
+  "Dungeon008": {
+   "en": "Bareeda Naag Shrine",
+   "zh-CN": "沃力达·诺神庙",
+   "ja": "ヴォリダ・ノの祠"
+  },
+  "Dungeon009": {
+   "en": "Owa Daim Shrine",
+   "zh-CN": "瓦·摩达伊神庙",
+   "ja": "ワ・モダイの祠"
+  },
+  "Dungeon010": {
+   "en": "Kay Noh Shrine",
+   "zh-CN": "克·诺伊神庙",
+   "ja": "ケー・ノイの祠"
+  },
+  "Dungeon011": {
+   "en": "Monya Toma Shrine",
+   "zh-CN": "蒙亚·托玛神庙",
+   "ja": "モンヤ・トマの祠"
+  },
+  "Dungeon012": {
+   "en": "Voo Lota Shrine",
+   "zh-CN": "乌塔·多神庙",
+   "ja": "ウータ・ドの祠"
+  },
+  "Dungeon013": {
+   "en": "Katosa Aug Shrine",
+   "zh-CN": "卡茨·托萨神庙",
+   "ja": "カツ・トサの祠"
+  },
+  "Dungeon014": {
+   "en": "Kam Urog Shrine",
+   "zh-CN": "卡姆·尤奥神庙",
+   "ja": "カム・ユオの祠"
+  },
+  "Dungeon015": {
+   "en": "Toto Sah Shrine",
+   "zh-CN": "托托·伊萨神庙",
+   "ja": "トト・イサの祠"
+  },
+  "Dungeon016": {
+   "en": "Rucco Maag Shrine",
+   "zh-CN": "鲁克·玛神庙",
+   "ja": "ルッコ・マの祠"
+  },
+  "Dungeon017": {
+   "en": "Shee Vaneer Shrine",
+   "zh-CN": "希贝·尼罗神庙",
+   "ja": "シベ・ニーロの祠"
+  },
+  "Dungeon018": {
+   "en": "Rok Uwog Shrine",
+   "zh-CN": "拉·库阿神庙",
+   "ja": "ラー・クアの祠"
+  },
+  "Dungeon019": {
+   "en": "Dow Na'eh Shrine",
+   "zh-CN": "达乌·纳艾神庙",
+   "ja": "ダウ・ナエの祠"
+  },
+  "Dungeon020": {
+   "en": "Sheem Dagoze Shrine",
+   "zh-CN": "希·达哥兹神庙",
+   "ja": "シ・ダゴズの祠"
+  },
+  "Dungeon021": {
+   "en": "Toh Yahsa Shrine",
+   "zh-CN": "托·雅萨神庙",
+   "ja": "トー・ヤッサの祠"
+  },
+  "Dungeon022": {
+   "en": "Keo Ruug Shrine",
+   "zh-CN": "基耀·乌神庙",
+   "ja": "キヨ・ウーの祠"
+  },
+  "Dungeon023": {
+   "en": "Sheh Rata Shrine",
+   "zh-CN": "协莫·拉塔神庙",
+   "ja": "シェモ・ラタの祠"
+  },
+  "Dungeon024": {
+   "en": "Mezza Lo Shrine",
+   "zh-CN": "米兹·耀神庙",
+   "ja": "ミーズー・ヨの祠"
+  },
+  "Dungeon025": {
+   "en": "Kayra Mah Shrine",
+   "zh-CN": "克哈·拉玛神庙",
+   "ja": "ケハ・ラマの祠"
+  },
+  "Dungeon026": {
+   "en": "Shae Mo'sah Shrine",
+   "zh-CN": "希摩·依托塞神庙",
+   "ja": "シモ・イトセの祠"
+  },
+  "Dungeon027": {
+   "en": "Rota Ooh Shrine",
+   "zh-CN": "鲁耀·塔乌神庙",
+   "ja": "ルヨ・タウの祠"
+  },
+  "Dungeon028": {
+   "en": "Shora Hah Shrine",
+   "zh-CN": "晓拉·哈神庙",
+   "ja": "ショラ・ハの祠"
+  },
+  "Dungeon029": {
+   "en": "Hila Rao Shrine",
+   "zh-CN": "席罗·席拉神庙",
+   "ja": "ヒロ・ヒラの祠"
+  },
+  "Dungeon030": {
+   "en": "Joloo Nah Shrine",
+   "zh-CN": "究尼·希神庙",
+   "ja": "ジュニ・シの祠"
+  },
+  "Dungeon031": {
+   "en": "Mo'a Keet Shrine",
+   "zh-CN": "摩阿·基希托神庙",
+   "ja": "モア・キシトの祠"
+  },
+  "Dungeon032": {
+   "en": "Dako Tah Shrine",
+   "zh-CN": "达科·塔瓦神庙",
+   "ja": "ダコ・タワの祠"
+  },
+  "Dungeon033": {
+   "en": "Daka Tuss Shrine",
+   "zh-CN": "达塔·库斯神庙",
+   "ja": "ダタ・クスの祠"
+  },
+  "Dungeon034": {
+   "en": "Kah Yah Shrine",
+   "zh-CN": "玛·卡亚神庙",
+   "ja": "マ・カヤの祠"
+  },
+  "Dungeon035": {
+   "en": "Akh Va'quot Shrine",
+   "zh-CN": "阿科·瓦塔神庙",
+   "ja": "アコ・ヴァータの祠"
+  },
+  "Dungeon036": {
+   "en": "Sho Dantu Shrine",
+   "zh-CN": "希·基托神庙",
+   "ja": "シ・ジトの祠"
+  },
+  "Dungeon037": {
+   "en": "Shae Loya Shrine",
+   "zh-CN": "夏奥·耀神庙",
+   "ja": "シャオ・ヨの祠"
+  },
+  "Dungeon038": {
+   "en": "Oman Au Shrine",
+   "zh-CN": "玛·奥努神庙",
+   "ja": "マ・オーヌの祠"
+  },
+  "Dungeon039": {
+   "en": "Myahm Agana Shrine",
+   "zh-CN": "米亚马·迦纳神庙",
+   "ja": "ミャマ・ガナの祠"
+  },
+  "Dungeon040": {
+   "en": "Kaam Ya'tak Shrine",
+   "zh-CN": "亚卡·玛塔神庙",
+   "ja": "ヤカー・マタの祠"
+  },
+  "Dungeon041": {
+   "en": "Ja Baij Shrine",
+   "zh-CN": "加·巴希夫神庙",
+   "ja": "ジャ・バシフの祠"
+  },
+  "Dungeon042": {
+   "en": "Rin Oyaa Shrine",
+   "zh-CN": "利·摩纳神庙",
+   "ja": "リ・モナの祠"
+  },
+  "Dungeon043": {
+   "en": "Kuh Takkar Shrine",
+   "zh-CN": "库伊·塔卡神庙",
+   "ja": "クイ・タッカの祠"
+  },
+  "Dungeon044": {
+   "en": "Shee Venath Shrine",
+   "zh-CN": "希贝·尼亚斯神庙",
+   "ja": "シベ・ニャスの祠"
+  },
+  "Dungeon045": {
+   "en": "Ha Dahamar Shrine",
+   "zh-CN": "哈尤·达玛神庙",
+   "ja": "ハユ・ダマの祠"
+  },
+  "Dungeon046": {
+   "en": "Shada Naw Shrine",
+   "zh-CN": "夏达·阿达神庙",
+   "ja": "シャダ・アダの祠"
+  },
+  "Dungeon047": {
+   "en": "Ree Dahee Shrine",
+   "zh-CN": "利·达席神庙",
+   "ja": "リ・ダヒの祠"
+  },
+  "Dungeon048": {
+   "en": "Ze Kasho Shrine",
+   "zh-CN": "吉兹·卡夫伊神庙",
+   "ja": "ジズ・カフィの祠"
+  },
+  "Dungeon049": {
+   "en": "Kaya Wan Shrine",
+   "zh-CN": "卡亚·米瓦神庙",
+   "ja": "カヤ・ミワの祠"
+  },
+  "Dungeon050": {
+   "en": "Shai Utoh Shrine",
+   "zh-CN": "塞伊·乌托神庙",
+   "ja": "サイ・ウートの祠"
+  },
+  "Dungeon051": {
+   "en": "Maka Rah Shrine",
+   "zh-CN": "卡玛·拉席神庙",
+   "ja": "カマ・ラヒの祠"
+  },
+  "Dungeon052": {
+   "en": "Gee Ha'rah Shrine",
+   "zh-CN": "诺基·米席神庙",
+   "ja": "ノッキ・ミヒの祠"
+  },
+  "Dungeon053": {
+   "en": "Sha Warvo Shrine",
+   "zh-CN": "夏·塔瓦神庙",
+   "ja": "シャ・タワの祠"
+  },
+  "Dungeon054": {
+   "en": "Ka'o Makagh Shrine",
+   "zh-CN": "卡奥·玛卡神庙",
+   "ja": "カオ・マカの祠"
+  },
+  "Dungeon055": {
+   "en": "Dunba Taag Shrine",
+   "zh-CN": "多恩巴·塔神庙",
+   "ja": "ドゥンバ・タの祠"
+  },
+  "Dungeon056": {
+   "en": "Mirro Shaz Shrine",
+   "zh-CN": "米罗·茨席神庙",
+   "ja": "ミーロ・ツヒの祠"
+  },
+  "Dungeon057": {
+   "en": "Wahgo Katta Shrine",
+   "zh-CN": "瓦哥·卡塔神庙",
+   "ja": "ワゴ・カタの祠"
+  },
+  "Dungeon058": {
+   "en": "Mogg Latan Shrine",
+   "zh-CN": "摩·拉塔尼阿神庙",
+   "ja": "モ・ラタニアの祠"
+  },
+  "Dungeon059": {
+   "en": "Kah Okeo Shrine",
+   "zh-CN": "卡·奥裘神庙",
+   "ja": "カ・オキョの祠"
+  },
+  "Dungeon060": {
+   "en": "Daqo Chisay Shrine",
+   "zh-CN": "古科·齐塞神庙",
+   "ja": "グコ・チセの祠"
+  },
+  "Dungeon061": {
+   "en": "Shoda Sah Shrine",
+   "zh-CN": "晓达·萨神庙",
+   "ja": "ショダ・サーの祠"
+  },
+  "Dungeon062": {
+   "en": "Sha Gehma Shrine",
+   "zh-CN": "夏·格玛神庙",
+   "ja": "シャ・ゲマの祠"
+  },
+  "Dungeon063": {
+   "en": "Kema Zoos Shrine",
+   "zh-CN": "基玛·兹斯神庙",
+   "ja": "キマ・ズースの祠"
+  },
+  "Dungeon064": {
+   "en": "Daqa Koh Shrine",
+   "zh-CN": "达卡·卡神庙",
+   "ja": "ダカ・カの祠"
+  },
+  "Dungeon065": {
+   "en": "Keh Namut Shrine",
+   "zh-CN": "图米·恩科神庙",
+   "ja": "トゥミ・ンケの祠"
+  },
+  "Dungeon066": {
+   "en": "Kah Mael Shrine",
+   "zh-CN": "卡·姆神庙",
+   "ja": "カ・ムーの祠"
+  },
+  "Dungeon067": {
+   "en": "Qua Raym Shrine",
+   "zh-CN": "丘·拉姆席神庙",
+   "ja": "キュ・ラムヒの祠"
+  },
+  "Dungeon068": {
+   "en": "Ya Naga Shrine",
+   "zh-CN": "亚·纳迦神庙",
+   "ja": "ヤ・ナーガの祠"
+  },
+  "Dungeon069": {
+   "en": "Ishto Soh Shrine",
+   "zh-CN": "伊奥·索奥神庙",
+   "ja": "イオ・ソオの祠"
+  },
+  "Dungeon070": {
+   "en": "Soh Kofi Shrine",
+   "zh-CN": "萨奥·科席神庙",
+   "ja": "サオ・コヒの祠"
+  },
+  "Dungeon071": {
+   "en": "Pumaag Nitae Shrine",
+   "zh-CN": "普玛·尼特神庙",
+   "ja": "プマ・ニットの祠"
+  },
+  "Dungeon072": {
+   "en": "Dah Kaso Shrine",
+   "zh-CN": "达·卡索神庙",
+   "ja": "ダ・カソーの祠"
+  },
+  "Dungeon073": {
+   "en": "Katah Chuki Shrine",
+   "zh-CN": "卡塔·丘基神庙",
+   "ja": "カタ・チュキの祠"
+  },
+  "Dungeon074": {
+   "en": "Noya Neha Shrine",
+   "zh-CN": "尼阿·奈阿神庙",
+   "ja": "ニア・ネアの祠"
+  },
+  "Dungeon075": {
+   "en": "Dah Hesho Shrine",
+   "zh-CN": "达席·希诺神庙",
+   "ja": "ダヒ・シーノの祠"
+  },
+  "Dungeon076": {
+   "en": "Sasa Kai Shrine",
+   "zh-CN": "萨萨·卡伊神庙",
+   "ja": "ササ・カイの祠"
+  },
+  "Dungeon077": {
+   "en": "Ke'nai Shakah Shrine",
+   "zh-CN": "科尼·希卡神庙",
+   "ja": "ケニィ・シカの祠"
+  },
+  "Dungeon078": {
+   "en": "Mijah Rokee Shrine",
+   "zh-CN": "米达·罗基神庙",
+   "ja": "ミッダ・ロキの祠"
+  },
+  "Dungeon079": {
+   "en": "Namika Ozz Shrine",
+   "zh-CN": "纳米卡·奥兹神庙",
+   "ja": "ナミカ・オズの祠"
+  },
+  "Dungeon080": {
+   "en": "Shoqa Tatone Shrine",
+   "zh-CN": "希·塔塔恩科神庙",
+   "ja": "シ・タタンケの祠"
+  },
+  "Dungeon081": {
+   "en": "Muwo Jeem Shrine",
+   "zh-CN": "姆奥·吉姆神庙",
+   "ja": "ムオ・ジームの祠"
+  },
+  "Dungeon082": {
+   "en": "Chaas Qeta Shrine",
+   "zh-CN": "洽斯·科塔神庙",
+   "ja": "チャス・ケタの祠"
+  },
+  "Dungeon083": {
+   "en": "Tena Ko'sah Shrine",
+   "zh-CN": "提纳·裘扎神庙",
+   "ja": "ティナ・キョザの祠"
+  },
+  "Dungeon084": {
+   "en": "Tutsuwa Nima Shrine",
+   "zh-CN": "茨茨阿·尼玛神庙",
+   "ja": "ツツア・ニマの祠"
+  },
+  "Dungeon085": {
+   "en": "Kema Kosassa Shrine",
+   "zh-CN": "基玛·科萨萨神庙",
+   "ja": "キマ・コササの祠"
+  },
+  "Dungeon086": {
+   "en": "Goma Asaagh Shrine",
+   "zh-CN": "迦奥玛·阿萨神庙",
+   "ja": "ガオマ・アサの祠"
+  },
+  "Dungeon087": {
+   "en": "Mozo Shenno Shrine",
+   "zh-CN": "妙斯·希诺神庙",
+   "ja": "ミョス・シノの祠"
+  },
+  "Dungeon088": {
+   "en": "Hia Miu Shrine",
+   "zh-CN": "席亚·米乌神庙",
+   "ja": "ヒャ・ミウの祠"
+  },
+  "Dungeon089": {
+   "en": "Saas Ko'sah Shrine",
+   "zh-CN": "萨斯·科萨神庙",
+   "ja": "サス・コサの祠"
+  },
+  "Dungeon090": {
+   "en": "Suma Sahma Shrine",
+   "zh-CN": "斯玛·萨玛神庙",
+   "ja": "スマ・サマの祠"
+  },
+  "Dungeon091": {
+   "en": "Gorae Torr Shrine",
+   "zh-CN": "古·阿齐托神庙",
+   "ja": "グ・アチトーの祠"
+  },
+  "Dungeon092": {
+   "en": "Maag No'rah Shrine",
+   "zh-CN": "玛·诺拉神庙",
+   "ja": "マ・ノラの祠"
+  },
+  "Dungeon093": {
+   "en": "Raqa Zunzo Shrine",
+   "zh-CN": "拉丘·乌罗神庙",
+   "ja": "ラキュ・ウロの祠"
+  },
+  "Dungeon094": {
+   "en": "Tho Kayu Shrine",
+   "zh-CN": "托·卡尤神庙",
+   "ja": "ト・カユーの祠"
+  },
+  "Dungeon095": {
+   "en": "Kuhn Sidajj Shrine",
+   "zh-CN": "库恩·希达吉神庙",
+   "ja": "クン・シダジの祠"
+  },
+  "Dungeon096": {
+   "en": "Qukah Nata Shrine",
+   "zh-CN": "丘卡·纳塔神庙",
+   "ja": "キュカ・ナタの祠"
+  },
+  "Dungeon097": {
+   "en": "Korgu Chideh Shrine",
+   "zh-CN": "库古·齐德神庙",
+   "ja": "クグ・チデの祠"
+  },
+  "Dungeon098": {
+   "en": "Daag Chokah Shrine",
+   "zh-CN": "达·乔卡席神庙",
+   "ja": "ダ・チョカヒの祠"
+  },
+  "Dungeon099": {
+   "en": "Ta'loh Naeg Shrine",
+   "zh-CN": "塔罗·尼席神庙",
+   "ja": "タロ・ニヒの祠"
+  },
+  "Dungeon100": {
+   "en": "Keeha Yoog Shrine",
+   "zh-CN": "基哈·乌神庙",
+   "ja": "キハ・ウの祠"
+  },
+  "Dungeon101": {
+   "en": "Dagah Keek Shrine",
+   "zh-CN": "达·基基神庙",
+   "ja": "ダ・キキーの祠"
+  },
+  "Dungeon102": {
+   "en": "Zuna Kai Shrine",
+   "zh-CN": "兹纳·卡伊神庙",
+   "ja": "ヅナ・カイの祠"
+  },
+  "Dungeon103": {
+   "en": "Dila Maag Shrine",
+   "zh-CN": "迪拉·玛神庙",
+   "ja": "ディラ・マの祠"
+  },
+  "Dungeon104": {
+   "en": "Lanno Kooh Shrine",
+   "zh-CN": "拉诺·库席神庙",
+   "ja": "ラノ・クヒーの祠"
+  },
+  "Dungeon105": {
+   "en": "Tu Ka'loh Shrine",
+   "zh-CN": "图·卡罗神庙",
+   "ja": "トゥ・カロの祠"
+  },
+  "Dungeon106": {
+   "en": "Maag Halan Shrine",
+   "zh-CN": "玛姆·拉诺神庙",
+   "ja": "マーム・ラノの祠"
+  },
+  "Dungeon107": {
+   "en": "Misae Suma Shrine",
+   "zh-CN": "密·苏神庙",
+   "ja": "ミィ・スゥの祠"
+  },
+  "Dungeon108": {
+   "en": "Ketoh Wawai Shrine",
+   "zh-CN": "基托·瓦瓦伊神庙",
+   "ja": "キト・ワワイの祠"
+  },
+  "Dungeon109": {
+   "en": "Ritaag Zumo Shrine",
+   "zh-CN": "利塔·兹摩神庙",
+   "ja": "リター・ズモの祠"
+  },
+  "Dungeon110": {
+   "en": "Korsh O'hu Shrine",
+   "zh-CN": "裘希·奥神庙",
+   "ja": "キョシ・オーの祠"
+  },
+  "Dungeon111": {
+   "en": "Tawa Jinn Shrine",
+   "zh-CN": "塔瓦·吉努神庙",
+   "ja": "タワ・ジヌの祠"
+  },
+  "Dungeon112": {
+   "en": "Lakna Rokee Shrine",
+   "zh-CN": "拉纳·罗基神庙",
+   "ja": "ラーナ・ロキの祠"
+  },
+  "Dungeon113": {
+   "en": "Shae Katha Shrine",
+   "zh-CN": "希·库乔夫神庙",
+   "ja": "シ・クチョフの祠"
+  },
+  "Dungeon114": {
+   "en": "Shai Yota Shrine",
+   "zh-CN": "希·尤塔神庙",
+   "ja": "シ・ヨタの祠"
+  },
+  "Dungeon115": {
+   "en": "Rona Kachta Shrine",
+   "zh-CN": "罗纳·卡塔神庙",
+   "ja": "ロナ・カータの祠"
+  },
+  "Dungeon116": {
+   "en": "Qaza Tokki Shrine",
+   "zh-CN": "卡扎·托基神庙",
+   "ja": "カザ・トッキの祠"
+  },
+  "Dungeon117": {
+   "en": "Jitan Sa'mi Shrine",
+   "zh-CN": "吉塔·萨米神庙",
+   "ja": "ジター・サミの祠"
+  },
+  "Dungeon118": {
+   "en": "To Quomo Shrine",
+   "zh-CN": "托·库摩神庙",
+   "ja": "ト・クモの祠"
+  },
+  "Dungeon119": {
+   "en": "Tahno O'ah Shrine",
+   "zh-CN": "塔诺·阿神庙",
+   "ja": "ターノ・アの祠"
+  },
+  "Dungeon120": {
+   "en": "Yowaka Ita Shrine",
+   "zh-CN": "耀瓦卡·伊尔塔神庙",
+   "ja": "ヨーワカ・イルタの祠"
+  },
+  "Dungeon121": {
+   "en": "Kihiro Moh Shrine",
+   "zh-CN": "基希罗特·摩神庙",
+   "ja": "キヒロテ・モーの祠"
+  },
+  "Dungeon122": {
+   "en": "Etsu Korima Shrine",
+   "zh-CN": "艾茨·科力玛神庙",
+   "ja": "エツィ・コリマの祠"
+  },
+  "Dungeon123": {
+   "en": "Rohta Chigah Shrine",
+   "zh-CN": "罗希塔·奇古神庙",
+   "ja": "ロヒッタ・チグの祠"
+  },
+  "Dungeon124": {
+   "en": "Sato Koda Shrine",
+   "zh-CN": "萨塔·卡达神庙",
+   "ja": "サタ・カダの祠"
+  },
+  "Dungeon125": {
+   "en": "Kee Dafunia Shrine",
+   "zh-CN": "基奥·达夫纳神庙",
+   "ja": "キオ・ダフナの祠"
+  },
+  "Dungeon126": {
+   "en": "Mah Eliya Shrine",
+   "zh-CN": "玛乌·艾鲁亚神庙",
+   "ja": "マウ・エルーヤの祠"
+  },
+  "Dungeon127": {
+   "en": "Noe Rajee Shrine",
+   "zh-CN": "诺伊艾·罗吉神庙",
+   "ja": "ノイエ・ロジーの祠"
+  },
+  "Dungeon128": {
+   "en": "Kiah Toza Shrine",
+   "zh-CN": "基哈·托乌萨神庙",
+   "ja": "キハ・トゥサの祠"
+  },
+  "Dungeon129": {
+   "en": "Shira Gomar Shrine",
+   "zh-CN": "希利特·古奥玛神庙",
+   "ja": "シリト・ゲオマの祠"
+  },
+  "Dungeon130": {
+   "en": "Kamia Omuna Shrine",
+   "zh-CN": "卡米拉·奥姆纳神庙",
+   "ja": "カミラ・オムナの祠"
+  },
+  "Dungeon131": {
+   "en": "Rinu Honika Shrine",
+   "zh-CN": "利诺·希米卡神庙",
+   "ja": "リノ・ヒミカの祠"
+  },
+  "Dungeon132": {
+   "en": "Sharo Lun Shrine",
+   "zh-CN": "夏德·罗恩神庙",
+   "ja": "シャド・ロンの祠"
+  },
+  "Dungeon133": {
+   "en": "Keive Tala Shrine",
+   "zh-CN": "克贝·塔瓦神庙",
+   "ja": "ケーベ・タワの祠"
+  },
+  "Dungeon134": {
+   "en": "Takama Shiri Shrine",
+   "zh-CN": "塔塔卡玛·希米利神庙",
+   "ja": "タタカマ・シミリの祠"
+  },
+  "Dungeon135": {
+   "en": "Ruvo Korbah Shrine",
+   "zh-CN": "露奈·科力巴神庙",
+   "ja": "ルネ・コリバーの祠"
+  }
+ },
+ "compendium": {
+  "AncientArrow": {
+   "en": "Ancient Arrow",
+   "zh-CN": "古代兵装·箭"
+  },
+  "Animal_Bear_A": {
+   "en": "Honeyvore Bear",
+   "zh-CN": "食蜂熊",
+   "ja": "ハチクイグマ"
+  },
+  "Animal_Bear_B": {
+   "en": "Grizzlemaw Bear",
+   "zh-CN": "帝灰熊",
+   "ja": "コウテイヒグマ"
+  },
+  "Animal_Boar_A": {
+   "en": "Woodland Boar",
+   "zh-CN": "森林野猪",
+   "ja": "モリイノシシ"
+  },
+  "Animal_Boar_B": {
+   "en": "Red-Tusked Boar",
+   "zh-CN": "赤獠野猪",
+   "ja": "キバアカイノシシ"
+  },
+  "Animal_Bull_A": {
+   "en": "Water Buffalo",
+   "zh-CN": "湿地水牛",
+   "ja": "シツゲンスイギュウ"
+  },
+  "Animal_Cassowary_A": {
+   "en": "Eldin Ostrich",
+   "zh-CN": "奥尔汀鸵鸟",
+   "ja": "オルディンダチョウ"
+  },
+  "Animal_Cow_A": {
+   "en": "Hateno Cow",
+   "zh-CN": "哈特诺牛",
+   "ja": "ハテノウシ"
+  },
+  "Animal_Crow_A": {
+   "en": "Mountain Crow",
+   "zh-CN": "山鸦",
+   "ja": "ヤマガラス"
+  },
+  "Animal_Deer_A": {
+   "en": "Mountain Buck",
+   "zh-CN": "山鹿",
+   "ja": "ヤマシカ"
+  },
+  "Animal_Doe_A": {
+   "en": "Mountain Doe",
+   "zh-CN": "山鹿（雌）",
+   "ja": "ヤマシカ（"
+  },
+  "Animal_Dog_A": {
+   "en": "Hylian Retriever",
+   "zh-CN": "海利亚猎犬",
+   "ja": "ハイリア"
+  },
+  "Animal_Elk_A": {
+   "en": "Tabantha Moose",
+   "zh-CN": "塔邦挞驼鹿",
+   "ja": "タバンタヘラジカ"
+  },
+  "Animal_Fox_A": {
+   "en": "Grassland Fox",
+   "zh-CN": "平原狐",
+   "ja": "ヘイゲンギツネ"
+  },
+  "Animal_Fox_B": {
+   "en": "Snowcoat Fox",
+   "zh-CN": "雪狐",
+   "ja": "ユキイロギツネ"
+  },
+  "Animal_Goat_A": {
+   "en": "White Goat",
+   "zh-CN": "白山羊",
+   "ja": "シロヤギ"
+  },
+  "Animal_Gull_A": {
+   "en": "Seagull",
+   "zh-CN": "海滨鸥",
+   "ja": "ウミカモメ"
+  },
+  "Animal_Hawk_A": {
+   "en": "Islander Hawk",
+   "zh-CN": "岛鹰",
+   "ja": "シマオタカ"
+  },
+  "Animal_Heron_A": {
+   "en": "Blue-Winged Heron",
+   "zh-CN": "青羽鹭",
+   "ja": "アオバサギ"
+  },
+  "Animal_Heron_B": {
+   "en": "Pink Heron",
+   "zh-CN": "桃鹭",
+   "ja": "モモイロサギ"
+  },
+  "Animal_Insect_A": {
+   "en": "Hot-Footed Frog",
+   "zh-CN": "速速蛙",
+   "ja": "ゴーゴーガエル"
+  },
+  "Animal_Insect_AA": {
+   "en": "Energetic Rhino Beetle",
+   "zh-CN": "精力独角仙",
+   "ja": "ガンバリカブト"
+  },
+  "Animal_Insect_AB": {
+   "en": "Smotherwing Butterfly",
+   "zh-CN": "耐火凤蝶",
+   "ja": "ヒケシアゲハ"
+  },
+  "Animal_Insect_B": {
+   "en": "Tireless Frog",
+   "zh-CN": "毅力蛙",
+   "ja": "ガッツガエル"
+  },
+  "Animal_Insect_C": {
+   "en": "Cold Darner",
+   "zh-CN": "冰冷蜻蜓",
+   "ja": "ヒンヤリヤンマ"
+  },
+  "Animal_Insect_E": {
+   "en": "Sunset Firefly",
+   "zh-CN": "静静萤火虫",
+   "ja": "シズカホタル"
+  },
+  "Animal_Insect_F": {
+   "en": "Fairy",
+   "zh-CN": "精灵"
+  },
+  "Animal_Insect_G": {
+   "en": "Bladed Rhino Beetle",
+   "zh-CN": "大剑独角仙",
+   "ja": "ツルギカブト"
+  },
+  "Animal_Insect_H": {
+   "en": "Restless Cricket",
+   "zh-CN": "精力蚱蜢",
+   "ja": "ガンバリバッタ"
+  },
+  "Animal_Insect_I": {
+   "en": "Electric Darner",
+   "zh-CN": "酥麻蜻蜓",
+   "ja": "ビリビリヤンマ"
+  },
+  "Animal_Insect_M": {
+   "en": "Hearty Lizard",
+   "zh-CN": "生命蜥",
+   "ja": "マックストカゲ"
+  },
+  "Animal_Insect_N": {
+   "en": "Winterwing Butterfly",
+   "zh-CN": "冰冷凤蝶",
+   "ja": "ヒンヤリアゲハ"
+  },
+  "Animal_Insect_P": {
+   "en": "Rugged Rhino Beetle",
+   "zh-CN": "铠甲独角仙",
+   "ja": "ヨロイカブト"
+  },
+  "Animal_Insect_Q": {
+   "en": "Summerwing Butterfly",
+   "zh-CN": "暖暖凤蝶",
+   "ja": "ポカポカアゲハ"
+  },
+  "Animal_Insect_R": {
+   "en": "Thunderwing Butterfly",
+   "zh-CN": "酥麻凤蝶",
+   "ja": "ビリビリアゲハ"
+  },
+  "Animal_Insect_S": {
+   "en": "Hightail Lizard",
+   "zh-CN": "速速蜥",
+   "ja": "ゴーゴートカゲ"
+  },
+  "Animal_Insect_T": {
+   "en": "Warm Darner",
+   "zh-CN": "暖暖蜻蜓",
+   "ja": "ポカポカヤンマ"
+  },
+  "Animal_Insect_X": {
+   "en": "Fireproof Lizard",
+   "zh-CN": "耐火蜥",
+   "ja": "ヒケシトカゲ"
+  },
+  "Animal_Kokko_A": {
+   "en": "Cucco",
+   "zh-CN": "咕咕鸡",
+   "ja": "コッコ"
+  },
+  "Animal_LittleBird_A": {
+   "en": "Common Sparrow",
+   "zh-CN": "普雀",
+   "ja": "タダスズメ"
+  },
+  "Animal_LittleBird_B": {
+   "en": "Red Sparrow",
+   "zh-CN": "红雀",
+   "ja": "ベニイロスズメ"
+  },
+  "Animal_LittleBird_C": {
+   "en": "Blue Sparrow",
+   "zh-CN": "青波雀",
+   "ja": "アオナミスズメ"
+  },
+  "Animal_LittleBird_D": {
+   "en": "Rainbow Sparrow",
+   "zh-CN": "五彩雀",
+   "ja": "ゴシキスズメ"
+  },
+  "Animal_LittleBird_E": {
+   "en": "Sand Sparrow",
+   "zh-CN": "沙雀",
+   "ja": "スナホリスズメ"
+  },
+  "Animal_LittleBird_F": {
+   "en": "Golden Sparrow",
+   "zh-CN": "金雀",
+   "ja": "コガネスズメ"
+  },
+  "Animal_Pigeon_A": {
+   "en": "Wood Pigeon",
+   "zh-CN": "凡鸽",
+   "ja": "ナミバト"
+  },
+  "Animal_Pigeon_B": {
+   "en": "Rainbow Pigeon",
+   "zh-CN": "虹鸽",
+   "ja": "ニジイロバト"
+  },
+  "Animal_Ptarmigan_A": {
+   "en": "White Pigeon",
+   "zh-CN": "白鸽",
+   "ja": "マシロバト"
+  },
+  "Animal_Ptarmigan_B": {
+   "en": "Hotfeather Pigeon",
+   "zh-CN": "火焰鸽",
+   "ja": "カエンバト"
+  },
+  "Animal_Rhino_A": {
+   "en": "Great-Horned Rhinoceros",
+   "zh-CN": "大角犀牛",
+   "ja": "オオツノサイ"
+  },
+  "Animal_RupeeRabbit_A": {
+   "en": "Blupee",
+   "zh-CN": "卢咪",
+   "ja": "ルミー"
+  },
+  "Animal_Sheep_A": {
+   "en": "Highland Sheep",
+   "zh-CN": "高原羊",
+   "ja": "コウゲンヒツジ"
+  },
+  "Animal_Squirrel_A": {
+   "en": "Bushy-Tailed Squirrel",
+   "zh-CN": "尾立松鼠",
+   "ja": "オタテリス"
+  },
+  "Animal_SunazarashiSP_C": {
+   "en": "Patricia",
+   "zh-CN": "帕特丽夏",
+   "ja": "パトリシアちゃん"
+  },
+  "Animal_Sunazarashi_A": {
+   "en": "Sand Seal",
+   "zh-CN": "沙海象",
+   "ja": "スナザラシ"
+  },
+  "Animal_WildDuck_A": {
+   "en": "Bright-Chested Duck",
+   "zh-CN": "白星鸭",
+   "ja": "シラホシガモ"
+  },
+  "Animal_WildGoat_A": {
+   "en": "Mountain Goat",
+   "zh-CN": "黑背山羊",
+   "ja": "セグロヤギ"
+  },
+  "Animal_Wolf_A": {
+   "en": "Maraudo Wolf",
+   "zh-CN": "山贼狼",
+   "ja": "サンゾクオオカミ"
+  },
+  "Animal_Wolf_B": {
+   "en": "Wasteland Coyote",
+   "zh-CN": "荒原土狼",
+   "ja": "カラカラコヨーテ"
+  },
+  "Animal_Wolf_C": {
+   "en": "Cold-Footed Wolf",
+   "zh-CN": "雪原狼",
+   "ja": "セツゲンオオカミ"
+  },
+  "BeeHome": {
+   "en": "Courser Bee Honey",
+   "zh-CN": "精力蜂的蜂蜜",
+   "ja": "ガンバリバチのハチミツ"
+  },
+  "BombArrow_A": {
+   "en": "Bomb Arrow",
+   "zh-CN": "炸弹箭",
+   "ja": "バクダン"
+  },
+  "ElectricArrow": {
+   "en": "Shock Arrow",
+   "zh-CN": "电箭"
+  },
+  "Enemy_AirOctarock": {
+   "en": "Sky Octorok",
+   "zh-CN": "天空八爪怪",
+   "ja": "空オクタ"
+  },
+  "Enemy_Assassin_Junior": {
+   "en": "Yiga Footsoldier",
+   "zh-CN": "依盖队 成员",
+   "ja": "イーガ"
+  },
+  "Enemy_Assassin_Middle": {
+   "en": "Yiga Blademaster",
+   "zh-CN": "依盖队 干部",
+   "ja": "イーガ"
+  },
+  "Enemy_Assassin_Senior": {
+   "en": "Master Kohga",
+   "zh-CN": "可盖大人",
+   "ja": "コーガ"
+  },
+  "Enemy_Bokoblin_Bone_Junior": {
+   "en": "Stalkoblin",
+   "zh-CN": "骷髅波克布林",
+   "ja": "スタルボコブリン"
+  },
+  "Enemy_Bokoblin_Dark": {
+   "en": "Silver Bokoblin",
+   "zh-CN": "白银波克布林"
+  },
+  "Enemy_Bokoblin_Gold": {
+   "en": "Golden Bokoblin",
+   "zh-CN": "黄金波克布林"
+  },
+  "Enemy_Bokoblin_Junior": {
+   "en": "Bokoblin",
+   "zh-CN": "波克布林",
+   "ja": "ボコブリン"
+  },
+  "Enemy_Bokoblin_Middle": {
+   "en": "Blue Bokoblin",
+   "zh-CN": "蓝色波克布林"
+  },
+  "Enemy_Bokoblin_Senior": {
+   "en": "Black Bokoblin",
+   "zh-CN": "黑色波克布林"
+  },
+  "Enemy_Chuchu_Electric_Junior": {
+   "en": "Electric Chuchu",
+   "zh-CN": "电丘丘",
+   "ja": "エレキチュチュ"
+  },
+  "Enemy_Chuchu_Fire_Junior": {
+   "en": "Fire Chuchu",
+   "zh-CN": "火丘丘",
+   "ja": "ファイアチュチュ"
+  },
+  "Enemy_Chuchu_Ice_Junior": {
+   "en": "Ice Chuchu",
+   "zh-CN": "冰丘丘",
+   "ja": "アイスチュチュ"
+  },
+  "Enemy_Chuchu_Junior": {
+   "en": "Chuchu",
+   "zh-CN": "丘丘",
+   "ja": "チュチュ"
+  },
+  "Enemy_Dragon_Electric": {
+   "en": "Farosh",
+   "zh-CN": "费罗龙",
+   "ja": "フロドラ"
+  },
+  "Enemy_Dragon_Fire": {
+   "en": "Dinraal",
+   "zh-CN": "奥尔龙",
+   "ja": "オルドラ"
+  },
+  "Enemy_Dragon_Ice": {
+   "en": "Naydra",
+   "zh-CN": "聂尔龙",
+   "ja": "ネルドラ"
+  },
+  "Enemy_Ganon": {
+   "en": "Calamity Ganon",
+   "zh-CN": "灾厄 盖侬"
+  },
+  "Enemy_GanonBeast": {
+   "en": "Dark Beast Ganon",
+   "zh-CN": "魔兽 盖侬"
+  },
+  "Enemy_GanonGrudge": {
+   "en": "Cursed Bokoblin",
+   "zh-CN": "厄咒波克布林",
+   "ja": "カースボコブリン"
+  },
+  "Enemy_GanonGrudge_01": {
+   "en": "Cursed Moblin",
+   "zh-CN": "厄咒莫力布林",
+   "ja": "カースモリブリン"
+  },
+  "Enemy_GanonGrudge_02": {
+   "en": "Cursed Lizalfos",
+   "zh-CN": "厄咒蜥蜴战士",
+   "ja": "カースリザルフォス"
+  },
+  "Enemy_Giant_Bone": {
+   "en": "Stalnox",
+   "zh-CN": "骷髅西诺克斯",
+   "ja": "スタルヒノックス"
+  },
+  "Enemy_Giant_Junior": {
+   "en": "Hinox",
+   "zh-CN": "西诺克斯",
+   "ja": "ヒノックス"
+  },
+  "Enemy_Giant_Middle": {
+   "en": "Blue Hinox",
+   "zh-CN": "蓝色西诺克斯"
+  },
+  "Enemy_Giant_Senior": {
+   "en": "Black Hinox",
+   "zh-CN": "黑色西诺克斯"
+  },
+  "Enemy_Golem_Fire": {
+   "en": "Igneo Talus",
+   "zh-CN": "熔岩巨人",
+   "ja": "マグロック"
+  },
+  "Enemy_Golem_Fire_R": {
+   "en": "Igneo Talus Titan",
+   "zh-CN": "超级熔岩巨人",
+   "ja": "メガマグロック"
+  },
+  "Enemy_Golem_Ice": {
+   "en": "Frost Talus",
+   "zh-CN": "冰岩巨人",
+   "ja": "ガチロック"
+  },
+  "Enemy_Golem_Junior": {
+   "en": "Stone Talus",
+   "zh-CN": "岩石巨人",
+   "ja": "イワロック"
+  },
+  "Enemy_Golem_Little": {
+   "en": "Stone Pebblit",
+   "zh-CN": "岩石人",
+   "ja": "イシロック"
+  },
+  "Enemy_Golem_Little_Fire": {
+   "en": "Igneo Pebblit",
+   "zh-CN": "熔岩人",
+   "ja": "マクロック"
+  },
+  "Enemy_Golem_Little_Ice": {
+   "en": "Frost Pebblit",
+   "zh-CN": "冰岩人",
+   "ja": "カチロック"
+  },
+  "Enemy_Golem_Middle": {
+   "en": "Stone Talus (Luminous)",
+   "zh-CN": "岩石巨人（夜光）",
+   "ja": "イワロック(夜光)"
+  },
+  "Enemy_Golem_Senior": {
+   "en": "Stone Talus (Rare)",
+   "zh-CN": "岩石巨人（稀有）",
+   "ja": "イワロック(希少)"
+  },
+  "Enemy_Guardian_A": {
+   "en": "Guardian Stalker",
+   "zh-CN": "守护者（步行型）",
+   "ja": "ガーディアン（"
+  },
+  "Enemy_Guardian_A_Fixed_Moss": {
+   "en": "Decayed Guardian",
+   "zh-CN": "腐蚀守护者"
+  },
+  "Enemy_Guardian_B": {
+   "en": "Guardian Turret",
+   "zh-CN": "守护者（炮台型）",
+   "ja": "ガーディアン（"
+  },
+  "Enemy_Guardian_C": {
+   "en": "Guardian Skywatcher",
+   "zh-CN": "守护者（飞行型）",
+   "ja": "ガーディアン（"
+  },
+  "Enemy_Guardian_Mini_Baby": {
+   "en": "Guardian Scout I",
+   "zh-CN": "小型守护者"
+  },
+  "Enemy_Guardian_Mini_Junior": {
+   "en": "Guardian Scout II",
+   "zh-CN": "小型守护者（初阶）"
+  },
+  "Enemy_Guardian_Mini_Middle": {
+   "en": "Guardian Scout III",
+   "zh-CN": "小型守护者（高阶）"
+  },
+  "Enemy_Guardian_Mini_Senior": {
+   "en": "Guardian Scout IV",
+   "zh-CN": "小型守护者（终阶）"
+  },
+  "Enemy_Keese": {
+   "en": "Keese",
+   "zh-CN": "蝙蝠",
+   "ja": "キース"
+  },
+  "Enemy_Keese_Electric": {
+   "en": "Electric Keese",
+   "zh-CN": "电蝙蝠",
+   "ja": "エレキース"
+  },
+  "Enemy_Keese_Fire": {
+   "en": "Fire Keese",
+   "zh-CN": "火蝙蝠",
+   "ja": "ファイアキース"
+  },
+  "Enemy_Keese_Ice": {
+   "en": "Ice Keese",
+   "zh-CN": "冰蝙蝠",
+   "ja": "アイスキース"
+  },
+  "Enemy_Lizalfos_Bone_Junior": {
+   "en": "Stalizalfos",
+   "zh-CN": "骷髅蜥蜴战士",
+   "ja": "スタルリザルフォス"
+  },
+  "Enemy_Lizalfos_Dark": {
+   "en": "Silver Lizalfos",
+   "zh-CN": "白银蜥蜴战士"
+  },
+  "Enemy_Lizalfos_Electric": {
+   "en": "Electric Lizalfos",
+   "zh-CN": "电麻蜥蜴战士",
+   "ja": "シビレリザルフォス"
+  },
+  "Enemy_Lizalfos_Fire": {
+   "en": "Fire-Breath Lizalfos",
+   "zh-CN": "喷火蜥蜴战士"
+  },
+  "Enemy_Lizalfos_Gold": {
+   "en": "Golden Lizalfos",
+   "zh-CN": "黄金蜥蜴战士"
+  },
+  "Enemy_Lizalfos_Ice": {
+   "en": "Ice-Breath Lizalfos",
+   "zh-CN": "吐雹蜥蜴战士"
+  },
+  "Enemy_Lizalfos_Junior": {
+   "en": "Lizalfos",
+   "zh-CN": "蜥蜴战士",
+   "ja": "リザルフォス"
+  },
+  "Enemy_Lizalfos_Middle": {
+   "en": "Blue Lizalfos",
+   "zh-CN": "蓝色蜥蜴战士"
+  },
+  "Enemy_Lizalfos_Senior": {
+   "en": "Black Lizalfos",
+   "zh-CN": "黑色蜥蜴战士"
+  },
+  "Enemy_Lynel_Dark": {
+   "en": "Silver Lynel",
+   "zh-CN": "白银莱尼尔"
+  },
+  "Enemy_Lynel_Gold": {
+   "en": "Golden Lynel",
+   "zh-CN": "黄金莱尼尔"
+  },
+  "Enemy_Lynel_Junior": {
+   "en": "Lynel",
+   "zh-CN": "莱尼尔",
+   "ja": "ライネル"
+  },
+  "Enemy_Lynel_Middle": {
+   "en": "Blue-Maned Lynel",
+   "zh-CN": "蓝鬃莱尼尔",
+   "ja": "青髪のライネル"
+  },
+  "Enemy_Lynel_Senior": {
+   "en": "White-Maned Lynel",
+   "zh-CN": "白鬃莱尼尔"
+  },
+  "Enemy_Moriblin_Bone_Junior": {
+   "en": "Stalmoblin",
+   "zh-CN": "骷髅莫力布林",
+   "ja": "スタルモリブリン"
+  },
+  "Enemy_Moriblin_Dark": {
+   "en": "Silver Moblin",
+   "zh-CN": "白银莫力布林",
+   "ja": "白銀モリブリン"
+  },
+  "Enemy_Moriblin_Gold": {
+   "en": "Golden Moblin",
+   "zh-CN": "黄金莫力布林"
+  },
+  "Enemy_Moriblin_Junior": {
+   "en": "Moblin",
+   "zh-CN": "莫力布林",
+   "ja": "モリブリン"
+  },
+  "Enemy_Moriblin_Middle": {
+   "en": "Blue Moblin",
+   "zh-CN": "蓝色莫力布林"
+  },
+  "Enemy_Moriblin_Senior": {
+   "en": "Black Moblin",
+   "zh-CN": "黑色莫力布林"
+  },
+  "Enemy_Octarock": {
+   "en": "Water Octorok",
+   "zh-CN": "水八爪怪"
+  },
+  "Enemy_Octarock_Desert": {
+   "en": "Treasure Octorok",
+   "zh-CN": "宝八爪怪"
+  },
+  "Enemy_Octarock_Forest": {
+   "en": "Forest Octorok",
+   "zh-CN": "森八爪怪"
+  },
+  "Enemy_Octarock_Snow": {
+   "en": "Snow Octorok",
+   "zh-CN": "雪八爪怪"
+  },
+  "Enemy_Octarock_Stone": {
+   "en": "Rock Octorok",
+   "zh-CN": "岩八爪怪"
+  },
+  "Enemy_Sandworm": {
+   "en": "Molduga",
+   "zh-CN": "莫尔德拉吉克",
+   "ja": "モルドラジーク"
+  },
+  "Enemy_SandwormR": {
+   "en": "Molduking",
+   "zh-CN": "王拉吉克",
+   "ja": "キングラジーク"
+  },
+  "Enemy_SiteBoss_Bow": {
+   "en": "Windblight Ganon",
+   "zh-CN": "风咒盖侬"
+  },
+  "Enemy_SiteBoss_Lsword": {
+   "en": "Fireblight Ganon",
+   "zh-CN": "火咒盖侬"
+  },
+  "Enemy_SiteBoss_Spear": {
+   "en": "Waterblight Ganon",
+   "zh-CN": "水咒盖侬"
+  },
+  "Enemy_SiteBoss_Sword": {
+   "en": "Thunderblight Ganon",
+   "zh-CN": "雷咒盖侬"
+  },
+  "Enemy_Wizzrobe_Electric": {
+   "en": "Electric Wizzrobe",
+   "zh-CN": "电击长袍魔法师",
+   "ja": "エレキウィズローブ"
+  },
+  "Enemy_Wizzrobe_Electric_Senior": {
+   "en": "Thunder Wizzrobe",
+   "zh-CN": "雷电长袍魔法师",
+   "ja": "ボルトウィズローブ"
+  },
+  "Enemy_Wizzrobe_Fire": {
+   "en": "Fire Wizzrobe",
+   "zh-CN": "火焰长袍魔法师",
+   "ja": "ファイアウィズローブ"
+  },
+  "Enemy_Wizzrobe_Fire_Senior": {
+   "en": "Meteo Wizzrobe",
+   "zh-CN": "陨石长袍魔法师",
+   "ja": "メテオウィズローブ"
+  },
+  "Enemy_Wizzrobe_Ice": {
+   "en": "Ice Wizzrobe",
+   "zh-CN": "冰雪长袍魔法师",
+   "ja": "アイスウィズローブ"
+  },
+  "Enemy_Wizzrobe_Ice_Senior": {
+   "en": "Blizzrobe",
+   "zh-CN": "冰冻长袍魔法师",
+   "ja": "フリーズウィズローブ"
+  },
+  "FireArrow": {
+   "en": "Fire Arrow",
+   "zh-CN": "火箭"
+  },
+  "GameRomHorse": {
+   "en": "Horse",
+   "zh-CN": "马"
+  },
+  "GameRomHorse00L": {
+   "en": "Giant Horse",
+   "zh-CN": "巨马"
+  },
+  "GameRomHorse00S": {
+   "en": "Donkey",
+   "zh-CN": "驴",
+   "ja": "ロバ"
+  },
+  "GameRomHorseBone": {
+   "en": "Stalhorse",
+   "zh-CN": "骷髅马",
+   "ja": "スタルホース"
+  },
+  "GameRomHorseNushi": {
+   "en": "Lord of the Mountain",
+   "zh-CN": "山林霸主"
+  },
+  "GameRomHorseZelda": {
+   "en": "White Horse",
+   "zh-CN": "白马"
+  },
+  "IceArrow": {
+   "en": "Ice Arrow",
+   "zh-CN": "冰箭"
+  },
+  "Item_FishGet_A": {
+   "en": "Hyrule Bass",
+   "zh-CN": "海拉鲁鲈鱼",
+   "ja": "ハイラルバス"
+  },
+  "Item_FishGet_B": {
+   "en": "Hearty Bass",
+   "zh-CN": "生命鲈鱼",
+   "ja": "マックスバス"
+  },
+  "Item_FishGet_C": {
+   "en": "Chillfin Trout",
+   "zh-CN": "冰冷鳟鱼",
+   "ja": "ヒンヤリマス"
+  },
+  "Item_FishGet_D": {
+   "en": "Voltfin Trout",
+   "zh-CN": "酥麻鳟鱼",
+   "ja": "ビリビリマス"
+  },
+  "Item_FishGet_E": {
+   "en": "Mighty Carp",
+   "zh-CN": "大剑鲤鱼",
+   "ja": "ツルギゴイ"
+  },
+  "Item_FishGet_F": {
+   "en": "Mighty Porgy",
+   "zh-CN": "大剑鲷鱼",
+   "ja": "ツルギダイ"
+  },
+  "Item_FishGet_G": {
+   "en": "Armored Porgy",
+   "zh-CN": "铠甲鲷鱼",
+   "ja": "ヨロイダイ"
+  },
+  "Item_FishGet_H": {
+   "en": "Armored Carp",
+   "zh-CN": "铠甲鲤鱼",
+   "ja": "ヨロイゴイ"
+  },
+  "Item_FishGet_I": {
+   "en": "Hearty Salmon",
+   "zh-CN": "生命三文鱼",
+   "ja": "マックスサーモン"
+  },
+  "Item_FishGet_J": {
+   "en": "Sizzlefin Trout",
+   "zh-CN": "暖暖鳟鱼",
+   "ja": "ポカポカマス"
+  },
+  "Item_FishGet_K": {
+   "en": "Hearty Blueshell Snail",
+   "zh-CN": "生命海螺",
+   "ja": "マックスサザエ"
+  },
+  "Item_FishGet_L": {
+   "en": "Staminoka Bass",
+   "zh-CN": "精力鲈鱼",
+   "ja": "ガンバリバス"
+  },
+  "Item_FishGet_M": {
+   "en": "Sneaky River Snail",
+   "zh-CN": "潜行田螺",
+   "ja": "シノビタニシ"
+  },
+  "Item_FishGet_X": {
+   "en": "Stealthfin Trout",
+   "zh-CN": "潜行鳟鱼",
+   "ja": "シノビマス"
+  },
+  "Item_FishGet_Z": {
+   "en": "Sanke Carp",
+   "zh-CN": "三色鲤鱼",
+   "ja": "サンケゴイ"
+  },
+  "Item_Fruit_A": {
+   "en": "Apple",
+   "zh-CN": "苹果",
+   "ja": "リンゴ"
+  },
+  "Item_Fruit_B": {
+   "en": "Wildberry",
+   "zh-CN": "草莓",
+   "ja": "イチゴ"
+  },
+  "Item_Fruit_C": {
+   "en": "Voltfruit",
+   "zh-CN": "酥麻水果",
+   "ja": "ビリビリフルーツ"
+  },
+  "Item_Fruit_D": {
+   "en": "Hearty Durian",
+   "zh-CN": "生命榴莲",
+   "ja": "マックスドリアン"
+  },
+  "Item_Fruit_E": {
+   "en": "Fleet-Lotus Seeds",
+   "zh-CN": "速速莲蓬",
+   "ja": "ゴーゴーハスの"
+  },
+  "Item_Fruit_F": {
+   "en": "Hydromelon",
+   "zh-CN": "冰冷蜜瓜",
+   "ja": "ヒンヤリメロン"
+  },
+  "Item_Fruit_G": {
+   "en": "Palm Fruit",
+   "zh-CN": "椰子",
+   "ja": "ヤシの"
+  },
+  "Item_Fruit_H": {
+   "en": "Mighty Bananas",
+   "zh-CN": "大剑香蕉",
+   "ja": "ツルギバナナ"
+  },
+  "Item_Fruit_I": {
+   "en": "Spicy Pepper",
+   "zh-CN": "暖暖草果",
+   "ja": "ポカポカ"
+  },
+  "Item_Fruit_J": {
+   "en": "Fortified Pumpkin",
+   "zh-CN": "铠甲南瓜",
+   "ja": "ヨロイカボチャ"
+  },
+  "Item_InsectGet_K": {
+   "en": "Razorclaw Crab",
+   "zh-CN": "大剑螃蟹",
+   "ja": "ツルギガニ"
+  },
+  "Item_InsectGet_O": {
+   "en": "Ironshell Crab",
+   "zh-CN": "铠甲螃蟹",
+   "ja": "ヨロイガニ"
+  },
+  "Item_InsectGet_Z": {
+   "en": "Bright-Eyed Crab",
+   "zh-CN": "精力螃蟹",
+   "ja": "ガンバリガニ"
+  },
+  "Item_MushroomGet_D": {
+   "en": "Rushroom",
+   "zh-CN": "速速蘑菇",
+   "ja": "ゴーゴーダケ"
+  },
+  "Item_Mushroom_A": {
+   "en": "Stamella Shroom",
+   "zh-CN": "精力蘑菇",
+   "ja": "ガンバリダケ"
+  },
+  "Item_Mushroom_B": {
+   "en": "Chillshroom",
+   "zh-CN": "冰冷蘑菇",
+   "ja": "ヒンヤリダケ"
+  },
+  "Item_Mushroom_C": {
+   "en": "Sunshroom",
+   "zh-CN": "暖暖蘑菇",
+   "ja": "ポカポカダケ"
+  },
+  "Item_Mushroom_E": {
+   "en": "Hylian Shroom",
+   "zh-CN": "海拉鲁蘑菇",
+   "ja": "ハイラルダケ"
+  },
+  "Item_Mushroom_F": {
+   "en": "Hearty Truffle",
+   "zh-CN": "生命松露",
+   "ja": "マックストリュフ"
+  },
+  "Item_Mushroom_H": {
+   "en": "Zapshroom",
+   "zh-CN": "酥麻蘑菇",
+   "ja": "ビリビリダケ"
+  },
+  "Item_Mushroom_J": {
+   "en": "Silent Shroom",
+   "zh-CN": "潜行蘑菇",
+   "ja": "シノビダケ"
+  },
+  "Item_Mushroom_L": {
+   "en": "Razorshroom",
+   "zh-CN": "大剑蘑菇",
+   "ja": "ツルギダケ"
+  },
+  "Item_Mushroom_M": {
+   "en": "Ironshroom",
+   "zh-CN": "铠甲蘑菇",
+   "ja": "ヨロイダケ"
+  },
+  "Item_Mushroom_N": {
+   "en": "Big Hearty Truffle",
+   "zh-CN": "大个生命松露"
+  },
+  "Item_Mushroom_O": {
+   "en": "Endura Shroom",
+   "zh-CN": "毅力蘑菇",
+   "ja": "ガッツダケ"
+  },
+  "Item_PlantGet_A": {
+   "en": "Hyrule Herb",
+   "zh-CN": "海拉鲁草",
+   "ja": "ハイラル"
+  },
+  "Item_PlantGet_B": {
+   "en": "Hearty Radish",
+   "zh-CN": "生命小萝卜",
+   "ja": "マックスラディッシュ"
+  },
+  "Item_PlantGet_C": {
+   "en": "Big Hearty Radish",
+   "zh-CN": "生命大萝卜"
+  },
+  "Item_PlantGet_E": {
+   "en": "Cool Safflina",
+   "zh-CN": "冰冷香草",
+   "ja": "ヒンヤリハーブ"
+  },
+  "Item_PlantGet_F": {
+   "en": "Warm Safflina",
+   "zh-CN": "暖暖香草",
+   "ja": "ポカポカハーブ"
+  },
+  "Item_PlantGet_G": {
+   "en": "Mighty Thistle",
+   "zh-CN": "大剑草",
+   "ja": "ツルギソウ"
+  },
+  "Item_PlantGet_H": {
+   "en": "Armoranth",
+   "zh-CN": "铠甲草",
+   "ja": "ヨロイソウ"
+  },
+  "Item_PlantGet_I": {
+   "en": "Blue Nightshade",
+   "zh-CN": "潜行草",
+   "ja": "しのび"
+  },
+  "Item_PlantGet_J": {
+   "en": "Silent Princess",
+   "zh-CN": "静谧公主"
+  },
+  "Item_PlantGet_L": {
+   "en": "Electric Safflina",
+   "zh-CN": "酥麻香草",
+   "ja": "ビリビリハーブ"
+  },
+  "Item_PlantGet_M": {
+   "en": "Swift Carrot",
+   "zh-CN": "速速胡萝卜",
+   "ja": "ゴーゴーニンジン"
+  },
+  "Item_PlantGet_O": {
+   "en": "Swift Violet",
+   "zh-CN": "速速紫罗兰",
+   "ja": "ゴーゴースミレ"
+  },
+  "Item_PlantGet_Q": {
+   "en": "Endura Carrot",
+   "zh-CN": "毅力胡萝卜",
+   "ja": "ガッツニンジン"
+  },
+  "NormalArrow": {
+   "en": "Arrow",
+   "zh-CN": "木箭"
+  },
+  "Obj_Mineral_A_01": {
+   "en": "Ore Deposit",
+   "zh-CN": "矿床"
+  },
+  "Obj_Mineral_B_01": {
+   "en": "Rare Ore Deposit",
+   "zh-CN": "稀有矿床"
+  },
+  "Obj_Mineral_C_01": {
+   "en": "Luminous Stone Deposit",
+   "zh-CN": "夜光矿床"
+  },
+  "Priest_Boss_Normal": {
+   "en": "Monk Maz Koshia",
+   "zh-CN": "导师米兹·乔西亚"
+  },
+  "RemainsFire_Drone_A_01": {
+   "en": "Sentry",
+   "zh-CN": "普尔培拉",
+   "ja": "プルペラ"
+  },
+  "TBox_Field_Iron": {
+   "en": "Treasure Chest",
+   "zh-CN": "宝箱"
+  },
+  "Weapon_Bow_001": {
+   "en": "Traveler's Bow",
+   "zh-CN": "旅人之弓"
+  },
+  "Weapon_Bow_002": {
+   "en": "Soldier’s Bow",
+   "zh-CN": "士兵之弓"
+  },
+  "Weapon_Bow_003": {
+   "en": "Spiked Boko Bow",
+   "zh-CN": "尖刺波克弓",
+   "ja": "トゲボコ"
+  },
+  "Weapon_Bow_004": {
+   "en": "Boko Bow",
+   "zh-CN": "波克弓",
+   "ja": "ボコ"
+  },
+  "Weapon_Bow_006": {
+   "en": "Lizal Bow",
+   "zh-CN": "蜥蜴弓",
+   "ja": "リザルボウ"
+  },
+  "Weapon_Bow_009": {
+   "en": "Lynel Bow",
+   "zh-CN": "莱尼尔之弓",
+   "ja": "ライネルの"
+  },
+  "Weapon_Bow_011": {
+   "en": "Strengthened Lizal Bow",
+   "zh-CN": "强力蜥蜴弓"
+  },
+  "Weapon_Bow_013": {
+   "en": "Forest Dweller's Bow",
+   "zh-CN": "森民之弓"
+  },
+  "Weapon_Bow_014": {
+   "en": "Silver Bow",
+   "zh-CN": "卓拉之弓",
+   "ja": "ゾーラの"
+  },
+  "Weapon_Bow_015": {
+   "en": "Golden Bow",
+   "zh-CN": "格鲁德之弓",
+   "ja": "ゲルドの"
+  },
+  "Weapon_Bow_016": {
+   "en": "Swallow Bow",
+   "zh-CN": "飞燕弓",
+   "ja": "ツバメの"
+  },
+  "Weapon_Bow_017": {
+   "en": "Falcon Bow",
+   "zh-CN": "游隼弓",
+   "ja": "ハヤブサの"
+  },
+  "Weapon_Bow_023": {
+   "en": "Ancient Bow",
+   "zh-CN": "古代兵装·弓"
+  },
+  "Weapon_Bow_026": {
+   "en": "Mighty Lynel Bow",
+   "zh-CN": "兽王弓"
+  },
+  "Weapon_Bow_027": {
+   "en": "Dragon Bone Boko Bow",
+   "zh-CN": "龙骨波克弓"
+  },
+  "Weapon_Bow_028": {
+   "en": "Great Eagle Bow",
+   "zh-CN": "大鹫弓",
+   "ja": "オオワシの"
+  },
+  "Weapon_Bow_029": {
+   "en": "Phrenic Bow",
+   "zh-CN": "一心之弓"
+  },
+  "Weapon_Bow_030": {
+   "en": "Steel Lizal Bow",
+   "zh-CN": "钢铁蜥蜴弓"
+  },
+  "Weapon_Bow_032": {
+   "en": "Savage Lynel Bow",
+   "zh-CN": "兽神弓"
+  },
+  "Weapon_Bow_033": {
+   "en": "Royal Guard's Bow",
+   "zh-CN": "近卫之弓"
+  },
+  "Weapon_Bow_035": {
+   "en": "Knight's Bow",
+   "zh-CN": "骑士之弓"
+  },
+  "Weapon_Bow_036": {
+   "en": "Royal Bow",
+   "zh-CN": "王族之弓"
+  },
+  "Weapon_Bow_038": {
+   "en": "Wooden Bow",
+   "zh-CN": "木之弓"
+  },
+  "Weapon_Bow_040": {
+   "en": "Duplex Bow",
+   "zh-CN": "二连弓"
+  },
+  "Weapon_Bow_071": {
+   "en": "Bow of Light",
+   "zh-CN": "光之弓箭"
+  },
+  "Weapon_Lsword_001": {
+   "en": "Traveler's Claymore",
+   "zh-CN": "旅人双手剑"
+  },
+  "Weapon_Lsword_002": {
+   "en": "Soldier's Claymore",
+   "zh-CN": "士兵双手剑"
+  },
+  "Weapon_Lsword_003": {
+   "en": "Knight's Claymore",
+   "zh-CN": "骑士双手剑"
+  },
+  "Weapon_Lsword_004": {
+   "en": "Boko Bat",
+   "zh-CN": "波克棍",
+   "ja": "ボコバット"
+  },
+  "Weapon_Lsword_005": {
+   "en": "Spiked Boko Bat",
+   "zh-CN": "尖刺波克棍",
+   "ja": "トゲボコバット"
+  },
+  "Weapon_Lsword_006": {
+   "en": "Dragonbone Boko Bat",
+   "zh-CN": "龙骨波克棍"
+  },
+  "Weapon_Lsword_010": {
+   "en": "Moblin Club",
+   "zh-CN": "莫力布林棍",
+   "ja": "モリブリンバット"
+  },
+  "Weapon_Lsword_011": {
+   "en": "Spiked Moblin Club",
+   "zh-CN": "尖刺莫力布林棍",
+   "ja": "トゲモリブリンバット"
+  },
+  "Weapon_Lsword_012": {
+   "en": "Dragonbone Moblin Club",
+   "zh-CN": "龙骨莫力布林棍"
+  },
+  "Weapon_Lsword_013": {
+   "en": "Ancient Battle Axe",
+   "zh-CN": "守护者之斧",
+   "ja": "ガーディアンアクス"
+  },
+  "Weapon_Lsword_014": {
+   "en": "Ancient Battle Axe+",
+   "zh-CN": "守护者之斧+",
+   "ja": "ガーディアンアクス"
+  },
+  "Weapon_Lsword_015": {
+   "en": "Ancient Battle Axe++",
+   "zh-CN": "守护者之斧++",
+   "ja": "ガーディアンアクス"
+  },
+  "Weapon_Lsword_016": {
+   "en": "Lynel Crusher",
+   "zh-CN": "莱尼尔大剑",
+   "ja": "ライネルの"
+  },
+  "Weapon_Lsword_017": {
+   "en": "Mighty Lynel Crusher",
+   "zh-CN": "兽王大剑"
+  },
+  "Weapon_Lsword_018": {
+   "en": "Savage Lynel Crusher",
+   "zh-CN": "兽神大剑"
+  },
+  "Weapon_Lsword_019": {
+   "en": "Moblin Arm",
+   "zh-CN": "莫力布林之骨",
+   "ja": "モリブリンの"
+  },
+  "Weapon_Lsword_020": {
+   "en": "Rusty Claymore",
+   "zh-CN": "生锈的双手剑"
+  },
+  "Weapon_Lsword_023": {
+   "en": "Ancient Bladesaw",
+   "zh-CN": "古代兵装·大剑"
+  },
+  "Weapon_Lsword_024": {
+   "en": "Royal Claymore",
+   "zh-CN": "王族双手剑"
+  },
+  "Weapon_Lsword_027": {
+   "en": "Silver Longsword",
+   "zh-CN": "卓拉大剑",
+   "ja": "ゾーラの"
+  },
+  "Weapon_Lsword_029": {
+   "en": "Golden Claymore",
+   "zh-CN": "格鲁德双手剑",
+   "ja": "ゲルドの"
+  },
+  "Weapon_Lsword_030": {
+   "en": "Double Axe",
+   "zh-CN": "达人斧头"
+  },
+  "Weapon_Lsword_031": {
+   "en": "Iron Sledgehammer",
+   "zh-CN": "铁锤"
+  },
+  "Weapon_Lsword_032": {
+   "en": "Woodcutter's Axe",
+   "zh-CN": "樵夫斧头"
+  },
+  "Weapon_Lsword_033": {
+   "en": "Great Flameblade",
+   "zh-CN": "火焰大剑"
+  },
+  "Weapon_Lsword_034": {
+   "en": "Great Frostblade",
+   "zh-CN": "冰雪大剑"
+  },
+  "Weapon_Lsword_035": {
+   "en": "Great Thunderblade",
+   "zh-CN": "雷电大剑"
+  },
+  "Weapon_Lsword_036": {
+   "en": "Cobble Crusher",
+   "zh-CN": "劈石剑"
+  },
+  "Weapon_Lsword_037": {
+   "en": "Stone Smasher",
+   "zh-CN": "碎岩剑"
+  },
+  "Weapon_Lsword_038": {
+   "en": "Boat Oar",
+   "zh-CN": "船桨"
+  },
+  "Weapon_Lsword_041": {
+   "en": "Eightfold Longblade",
+   "zh-CN": "戒心长刀"
+  },
+  "Weapon_Lsword_045": {
+   "en": "Farming Hoe",
+   "zh-CN": "农用锄头"
+  },
+  "Weapon_Lsword_047": {
+   "en": "Royal Guard's Claymore",
+   "zh-CN": "近卫双手剑"
+  },
+  "Weapon_Lsword_051": {
+   "en": "Giant Boomerang",
+   "zh-CN": "大飞旋镖",
+   "ja": "ビッグブーメラン"
+  },
+  "Weapon_Lsword_054": {
+   "en": "Boulder Breaker",
+   "zh-CN": "碎岩巨剑"
+  },
+  "Weapon_Lsword_055": {
+   "en": "Edge of Duality",
+   "zh-CN": "静心大剑"
+  },
+  "Weapon_Lsword_056": {
+   "en": "Korok Leaf",
+   "zh-CN": "克洛格的团扇",
+   "ja": "コログのうちわ"
+  },
+  "Weapon_Lsword_074": {
+   "en": "Windcleaver",
+   "zh-CN": "斩风刀"
+  },
+  "Weapon_Shield_001": {
+   "en": "Wooden Shield",
+   "zh-CN": "木盾"
+  },
+  "Weapon_Shield_002": {
+   "en": "Soldier’s Shield",
+   "zh-CN": "士兵盾"
+  },
+  "Weapon_Shield_003": {
+   "en": "Knight's Shield",
+   "zh-CN": "骑士盾"
+  },
+  "Weapon_Shield_004": {
+   "en": "Boko Shield",
+   "zh-CN": "波克盾",
+   "ja": "ボコ"
+  },
+  "Weapon_Shield_005": {
+   "en": "Spiked Boko Shield",
+   "zh-CN": "尖刺波克盾",
+   "ja": "トゲボコ"
+  },
+  "Weapon_Shield_006": {
+   "en": "Dragonbone Boko Shield",
+   "zh-CN": "龙骨波克盾"
+  },
+  "Weapon_Shield_007": {
+   "en": "Lizal Shield",
+   "zh-CN": "蜥蜴盾",
+   "ja": "リザルシールド"
+  },
+  "Weapon_Shield_008": {
+   "en": "Reinforced Lizal Shield",
+   "zh-CN": "强力蜥蜴盾"
+  },
+  "Weapon_Shield_009": {
+   "en": "Steel Lizal Shield",
+   "zh-CN": "钢铁蜥蜴盾"
+  },
+  "Weapon_Shield_013": {
+   "en": "Guardian Shield",
+   "zh-CN": "守护者之盾",
+   "ja": "ガーディアンガード"
+  },
+  "Weapon_Shield_014": {
+   "en": "Guardian Shield+",
+   "zh-CN": "守护者之盾+",
+   "ja": "ガーディアンガード"
+  },
+  "Weapon_Shield_015": {
+   "en": "Guardian Shield++",
+   "zh-CN": "守护者之盾++",
+   "ja": "ガーディアンガード"
+  },
+  "Weapon_Shield_016": {
+   "en": "Lynel Shield",
+   "zh-CN": "莱尼尔盾",
+   "ja": "ライネルの"
+  },
+  "Weapon_Shield_017": {
+   "en": "Mighty Lynel Shield",
+   "zh-CN": "兽王盾"
+  },
+  "Weapon_Shield_018": {
+   "en": "Savage Lynel Shield",
+   "zh-CN": "兽神盾"
+  },
+  "Weapon_Shield_021": {
+   "en": "Rusty Shield",
+   "zh-CN": "生锈的盾"
+  },
+  "Weapon_Shield_022": {
+   "en": "Royal Shield",
+   "zh-CN": "王族盾"
+  },
+  "Weapon_Shield_023": {
+   "en": "Forest Dweller's Shield",
+   "zh-CN": "森民盾"
+  },
+  "Weapon_Shield_025": {
+   "en": "Silver Shield",
+   "zh-CN": "卓拉盾",
+   "ja": "ゾーラの"
+  },
+  "Weapon_Shield_026": {
+   "en": "Gerudo Shield",
+   "zh-CN": "格鲁德盾",
+   "ja": "ゲルドの"
+  },
+  "Weapon_Shield_030": {
+   "en": "Hylian Shield",
+   "zh-CN": "海利亚盾",
+   "ja": "ハイリアの"
+  },
+  "Weapon_Shield_031": {
+   "en": "Hunter's Shield",
+   "zh-CN": "兔纹盾",
+   "ja": "ウサギ"
+  },
+  "Weapon_Shield_032": {
+   "en": "Fisherman's Shield",
+   "zh-CN": "鱼纹盾"
+  },
+  "Weapon_Shield_033": {
+   "en": "Royal Guard's Shield",
+   "zh-CN": "近卫盾"
+  },
+  "Weapon_Shield_034": {
+   "en": "Emblazoned Shield",
+   "zh-CN": "兽纹盾",
+   "ja": "ケモノ"
+  },
+  "Weapon_Shield_035": {
+   "en": "Traveler's Shield",
+   "zh-CN": "旅人盾"
+  },
+  "Weapon_Shield_036": {
+   "en": "Radiant Shield",
+   "zh-CN": "太阳盾"
+  },
+  "Weapon_Shield_037": {
+   "en": "Daybreaker",
+   "zh-CN": "七宝盾"
+  },
+  "Weapon_Shield_038": {
+   "en": "Ancient Shield",
+   "zh-CN": "古代兵装·盾"
+  },
+  "Weapon_Shield_040": {
+   "en": "Pot Lid",
+   "zh-CN": "锅盖",
+   "ja": "ナベのフタ"
+  },
+  "Weapon_Shield_041": {
+   "en": "Shield of the Mind's Eye",
+   "zh-CN": "护心盾"
+  },
+  "Weapon_Shield_042": {
+   "en": "Kite Shield",
+   "zh-CN": "风筝盾"
+  },
+  "Weapon_Spear_001": {
+   "en": "Traveler's Spear",
+   "zh-CN": "旅人之枪"
+  },
+  "Weapon_Spear_002": {
+   "en": "Soldier's Spear",
+   "zh-CN": "士兵之枪"
+  },
+  "Weapon_Spear_003": {
+   "en": "Knight's Halberd",
+   "zh-CN": "骑士之枪"
+  },
+  "Weapon_Spear_004": {
+   "en": "Boko Spear",
+   "zh-CN": "波克枪",
+   "ja": "ボコ"
+  },
+  "Weapon_Spear_005": {
+   "en": "Spiked Boko Spear",
+   "zh-CN": "尖刺波克枪",
+   "ja": "トゲボコ"
+  },
+  "Weapon_Spear_006": {
+   "en": "Dragonbone Boko Spear",
+   "zh-CN": "龙骨波克枪"
+  },
+  "Weapon_Spear_007": {
+   "en": "Lizal Spear",
+   "zh-CN": "蜥蜴枪",
+   "ja": "リザルスピア"
+  },
+  "Weapon_Spear_008": {
+   "en": "Enhanced Lizal Spear",
+   "zh-CN": "强力蜥蜴枪"
+  },
+  "Weapon_Spear_009": {
+   "en": "Forked Lizal Spear",
+   "zh-CN": "双头蜥蜴枪"
+  },
+  "Weapon_Spear_010": {
+   "en": "Moblin Spear",
+   "zh-CN": "莫力布林枪",
+   "ja": "モリブリン"
+  },
+  "Weapon_Spear_011": {
+   "en": "Spiked Moblin Spear",
+   "zh-CN": "尖刺莫力布林枪",
+   "ja": "トゲモリブリン"
+  },
+  "Weapon_Spear_012": {
+   "en": "Dragonbone Moblin Spear",
+   "zh-CN": "龙骨莫力布林枪"
+  },
+  "Weapon_Spear_013": {
+   "en": "Guardian Spear",
+   "zh-CN": "守护者之枪",
+   "ja": "ガーディアンランス"
+  },
+  "Weapon_Spear_014": {
+   "en": "Guardian Spear+",
+   "zh-CN": "守护者之枪+",
+   "ja": "ガーディアンランス"
+  },
+  "Weapon_Spear_015": {
+   "en": "Guardian Spear++",
+   "zh-CN": "守护者之枪++",
+   "ja": "ガーディアンランス"
+  },
+  "Weapon_Spear_016": {
+   "en": "Lynel Spear",
+   "zh-CN": "莱尼尔之枪",
+   "ja": "ライネルの"
+  },
+  "Weapon_Spear_017": {
+   "en": "Mighty Lynel Spear",
+   "zh-CN": "兽王枪"
+  },
+  "Weapon_Spear_018": {
+   "en": "Savage Lynel Spear",
+   "zh-CN": "兽神枪"
+  },
+  "Weapon_Spear_021": {
+   "en": "Rusty Halberd",
+   "zh-CN": "生锈的枪"
+  },
+  "Weapon_Spear_022": {
+   "en": "Farmer's Pitchfork",
+   "zh-CN": "农用钉耙"
+  },
+  "Weapon_Spear_023": {
+   "en": "Ancient Spear",
+   "zh-CN": "古代兵装·枪"
+  },
+  "Weapon_Spear_024": {
+   "en": "Royal Halberd",
+   "zh-CN": "王族之枪"
+  },
+  "Weapon_Spear_025": {
+   "en": "Forest Dweller's Spear",
+   "zh-CN": "森民之枪"
+  },
+  "Weapon_Spear_027": {
+   "en": "Zora Spear",
+   "zh-CN": "卓拉之枪",
+   "ja": "ゾーラの"
+  },
+  "Weapon_Spear_028": {
+   "en": "Silverscale Spear",
+   "zh-CN": "银鳞之枪"
+  },
+  "Weapon_Spear_029": {
+   "en": "Gerudo Spear",
+   "zh-CN": "格鲁德之枪",
+   "ja": "ゲルドの"
+  },
+  "Weapon_Spear_030": {
+   "en": "Throwing Spear",
+   "zh-CN": "投枪"
+  },
+  "Weapon_Spear_031": {
+   "en": "Drillshaft",
+   "zh-CN": "削岩棒"
+  },
+  "Weapon_Spear_032": {
+   "en": "Feathered Spear",
+   "zh-CN": "斩风羽枪"
+  },
+  "Weapon_Spear_033": {
+   "en": "Flamespear",
+   "zh-CN": "火焰枪"
+  },
+  "Weapon_Spear_034": {
+   "en": "Frostspear",
+   "zh-CN": "冰雪枪"
+  },
+  "Weapon_Spear_035": {
+   "en": "Thunderspear",
+   "zh-CN": "雷电枪"
+  },
+  "Weapon_Spear_036": {
+   "en": "Wooden Mop",
+   "zh-CN": "木拖把"
+  },
+  "Weapon_Spear_037": {
+   "en": "Serpentine Spear",
+   "zh-CN": "蜿蜒之枪"
+  },
+  "Weapon_Spear_038": {
+   "en": "Fishing Harpoon",
+   "zh-CN": "渔夫的鱼叉"
+  },
+  "Weapon_Spear_047": {
+   "en": "Royal Guard's Spear",
+   "zh-CN": "近卫之枪"
+  },
+  "Weapon_Spear_049": {
+   "en": "Ceremonial Trident",
+   "zh-CN": "祭祀之枪"
+  },
+  "Weapon_Spear_050": {
+   "en": "Lightscale Trident",
+   "zh-CN": "光鳞之枪"
+  },
+  "Weapon_Sword_001": {
+   "en": "Traveler's Sword",
+   "zh-CN": "旅人之剑"
+  },
+  "Weapon_Sword_002": {
+   "en": "Soldier's Broadsword",
+   "zh-CN": "士兵之剑"
+  },
+  "Weapon_Sword_003": {
+   "en": "Knight's Broadsword",
+   "zh-CN": "骑士之剑"
+  },
+  "Weapon_Sword_004": {
+   "en": "Boko Club",
+   "zh-CN": "波克棒",
+   "ja": "ボコこん"
+  },
+  "Weapon_Sword_005": {
+   "en": "Spiked Boko Club",
+   "zh-CN": "尖刺波克棒",
+   "ja": "トゲボコこん"
+  },
+  "Weapon_Sword_006": {
+   "en": "Dragonbone Boko Club",
+   "zh-CN": "龙骨波克棒"
+  },
+  "Weapon_Sword_007": {
+   "en": "Lizal Boomerang",
+   "zh-CN": "蜥蜴飞旋镖",
+   "ja": "リザルブーメラン"
+  },
+  "Weapon_Sword_008": {
+   "en": "Lizal Forked Boomerang",
+   "zh-CN": "强力蜥蜴飞旋镖"
+  },
+  "Weapon_Sword_009": {
+   "en": "Lizal Tri-Boomerang",
+   "zh-CN": "三叉蜥蜴飞旋镖"
+  },
+  "Weapon_Sword_013": {
+   "en": "Guardian Sword",
+   "zh-CN": "守护者匕首",
+   "ja": "ガーディアンナイフ"
+  },
+  "Weapon_Sword_014": {
+   "en": "Guardian Sword+",
+   "zh-CN": "守护者匕首+",
+   "ja": "ガーディアンナイフ"
+  },
+  "Weapon_Sword_015": {
+   "en": "Guardian Sword++",
+   "zh-CN": "守护者匕首++",
+   "ja": "ガーディアンナイフ"
+  },
+  "Weapon_Sword_016": {
+   "en": "Lynel Sword",
+   "zh-CN": "莱尼尔之剑",
+   "ja": "ライネルの"
+  },
+  "Weapon_Sword_017": {
+   "en": "Mighty Lynel Sword",
+   "zh-CN": "兽王剑"
+  },
+  "Weapon_Sword_018": {
+   "en": "Savage Lynel Sword",
+   "zh-CN": "兽神剑"
+  },
+  "Weapon_Sword_019": {
+   "en": "Bokoblin Arm",
+   "zh-CN": "波克布林之骨",
+   "ja": "ボコブリンの"
+  },
+  "Weapon_Sword_020": {
+   "en": "Lizalfos Arm",
+   "zh-CN": "蜥蜴战士之骨",
+   "ja": "リザルフォスの"
+  },
+  "Weapon_Sword_021": {
+   "en": "Rusty Broadsword",
+   "zh-CN": "生锈的剑"
+  },
+  "Weapon_Sword_022": {
+   "en": "Soup Ladle",
+   "zh-CN": "木汤勺"
+  },
+  "Weapon_Sword_023": {
+   "en": "Ancient Short Sword",
+   "zh-CN": "古代兵装·剑"
+  },
+  "Weapon_Sword_024": {
+   "en": "Royal Broadsword",
+   "zh-CN": "王族之剑"
+  },
+  "Weapon_Sword_025": {
+   "en": "Forest Dweller's Sword",
+   "zh-CN": "森民之剑"
+  },
+  "Weapon_Sword_027": {
+   "en": "Zora Sword",
+   "zh-CN": "卓拉之剑",
+   "ja": "ゾーラの"
+  },
+  "Weapon_Sword_029": {
+   "en": "Gerudo Scimitar",
+   "zh-CN": "格鲁德匕首",
+   "ja": "ゲルドのナイフ"
+  },
+  "Weapon_Sword_030": {
+   "en": "Moonlight Scimitar",
+   "zh-CN": "月光匕首"
+  },
+  "Weapon_Sword_031": {
+   "en": "Feathered Edge",
+   "zh-CN": "斩风羽剑"
+  },
+  "Weapon_Sword_033": {
+   "en": "Flameblade",
+   "zh-CN": "火焰剑"
+  },
+  "Weapon_Sword_034": {
+   "en": "Frostblade",
+   "zh-CN": "冰雪剑"
+  },
+  "Weapon_Sword_035": {
+   "en": "Thunderblade",
+   "zh-CN": "雷电剑"
+  },
+  "Weapon_Sword_040": {
+   "en": "Spring-Loaded Hammer",
+   "zh-CN": "弹簧锤",
+   "ja": "ボヨーンハンマー"
+  },
+  "Weapon_Sword_041": {
+   "en": "Eightfold Blade",
+   "zh-CN": "戒心小刀"
+  },
+  "Weapon_Sword_043": {
+   "en": "Torch",
+   "zh-CN": "火把",
+   "ja": "たいまつ"
+  },
+  "Weapon_Sword_044": {
+   "en": "Tree Branch",
+   "zh-CN": "木枝"
+  },
+  "Weapon_Sword_047": {
+   "en": "Royal Guard's Sword",
+   "zh-CN": "近卫之剑"
+  },
+  "Weapon_Sword_048": {
+   "en": "Meteor Rod",
+   "zh-CN": "陨石杖",
+   "ja": "メテオロッド"
+  },
+  "Weapon_Sword_049": {
+   "en": "Blizzard Rod",
+   "zh-CN": "冰冻杖",
+   "ja": "フリーズロッド"
+  },
+  "Weapon_Sword_050": {
+   "en": "Thunderstorm Rod",
+   "zh-CN": "雷电杖",
+   "ja": "ボルテージロッド"
+  },
+  "Weapon_Sword_051": {
+   "en": "Boomerang",
+   "zh-CN": "飞旋镖",
+   "ja": "ブーメラン"
+  },
+  "Weapon_Sword_052": {
+   "en": "Scimitar of the Seven",
+   "zh-CN": "七宝匕首"
+  },
+  "Weapon_Sword_053": {
+   "en": "Vicious Sickle",
+   "zh-CN": "夺命镰刀"
+  },
+  "Weapon_Sword_060": {
+   "en": "Fire Rod",
+   "zh-CN": "火焰杖",
+   "ja": "ファイアロッド"
+  },
+  "Weapon_Sword_061": {
+   "en": "Ice Rod",
+   "zh-CN": "冰雪杖",
+   "ja": "アイスロッド"
+  },
+  "Weapon_Sword_062": {
+   "en": "Lightning Rod",
+   "zh-CN": "电击杖",
+   "ja": "エレキロッド"
+  },
+  "Weapon_Sword_070": {
+   "en": "Master Sword",
+   "zh-CN": "大师之剑",
+   "ja": "マスターソード"
+  },
+  "Weapon_Sword_073": {
+   "en": "Demon Carver",
+   "zh-CN": "恶魔圆刃"
+  },
+  "Weapon_Sword_502": {
+   "en": "One-Hit Obliterator",
+   "zh-CN": "必杀之剑"
+  }
+ },
+ "armor": {
+  "Armor_001_Head": {
+   "en": "Hylian Hood",
+   "zh-CN": "海利亚兜帽",
+   "ja": "ハイリアのフード"
+  },
+  "Armor_001_Lower": {
+   "en": "Hylian Trousers",
+   "zh-CN": "海利亚裤子",
+   "ja": "ハイリアのズボン"
+  },
+  "Armor_001_Upper": {
+   "en": "Hylian Tunic",
+   "zh-CN": "海利亚服",
+   "ja": "ハイリアの"
+  },
+  "Armor_002_Head": {
+   "en": "Hylian Hood",
+   "zh-CN": "海利亚兜帽",
+   "ja": "ハイリアのフード"
+  },
+  "Armor_002_Lower": {
+   "en": "Hylian Trousers",
+   "zh-CN": "海利亚裤子",
+   "ja": "ハイリアのズボン"
+  },
+  "Armor_002_Upper": {
+   "en": "Hylian Tunic",
+   "zh-CN": "海利亚服",
+   "ja": "ハイリアの"
+  },
+  "Armor_003_Head": {
+   "en": "Hylian Hood",
+   "zh-CN": "海利亚兜帽",
+   "ja": "ハイリアのフード"
+  },
+  "Armor_003_Lower": {
+   "en": "Hylian Trousers",
+   "zh-CN": "海利亚裤子",
+   "ja": "ハイリアのズボン"
+  },
+  "Armor_003_Upper": {
+   "en": "Hylian Tunic",
+   "zh-CN": "海利亚服",
+   "ja": "ハイリアの"
+  },
+  "Armor_004_Head": {
+   "en": "Hylian Hood",
+   "zh-CN": "海利亚兜帽",
+   "ja": "ハイリアのフード"
+  },
+  "Armor_004_Lower": {
+   "en": "Hylian Trousers",
+   "zh-CN": "海利亚裤子",
+   "ja": "ハイリアのズボン"
+  },
+  "Armor_004_Upper": {
+   "en": "Hylian Tunic",
+   "zh-CN": "海利亚服",
+   "ja": "ハイリアの"
+  },
+  "Armor_005_Head": {
+   "en": "Cap of the Wild",
+   "zh-CN": "旷野之勇者帽子"
+  },
+  "Armor_005_Lower": {
+   "en": "Trousers of the Wild",
+   "zh-CN": "旷野之勇者裤子"
+  },
+  "Armor_005_Upper": {
+   "en": "Tunic of the Wild",
+   "zh-CN": "旷野之勇者服"
+  },
+  "Armor_006_Head": {
+   "en": "Zora Helm",
+   "zh-CN": "卓拉头盔",
+   "ja": "ゾーラの"
+  },
+  "Armor_006_Lower": {
+   "en": "Zora Greaves",
+   "zh-CN": "卓拉护胫",
+   "ja": "ゾーラのすねあて"
+  },
+  "Armor_006_Upper": {
+   "en": "Zora Armor",
+   "zh-CN": "卓拉铠甲",
+   "ja": "ゾーラの"
+  },
+  "Armor_007_Head": {
+   "en": "Zora Helm",
+   "zh-CN": "卓拉头盔",
+   "ja": "ゾーラの"
+  },
+  "Armor_007_Lower": {
+   "en": "Zora Greaves",
+   "zh-CN": "卓拉护胫",
+   "ja": "ゾーラのすねあて"
+  },
+  "Armor_007_Upper": {
+   "en": "Zora Armor",
+   "zh-CN": "卓拉铠甲",
+   "ja": "ゾーラの"
+  },
+  "Armor_008_Head": {
+   "en": "Desert Voe Headband",
+   "zh-CN": "热沙护额"
+  },
+  "Armor_008_Lower": {
+   "en": "Desert Voe Trousers",
+   "zh-CN": "热沙裤子"
+  },
+  "Armor_008_Upper": {
+   "en": "Desert Voe Spaulder",
+   "zh-CN": "热沙护肩"
+  },
+  "Armor_009_Head": {
+   "en": "Snowquill Headdress",
+   "zh-CN": "防雪羽饰"
+  },
+  "Armor_009_Lower": {
+   "en": "Snowquill Trousers",
+   "zh-CN": "利特的羽绒裤",
+   "ja": "リトの"
+  },
+  "Armor_009_Upper": {
+   "en": "Snowquill Tunic",
+   "zh-CN": "利特的羽绒服",
+   "ja": "リトの"
+  },
+  "Armor_011_Head": {
+   "en": "Flamebreaker Helm",
+   "zh-CN": "耐火石盔"
+  },
+  "Armor_011_Lower": {
+   "en": "Flamebreaker Boots",
+   "zh-CN": "耐火石鞋"
+  },
+  "Armor_011_Upper": {
+   "en": "Flamebreaker Armor",
+   "zh-CN": "耐火石铠"
+  },
+  "Armor_012_Head": {
+   "en": "Stealth Mask",
+   "zh-CN": "潜行面罩"
+  },
+  "Armor_012_Lower": {
+   "en": "Stealth Tights",
+   "zh-CN": "潜行紧身裤"
+  },
+  "Armor_012_Upper": {
+   "en": "Stealth Chest Guard",
+   "zh-CN": "潜行紧身服"
+  },
+  "Armor_014_Head": {
+   "en": "Climber's Bandanna",
+   "zh-CN": "攀登头巾",
+   "ja": "クライムバンダナ"
+  },
+  "Armor_014_Lower": {
+   "en": "Climbing Boots",
+   "zh-CN": "攀登鞋",
+   "ja": "クライムシューズ"
+  },
+  "Armor_014_Upper": {
+   "en": "Climbing Gear",
+   "zh-CN": "攀登护手",
+   "ja": "クライムグローブ"
+  },
+  "Armor_015_Head": {
+   "en": "Hylian Hood",
+   "zh-CN": "海利亚兜帽",
+   "ja": "ハイリアのフード"
+  },
+  "Armor_015_Lower": {
+   "en": "Hylian Trousers",
+   "zh-CN": "海利亚裤子",
+   "ja": "ハイリアのズボン"
+  },
+  "Armor_015_Upper": {
+   "en": "Hylian Tunic",
+   "zh-CN": "海利亚服",
+   "ja": "ハイリアの"
+  },
+  "Armor_017_Head": {
+   "en": "Radiant Mask",
+   "zh-CN": "夜光面罩"
+  },
+  "Armor_017_Lower": {
+   "en": "Radiant Tights",
+   "zh-CN": "夜光紧身裤"
+  },
+  "Armor_017_Upper": {
+   "en": "Radiant Shirt",
+   "zh-CN": "夜光紧身服"
+  },
+  "Armor_020_Head": {
+   "en": "Soldier's Helm",
+   "zh-CN": "海利亚士兵头盔",
+   "ja": "ハイリア"
+  },
+  "Armor_020_Lower": {
+   "en": "Soldier's Greaves",
+   "zh-CN": "海利亚士兵护胫",
+   "ja": "ハイリア"
+  },
+  "Armor_020_Upper": {
+   "en": "Soldier's Armor",
+   "zh-CN": "海利亚士兵铠甲",
+   "ja": "ハイリア"
+  },
+  "Armor_021_Head": {
+   "en": "Ancient Helm",
+   "zh-CN": "古代兵装·头盔"
+  },
+  "Armor_021_Lower": {
+   "en": "Ancient Greaves",
+   "zh-CN": "古代兵装·下身铠"
+  },
+  "Armor_021_Upper": {
+   "en": "Ancient Cuirass",
+   "zh-CN": "古代兵装·上身铠"
+  },
+  "Armor_022_Head": {
+   "en": "Bokoblin Mask",
+   "zh-CN": "波克布林面罩",
+   "ja": "ボコブリンマスク"
+  },
+  "Armor_024_Head": {
+   "en": "Diamond Circlet",
+   "zh-CN": "钻石头饰",
+   "ja": "ダイヤの"
+  },
+  "Armor_025_Head": {
+   "en": "Ruby Circlet",
+   "zh-CN": "红宝石头饰",
+   "ja": "ルビーの"
+  },
+  "Armor_026_Head": {
+   "en": "Sapphire Circlet",
+   "zh-CN": "蓝宝石头饰",
+   "ja": "サファイアの"
+  },
+  "Armor_027_Head": {
+   "en": "Topaz Earrings",
+   "zh-CN": "黄玉耳坠",
+   "ja": "トパーズの"
+  },
+  "Armor_028_Head": {
+   "en": "Opal Earrings",
+   "zh-CN": "蛋白石耳坠",
+   "ja": "オパールの"
+  },
+  "Armor_029_Head": {
+   "en": "Amber Earrings",
+   "zh-CN": "琥珀耳坠",
+   "ja": "コハクの"
+  },
+  "Armor_035_Head": {
+   "en": "Cap of the Wild",
+   "zh-CN": "旷野之勇者帽子"
+  },
+  "Armor_035_Lower": {
+   "en": "Trousers of the Wild",
+   "zh-CN": "旷野之勇者裤子"
+  },
+  "Armor_035_Upper": {
+   "en": "Tunic of the Wild",
+   "zh-CN": "旷野之勇者服"
+  },
+  "Armor_036_Head": {
+   "en": "Snowquill Headdress",
+   "zh-CN": "防雪羽饰"
+  },
+  "Armor_036_Lower": {
+   "en": "Snowquill Trousers",
+   "zh-CN": "利特的羽绒裤",
+   "ja": "リトの"
+  },
+  "Armor_036_Upper": {
+   "en": "Snowquill Tunic",
+   "zh-CN": "利特的羽绒服",
+   "ja": "リトの"
+  },
+  "Armor_037_Head": {
+   "en": "Flamebreaker Helm",
+   "zh-CN": "耐火石盔"
+  },
+  "Armor_037_Lower": {
+   "en": "Flamebreaker Boots",
+   "zh-CN": "耐火石鞋"
+  },
+  "Armor_037_Upper": {
+   "en": "Flamebreaker Armor",
+   "zh-CN": "耐火石铠"
+  },
+  "Armor_039_Head": {
+   "en": "Cap of the Wild",
+   "zh-CN": "旷野之勇者帽子"
+  },
+  "Armor_039_Lower": {
+   "en": "Trousers of the Wild",
+   "zh-CN": "旷野之勇者裤子"
+  },
+  "Armor_039_Upper": {
+   "en": "Tunic of the Wild",
+   "zh-CN": "旷野之勇者服"
+  },
+  "Armor_040_Head": {
+   "en": "Desert Voe Headband",
+   "zh-CN": "热沙护额"
+  },
+  "Armor_040_Lower": {
+   "en": "Desert Voe Trousers",
+   "zh-CN": "热沙裤子"
+  },
+  "Armor_040_Upper": {
+   "en": "Desert Voe Spaulder",
+   "zh-CN": "热沙护肩"
+  },
+  "Armor_042_Head": {
+   "en": "Stealth Mask",
+   "zh-CN": "潜行面罩"
+  },
+  "Armor_042_Lower": {
+   "en": "Stealth Tights",
+   "zh-CN": "潜行紧身裤"
+  },
+  "Armor_042_Upper": {
+   "en": "Stealth Chest Guard",
+   "zh-CN": "潜行紧身服"
+  },
+  "Armor_043_Lower": {
+   "en": "Well-Worn Trousers",
+   "zh-CN": "老旧的裤子"
+  },
+  "Armor_043_Upper": {
+   "en": "Old Shirt",
+   "zh-CN": "老旧的衬衫"
+  },
+  "Armor_044_Upper": {
+   "en": "Warm Doublet",
+   "zh-CN": "防寒服"
+  },
+  "Armor_045_Head": {
+   "en": "Moblin Mask",
+   "zh-CN": "莫力布林面罩",
+   "ja": "モリブリンマスク"
+  },
+  "Armor_046_Head": {
+   "en": "Rubber Helm",
+   "zh-CN": "橡胶头盔",
+   "ja": "ラバーキャップ"
+  },
+  "Armor_046_Lower": {
+   "en": "Rubber Tights",
+   "zh-CN": "橡胶紧身裤",
+   "ja": "ラバータイツ"
+  },
+  "Armor_046_Upper": {
+   "en": "Rubber Armor",
+   "zh-CN": "橡胶紧身服",
+   "ja": "ラバースーツ"
+  },
+  "Armor_048_Head": {
+   "en": "Barbarian Helm",
+   "zh-CN": "蛮族头盔"
+  },
+  "Armor_048_Lower": {
+   "en": "Barbarian Leg Wraps",
+   "zh-CN": "蛮族短裤"
+  },
+  "Armor_048_Upper": {
+   "en": "Barbarian Armor",
+   "zh-CN": "蛮族服"
+  },
+  "Armor_049_Lower": {
+   "en": "Sand Boots",
+   "zh-CN": "沙地靴",
+   "ja": "サンドブーツ"
+  },
+  "Armor_053_Head": {
+   "en": "Gerudo Veil",
+   "zh-CN": "淑女面罩"
+  },
+  "Armor_053_Lower": {
+   "en": "Gerudo Sirwal",
+   "zh-CN": "淑女裤子"
+  },
+  "Armor_053_Upper": {
+   "en": "Gerudo Top",
+   "zh-CN": "淑女服"
+  },
+  "Armor_055_Head": {
+   "en": "Lizalfos Mask",
+   "zh-CN": "蜥蜴战士面罩",
+   "ja": "リザルフォスマスク"
+  },
+  "Armor_056_Head": {
+   "en": "Lynel Mask",
+   "zh-CN": "莱尼尔面罩",
+   "ja": "ライネルマスク"
+  },
+  "Armor_060_Head": {
+   "en": "Cap of the Wild",
+   "zh-CN": "旷野之勇者帽子"
+  },
+  "Armor_060_Lower": {
+   "en": "Trousers of the Wild",
+   "zh-CN": "旷野之勇者裤子"
+  },
+  "Armor_060_Upper": {
+   "en": "Tunic of the Wild",
+   "zh-CN": "旷野之勇者服"
+  },
+  "Armor_061_Head": {
+   "en": "Cap of the Wild",
+   "zh-CN": "旷野之勇者帽子"
+  },
+  "Armor_061_Lower": {
+   "en": "Trousers of the Wild",
+   "zh-CN": "旷野之勇者裤子"
+  },
+  "Armor_061_Upper": {
+   "en": "Tunic of the Wild",
+   "zh-CN": "旷野之勇者服"
+  },
+  "Armor_062_Head": {
+   "en": "Zora Helm",
+   "zh-CN": "卓拉头盔",
+   "ja": "ゾーラの"
+  },
+  "Armor_062_Lower": {
+   "en": "Zora Greaves",
+   "zh-CN": "卓拉护胫",
+   "ja": "ゾーラのすねあて"
+  },
+  "Armor_062_Upper": {
+   "en": "Zora Armor",
+   "zh-CN": "卓拉铠甲",
+   "ja": "ゾーラの"
+  },
+  "Armor_063_Head": {
+   "en": "Zora Helm",
+   "zh-CN": "卓拉头盔",
+   "ja": "ゾーラの"
+  },
+  "Armor_063_Lower": {
+   "en": "Zora Greaves",
+   "zh-CN": "卓拉护胫",
+   "ja": "ゾーラのすねあて"
+  },
+  "Armor_063_Upper": {
+   "en": "Zora Armor",
+   "zh-CN": "卓拉铠甲",
+   "ja": "ゾーラの"
+  },
+  "Armor_064_Head": {
+   "en": "Zora Helm",
+   "zh-CN": "卓拉头盔",
+   "ja": "ゾーラの"
+  },
+  "Armor_064_Lower": {
+   "en": "Zora Greaves",
+   "zh-CN": "卓拉护胫",
+   "ja": "ゾーラのすねあて"
+  },
+  "Armor_064_Upper": {
+   "en": "Zora Armor",
+   "zh-CN": "卓拉铠甲",
+   "ja": "ゾーラの"
+  },
+  "Armor_065_Head": {
+   "en": "Desert Voe Headband",
+   "zh-CN": "热沙护额"
+  },
+  "Armor_065_Lower": {
+   "en": "Desert Voe Trousers",
+   "zh-CN": "热沙裤子"
+  },
+  "Armor_065_Upper": {
+   "en": "Desert Voe Spaulder",
+   "zh-CN": "热沙护肩"
+  },
+  "Armor_066_Head": {
+   "en": "Desert Voe Headband",
+   "zh-CN": "热沙护额"
+  },
+  "Armor_066_Lower": {
+   "en": "Desert Voe Trousers",
+   "zh-CN": "热沙裤子"
+  },
+  "Armor_066_Upper": {
+   "en": "Desert Voe Spaulder",
+   "zh-CN": "热沙护肩"
+  },
+  "Armor_067_Head": {
+   "en": "Desert Voe Headband",
+   "zh-CN": "热沙护额"
+  },
+  "Armor_067_Lower": {
+   "en": "Desert Voe Trousers",
+   "zh-CN": "热沙裤子"
+  },
+  "Armor_067_Upper": {
+   "en": "Desert Voe Spaulder",
+   "zh-CN": "热沙护肩"
+  },
+  "Armor_071_Head": {
+   "en": "Snowquill Headdress",
+   "zh-CN": "防雪羽饰"
+  },
+  "Armor_071_Lower": {
+   "en": "Snowquill Trousers",
+   "zh-CN": "利特的羽绒裤",
+   "ja": "リトの"
+  },
+  "Armor_071_Upper": {
+   "en": "Snowquill Tunic",
+   "zh-CN": "利特的羽绒服",
+   "ja": "リトの"
+  },
+  "Armor_072_Head": {
+   "en": "Snowquill Headdress",
+   "zh-CN": "防雪羽饰"
+  },
+  "Armor_072_Lower": {
+   "en": "Snowquill Trousers",
+   "zh-CN": "利特的羽绒裤",
+   "ja": "リトの"
+  },
+  "Armor_072_Upper": {
+   "en": "Snowquill Tunic",
+   "zh-CN": "利特的羽绒服",
+   "ja": "リトの"
+  },
+  "Armor_073_Head": {
+   "en": "Snowquill Headdress",
+   "zh-CN": "防雪羽饰"
+  },
+  "Armor_073_Lower": {
+   "en": "Snowquill Trousers",
+   "zh-CN": "利特的羽绒裤",
+   "ja": "リトの"
+  },
+  "Armor_073_Upper": {
+   "en": "Snowquill Tunic",
+   "zh-CN": "利特的羽绒服",
+   "ja": "リトの"
+  },
+  "Armor_074_Head": {
+   "en": "Flamebreaker Helm",
+   "zh-CN": "耐火石盔"
+  },
+  "Armor_074_Lower": {
+   "en": "Flamebreaker Boots",
+   "zh-CN": "耐火石鞋"
+  },
+  "Armor_074_Upper": {
+   "en": "Flamebreaker Armor",
+   "zh-CN": "耐火石铠"
+  },
+  "Armor_075_Head": {
+   "en": "Flamebreaker Helm",
+   "zh-CN": "耐火石盔"
+  },
+  "Armor_075_Lower": {
+   "en": "Flamebreaker Boots",
+   "zh-CN": "耐火石鞋"
+  },
+  "Armor_075_Upper": {
+   "en": "Flamebreaker Armor",
+   "zh-CN": "耐火石铠"
+  },
+  "Armor_076_Head": {
+   "en": "Flamebreaker Helm",
+   "zh-CN": "耐火石盔"
+  },
+  "Armor_076_Lower": {
+   "en": "Flamebreaker Boots",
+   "zh-CN": "耐火石鞋"
+  },
+  "Armor_076_Upper": {
+   "en": "Flamebreaker Armor",
+   "zh-CN": "耐火石铠"
+  },
+  "Armor_077_Head": {
+   "en": "Stealth Mask",
+   "zh-CN": "潜行面罩"
+  },
+  "Armor_077_Lower": {
+   "en": "Stealth Tights",
+   "zh-CN": "潜行紧身裤"
+  },
+  "Armor_077_Upper": {
+   "en": "Stealth Chest Guard",
+   "zh-CN": "潜行紧身服"
+  },
+  "Armor_078_Head": {
+   "en": "Stealth Mask",
+   "zh-CN": "潜行面罩"
+  },
+  "Armor_078_Lower": {
+   "en": "Stealth Tights",
+   "zh-CN": "潜行紧身裤"
+  },
+  "Armor_078_Upper": {
+   "en": "Stealth Chest Guard",
+   "zh-CN": "潜行紧身服"
+  },
+  "Armor_079_Head": {
+   "en": "Stealth Mask",
+   "zh-CN": "潜行面罩"
+  },
+  "Armor_079_Lower": {
+   "en": "Stealth Tights",
+   "zh-CN": "潜行紧身裤"
+  },
+  "Armor_079_Upper": {
+   "en": "Stealth Chest Guard",
+   "zh-CN": "潜行紧身服"
+  },
+  "Armor_083_Head": {
+   "en": "Climber's Bandanna",
+   "zh-CN": "攀登头巾",
+   "ja": "クライムバンダナ"
+  },
+  "Armor_083_Lower": {
+   "en": "Climbing Boots",
+   "zh-CN": "攀登鞋",
+   "ja": "クライムシューズ"
+  },
+  "Armor_083_Upper": {
+   "en": "Climbing Gear",
+   "zh-CN": "攀登护手",
+   "ja": "クライムグローブ"
+  },
+  "Armor_084_Head": {
+   "en": "Climber's Bandanna",
+   "zh-CN": "攀登头巾",
+   "ja": "クライムバンダナ"
+  },
+  "Armor_084_Lower": {
+   "en": "Climbing Boots",
+   "zh-CN": "攀登鞋",
+   "ja": "クライムシューズ"
+  },
+  "Armor_084_Upper": {
+   "en": "Climbing Gear",
+   "zh-CN": "攀登护手",
+   "ja": "クライムグローブ"
+  },
+  "Armor_085_Head": {
+   "en": "Climber's Bandanna",
+   "zh-CN": "攀登头巾",
+   "ja": "クライムバンダナ"
+  },
+  "Armor_085_Lower": {
+   "en": "Climbing Boots",
+   "zh-CN": "攀登鞋",
+   "ja": "クライムシューズ"
+  },
+  "Armor_085_Upper": {
+   "en": "Climbing Gear",
+   "zh-CN": "攀登护手",
+   "ja": "クライムグローブ"
+  },
+  "Armor_086_Head": {
+   "en": "Climber's Bandanna",
+   "zh-CN": "攀登头巾",
+   "ja": "クライムバンダナ"
+  },
+  "Armor_086_Lower": {
+   "en": "Climbing Boots",
+   "zh-CN": "攀登鞋",
+   "ja": "クライムシューズ"
+  },
+  "Armor_086_Upper": {
+   "en": "Climbing Gear",
+   "zh-CN": "攀登护手",
+   "ja": "クライムグローブ"
+  },
+  "Armor_087_Head": {
+   "en": "Radiant Mask",
+   "zh-CN": "夜光面罩"
+  },
+  "Armor_087_Lower": {
+   "en": "Radiant Tights",
+   "zh-CN": "夜光紧身裤"
+  },
+  "Armor_087_Upper": {
+   "en": "Radiant Shirt",
+   "zh-CN": "夜光紧身服"
+  },
+  "Armor_088_Head": {
+   "en": "Radiant Mask",
+   "zh-CN": "夜光面罩"
+  },
+  "Armor_088_Lower": {
+   "en": "Radiant Tights",
+   "zh-CN": "夜光紧身裤"
+  },
+  "Armor_088_Upper": {
+   "en": "Radiant Shirt",
+   "zh-CN": "夜光紧身服"
+  },
+  "Armor_089_Head": {
+   "en": "Radiant Mask",
+   "zh-CN": "夜光面罩"
+  },
+  "Armor_089_Lower": {
+   "en": "Radiant Tights",
+   "zh-CN": "夜光紧身裤"
+  },
+  "Armor_089_Upper": {
+   "en": "Radiant Shirt",
+   "zh-CN": "夜光紧身服"
+  },
+  "Armor_090_Head": {
+   "en": "Radiant Mask",
+   "zh-CN": "夜光面罩"
+  },
+  "Armor_090_Lower": {
+   "en": "Radiant Tights",
+   "zh-CN": "夜光紧身裤"
+  },
+  "Armor_090_Upper": {
+   "en": "Radiant Shirt",
+   "zh-CN": "夜光紧身服"
+  },
+  "Armor_095_Head": {
+   "en": "Soldier's Helm",
+   "zh-CN": "海利亚士兵头盔",
+   "ja": "ハイリア"
+  },
+  "Armor_095_Lower": {
+   "en": "Soldier's Greaves",
+   "zh-CN": "海利亚士兵护胫",
+   "ja": "ハイリア"
+  },
+  "Armor_095_Upper": {
+   "en": "Soldier's Armor",
+   "zh-CN": "海利亚士兵铠甲",
+   "ja": "ハイリア"
+  },
+  "Armor_096_Head": {
+   "en": "Soldier's Helm",
+   "zh-CN": "海利亚士兵头盔",
+   "ja": "ハイリア"
+  },
+  "Armor_096_Lower": {
+   "en": "Soldier's Greaves",
+   "zh-CN": "海利亚士兵护胫",
+   "ja": "ハイリア"
+  },
+  "Armor_096_Upper": {
+   "en": "Soldier's Armor",
+   "zh-CN": "海利亚士兵铠甲",
+   "ja": "ハイリア"
+  },
+  "Armor_097_Head": {
+   "en": "Soldier's Helm",
+   "zh-CN": "海利亚士兵头盔",
+   "ja": "ハイリア"
+  },
+  "Armor_097_Lower": {
+   "en": "Soldier's Greaves",
+   "zh-CN": "海利亚士兵护胫",
+   "ja": "ハイリア"
+  },
+  "Armor_097_Upper": {
+   "en": "Soldier's Armor",
+   "zh-CN": "海利亚士兵铠甲",
+   "ja": "ハイリア"
+  },
+  "Armor_098_Head": {
+   "en": "Soldier's Helm",
+   "zh-CN": "海利亚士兵头盔",
+   "ja": "ハイリア"
+  },
+  "Armor_098_Lower": {
+   "en": "Soldier's Greaves",
+   "zh-CN": "海利亚士兵护胫",
+   "ja": "ハイリア"
+  },
+  "Armor_098_Upper": {
+   "en": "Soldier's Armor",
+   "zh-CN": "海利亚士兵铠甲",
+   "ja": "ハイリア"
+  },
+  "Armor_099_Head": {
+   "en": "Ancient Helm",
+   "zh-CN": "古代兵装·头盔"
+  },
+  "Armor_099_Lower": {
+   "en": "Ancient Greaves",
+   "zh-CN": "古代兵装·下身铠"
+  },
+  "Armor_099_Upper": {
+   "en": "Ancient Cuirass",
+   "zh-CN": "古代兵装·上身铠"
+  },
+  "Armor_100_Head": {
+   "en": "Ancient Helm",
+   "zh-CN": "古代兵装·头盔"
+  },
+  "Armor_100_Lower": {
+   "en": "Ancient Greaves",
+   "zh-CN": "古代兵装·下身铠"
+  },
+  "Armor_100_Upper": {
+   "en": "Ancient Cuirass",
+   "zh-CN": "古代兵装·上身铠"
+  },
+  "Armor_101_Head": {
+   "en": "Ancient Helm",
+   "zh-CN": "古代兵装·头盔"
+  },
+  "Armor_101_Lower": {
+   "en": "Ancient Greaves",
+   "zh-CN": "古代兵装·下身铠"
+  },
+  "Armor_101_Upper": {
+   "en": "Ancient Cuirass",
+   "zh-CN": "古代兵装·上身铠"
+  },
+  "Armor_102_Head": {
+   "en": "Ancient Helm",
+   "zh-CN": "古代兵装·头盔"
+  },
+  "Armor_102_Lower": {
+   "en": "Ancient Greaves",
+   "zh-CN": "古代兵装·下身铠"
+  },
+  "Armor_102_Upper": {
+   "en": "Ancient Cuirass",
+   "zh-CN": "古代兵装·上身铠"
+  },
+  "Armor_103_Head": {
+   "en": "Rubber Helm",
+   "zh-CN": "橡胶头盔",
+   "ja": "ラバーキャップ"
+  },
+  "Armor_103_Lower": {
+   "en": "Rubber Tights",
+   "zh-CN": "橡胶紧身裤",
+   "ja": "ラバータイツ"
+  },
+  "Armor_103_Upper": {
+   "en": "Rubber Armor",
+   "zh-CN": "橡胶紧身服",
+   "ja": "ラバースーツ"
+  },
+  "Armor_104_Head": {
+   "en": "Rubber Helm",
+   "zh-CN": "橡胶头盔",
+   "ja": "ラバーキャップ"
+  },
+  "Armor_104_Lower": {
+   "en": "Rubber Tights",
+   "zh-CN": "橡胶紧身裤",
+   "ja": "ラバータイツ"
+  },
+  "Armor_104_Upper": {
+   "en": "Rubber Armor",
+   "zh-CN": "橡胶紧身服",
+   "ja": "ラバースーツ"
+  },
+  "Armor_105_Head": {
+   "en": "Rubber Helm",
+   "zh-CN": "橡胶头盔",
+   "ja": "ラバーキャップ"
+  },
+  "Armor_105_Lower": {
+   "en": "Rubber Tights",
+   "zh-CN": "橡胶紧身裤",
+   "ja": "ラバータイツ"
+  },
+  "Armor_105_Upper": {
+   "en": "Rubber Armor",
+   "zh-CN": "橡胶紧身服",
+   "ja": "ラバースーツ"
+  },
+  "Armor_106_Head": {
+   "en": "Rubber Helm",
+   "zh-CN": "橡胶头盔",
+   "ja": "ラバーキャップ"
+  },
+  "Armor_106_Lower": {
+   "en": "Rubber Tights",
+   "zh-CN": "橡胶紧身裤",
+   "ja": "ラバータイツ"
+  },
+  "Armor_106_Upper": {
+   "en": "Rubber Armor",
+   "zh-CN": "橡胶紧身服",
+   "ja": "ラバースーツ"
+  },
+  "Armor_111_Head": {
+   "en": "Barbarian Helm",
+   "zh-CN": "蛮族头盔"
+  },
+  "Armor_111_Lower": {
+   "en": "Barbarian Leg Wraps",
+   "zh-CN": "蛮族短裤"
+  },
+  "Armor_111_Upper": {
+   "en": "Barbarian Armor",
+   "zh-CN": "蛮族服"
+  },
+  "Armor_112_Head": {
+   "en": "Barbarian Helm",
+   "zh-CN": "蛮族头盔"
+  },
+  "Armor_112_Lower": {
+   "en": "Barbarian Leg Wraps",
+   "zh-CN": "蛮族短裤"
+  },
+  "Armor_112_Upper": {
+   "en": "Barbarian Armor",
+   "zh-CN": "蛮族服"
+  },
+  "Armor_113_Head": {
+   "en": "Barbarian Helm",
+   "zh-CN": "蛮族头盔"
+  },
+  "Armor_113_Lower": {
+   "en": "Barbarian Leg Wraps",
+   "zh-CN": "蛮族短裤"
+  },
+  "Armor_113_Upper": {
+   "en": "Barbarian Armor",
+   "zh-CN": "蛮族服"
+  },
+  "Armor_114_Head": {
+   "en": "Barbarian Helm",
+   "zh-CN": "蛮族头盔"
+  },
+  "Armor_114_Lower": {
+   "en": "Barbarian Leg Wraps",
+   "zh-CN": "蛮族短裤"
+  },
+  "Armor_114_Upper": {
+   "en": "Barbarian Armor",
+   "zh-CN": "蛮族服"
+  },
+  "Armor_115_Head": {
+   "en": "Thunder Helm",
+   "zh-CN": "雷鸣头盔"
+  },
+  "Armor_116_Upper": {
+   "en": "Champion's Tunic",
+   "zh-CN": "英杰服"
+  },
+  "Armor_117_Head": {
+   "en": "Diamond Circlet",
+   "zh-CN": "钻石头饰",
+   "ja": "ダイヤの"
+  },
+  "Armor_118_Head": {
+   "en": "Diamond Circlet",
+   "zh-CN": "钻石头饰",
+   "ja": "ダイヤの"
+  },
+  "Armor_119_Head": {
+   "en": "Diamond Circlet",
+   "zh-CN": "钻石头饰",
+   "ja": "ダイヤの"
+  },
+  "Armor_120_Head": {
+   "en": "Diamond Circlet",
+   "zh-CN": "钻石头饰",
+   "ja": "ダイヤの"
+  },
+  "Armor_121_Head": {
+   "en": "Ruby Circlet",
+   "zh-CN": "红宝石头饰",
+   "ja": "ルビーの"
+  },
+  "Armor_122_Head": {
+   "en": "Ruby Circlet",
+   "zh-CN": "红宝石头饰",
+   "ja": "ルビーの"
+  },
+  "Armor_123_Head": {
+   "en": "Ruby Circlet",
+   "zh-CN": "红宝石头饰",
+   "ja": "ルビーの"
+  },
+  "Armor_124_Head": {
+   "en": "Ruby Circlet",
+   "zh-CN": "红宝石头饰",
+   "ja": "ルビーの"
+  },
+  "Armor_125_Head": {
+   "en": "Sapphire Circlet",
+   "zh-CN": "蓝宝石头饰",
+   "ja": "サファイアの"
+  },
+  "Armor_126_Head": {
+   "en": "Sapphire Circlet",
+   "zh-CN": "蓝宝石头饰",
+   "ja": "サファイアの"
+  },
+  "Armor_127_Head": {
+   "en": "Sapphire Circlet",
+   "zh-CN": "蓝宝石头饰",
+   "ja": "サファイアの"
+  },
+  "Armor_128_Head": {
+   "en": "Sapphire Circlet",
+   "zh-CN": "蓝宝石头饰",
+   "ja": "サファイアの"
+  },
+  "Armor_129_Head": {
+   "en": "Topaz Earrings",
+   "zh-CN": "黄玉耳坠",
+   "ja": "トパーズの"
+  },
+  "Armor_130_Head": {
+   "en": "Topaz Earrings",
+   "zh-CN": "黄玉耳坠",
+   "ja": "トパーズの"
+  },
+  "Armor_131_Head": {
+   "en": "Topaz Earrings",
+   "zh-CN": "黄玉耳坠",
+   "ja": "トパーズの"
+  },
+  "Armor_132_Head": {
+   "en": "Topaz Earrings",
+   "zh-CN": "黄玉耳坠",
+   "ja": "トパーズの"
+  },
+  "Armor_133_Head": {
+   "en": "Opal Earrings",
+   "zh-CN": "蛋白石耳坠",
+   "ja": "オパールの"
+  },
+  "Armor_134_Head": {
+   "en": "Opal Earrings",
+   "zh-CN": "蛋白石耳坠",
+   "ja": "オパールの"
+  },
+  "Armor_135_Head": {
+   "en": "Opal Earrings",
+   "zh-CN": "蛋白石耳坠",
+   "ja": "オパールの"
+  },
+  "Armor_136_Head": {
+   "en": "Opal Earrings",
+   "zh-CN": "蛋白石耳坠",
+   "ja": "オパールの"
+  },
+  "Armor_137_Head": {
+   "en": "Amber Earrings",
+   "zh-CN": "琥珀耳坠",
+   "ja": "コハクの"
+  },
+  "Armor_138_Head": {
+   "en": "Amber Earrings",
+   "zh-CN": "琥珀耳坠",
+   "ja": "コハクの"
+  },
+  "Armor_139_Head": {
+   "en": "Amber Earrings",
+   "zh-CN": "琥珀耳坠",
+   "ja": "コハクの"
+  },
+  "Armor_140_Head": {
+   "en": "Amber Earrings",
+   "zh-CN": "琥珀耳坠",
+   "ja": "コハクの"
+  },
+  "Armor_140_Lower": {
+   "en": "Snow Boots",
+   "zh-CN": "雪地靴",
+   "ja": "スノーブーツ"
+  },
+  "Armor_141_Lower": {
+   "en": "Snow Boots",
+   "zh-CN": "雪地靴",
+   "ja": "スノーブーツ"
+  },
+  "Armor_148_Upper": {
+   "en": "Champion's Tunic",
+   "zh-CN": "英杰服"
+  },
+  "Armor_149_Upper": {
+   "en": "Champion's Tunic",
+   "zh-CN": "英杰服"
+  },
+  "Armor_150_Upper": {
+   "en": "Champion's Tunic",
+   "zh-CN": "英杰服"
+  },
+  "Armor_151_Upper": {
+   "en": "Champion's Tunic",
+   "zh-CN": "英杰服"
+  },
+  "Armor_152_Lower": {
+   "en": "Sand Boots",
+   "zh-CN": "沙地靴",
+   "ja": "サンドブーツ"
+  },
+  "Armor_153_Lower": {
+   "en": "Sand Boots",
+   "zh-CN": "沙地靴",
+   "ja": "サンドブーツ"
+  },
+  "Armor_154_Lower": {
+   "en": "Sand Boots",
+   "zh-CN": "沙地靴",
+   "ja": "サンドブーツ"
+  },
+  "Armor_155_Lower": {
+   "en": "Sand Boots",
+   "zh-CN": "沙地靴",
+   "ja": "サンドブーツ"
+  },
+  "Armor_156_Lower": {
+   "en": "Snow Boots",
+   "zh-CN": "雪地靴",
+   "ja": "スノーブーツ"
+  },
+  "Armor_157_Lower": {
+   "en": "Snow Boots",
+   "zh-CN": "雪地靴",
+   "ja": "スノーブーツ"
+  },
+  "Armor_158_Lower": {
+   "en": "Snow Boots",
+   "zh-CN": "雪地靴",
+   "ja": "スノーブーツ"
+  },
+  "Armor_159_Lower": {
+   "en": "Snow Boots",
+   "zh-CN": "雪地靴",
+   "ja": "スノーブーツ"
+  },
+  "Armor_160_Head": {
+   "en": "Dark Hood",
+   "zh-CN": "黑暗头套",
+   "ja": "ダークヘッド"
+  },
+  "Armor_160_Lower": {
+   "en": "Dark Trousers",
+   "zh-CN": "黑暗裤子",
+   "ja": "ダークレッグ"
+  },
+  "Armor_160_Upper": {
+   "en": "Dark Tunic",
+   "zh-CN": "黑暗外衣",
+   "ja": "ダークボディ"
+  },
+  "Armor_168_Head": {
+   "en": "Vah Naboris Divine Helm",
+   "zh-CN": "神兽兵装·娜波力斯"
+  },
+  "Armor_169_Head": {
+   "en": "Vah Naboris Divine Helm",
+   "zh-CN": "神兽兵装·娜波力斯"
+  },
+  "Armor_170_Upper": {
+   "en": "Nintendo Switch Shirt",
+   "zh-CN": "它的衬衫",
+   "ja": "アレのシャツ"
+  },
+  "Armor_171_Head": {
+   "en": "Phantom Helmet",
+   "zh-CN": "幻影头盔",
+   "ja": "ファントムの"
+  },
+  "Armor_171_Lower": {
+   "en": "Phantom Greaves",
+   "zh-CN": "幻影护胫",
+   "ja": "ファントムのすねあて"
+  },
+  "Armor_171_Upper": {
+   "en": "Phantom Armor",
+   "zh-CN": "幻影铠甲",
+   "ja": "ファントムの"
+  },
+  "Armor_172_Head": {
+   "en": "Majora's Mask",
+   "zh-CN": "魔吉拉的面具",
+   "ja": "ムジュラの"
+  },
+  "Armor_173_Head": {
+   "en": "Midna's Helmet",
+   "zh-CN": "米多娜的王冠",
+   "ja": "ミドナの"
+  },
+  "Armor_174_Head": {
+   "en": "Tingle's Hood",
+   "zh-CN": "汀空的头巾",
+   "ja": "チンクルの"
+  },
+  "Armor_174_Lower": {
+   "en": "Tingle's Tights",
+   "zh-CN": "汀空的裤子",
+   "ja": "チンクルのズボン"
+  },
+  "Armor_174_Upper": {
+   "en": "Tingle's Shirt",
+   "zh-CN": "汀空的衣服",
+   "ja": "チンクルの"
+  },
+  "Armor_175_Upper": {
+   "en": "Island Lobster Shirt",
+   "zh-CN": "蓝色大虾衬衫"
+  },
+  "Armor_176_Head": {
+   "en": "Korok Mask",
+   "zh-CN": "克洛格的面具",
+   "ja": "コログのお"
+  },
+  "Armor_177_Head": {
+   "en": "Ravio's Hood",
+   "zh-CN": "罗维奥的头巾",
+   "ja": "ラヴィオの"
+  },
+  "Armor_178_Head": {
+   "en": "Zant's Helmet",
+   "zh-CN": "藏特头盔",
+   "ja": "ザントの"
+  },
+  "Armor_179_Head": {
+   "en": "Royal Guard Cap",
+   "zh-CN": "近卫兵的帽子"
+  },
+  "Armor_179_Lower": {
+   "en": "Royal Guard Boots",
+   "zh-CN": "近卫兵的靴子"
+  },
+  "Armor_179_Upper": {
+   "en": "Royal Guard Uniform",
+   "zh-CN": "近卫兵的衣服"
+  },
+  "Armor_180_Head": {
+   "en": "Phantom Ganon Skull",
+   "zh-CN": "幻影盖侬头盔",
+   "ja": "ファントムガノン"
+  },
+  "Armor_180_Lower": {
+   "en": "Phantom Ganon Greaves",
+   "zh-CN": "幻影盖侬胫甲",
+   "ja": "ファントムガノン"
+  },
+  "Armor_180_Upper": {
+   "en": "Phantom Ganon Armor",
+   "zh-CN": "幻影盖侬铠甲",
+   "ja": "ファントムガノン"
+  },
+  "Armor_181_Head": {
+   "en": "Vah Ruta Divine Helm",
+   "zh-CN": "神兽兵装·露塔"
+  },
+  "Armor_182_Head": {
+   "en": "Vah Medoh Divine Helm",
+   "zh-CN": "神兽兵装·梅德"
+  },
+  "Armor_183_Head": {
+   "en": "Vah Rudania Divine Helm",
+   "zh-CN": "神兽兵装·鲁达尼亚"
+  },
+  "Armor_184_Head": {
+   "en": "Vah Naboris Divine Helm",
+   "zh-CN": "神兽兵装·娜波力斯"
+  },
+  "Armor_185_Head": {
+   "en": "Salvager Headwear",
+   "zh-CN": "打捞员头盔",
+   "ja": "サルベージャーメット"
+  },
+  "Armor_185_Lower": {
+   "en": "Salvager Trousers",
+   "zh-CN": "打捞员裤子",
+   "ja": "サルベージャーレッグ"
+  },
+  "Armor_185_Upper": {
+   "en": "Salvager Vest",
+   "zh-CN": "打捞员外衣",
+   "ja": "サルベージャーボディ"
+  },
+  "Armor_186_Head": {
+   "en": "Vah Ruta Divine Helm",
+   "zh-CN": "神兽兵装·露塔"
+  },
+  "Armor_187_Head": {
+   "en": "Vah Ruta Divine Helm",
+   "zh-CN": "神兽兵装·露塔"
+  },
+  "Armor_188_Head": {
+   "en": "Vah Ruta Divine Helm",
+   "zh-CN": "神兽兵装·露塔"
+  },
+  "Armor_189_Head": {
+   "en": "Vah Ruta Divine Helm",
+   "zh-CN": "神兽兵装·露塔"
+  },
+  "Armor_190_Head": {
+   "en": "Vah Medoh Divine Helm",
+   "zh-CN": "神兽兵装·梅德"
+  },
+  "Armor_191_Head": {
+   "en": "Vah Medoh Divine Helm",
+   "zh-CN": "神兽兵装·梅德"
+  },
+  "Armor_192_Head": {
+   "en": "Vah Medoh Divine Helm",
+   "zh-CN": "神兽兵装·梅德"
+  },
+  "Armor_193_Head": {
+   "en": "Vah Medoh Divine Helm",
+   "zh-CN": "神兽兵装·梅德"
+  },
+  "Armor_194_Head": {
+   "en": "Vah Rudania Divine Helm",
+   "zh-CN": "神兽兵装·鲁达尼亚"
+  },
+  "Armor_195_Head": {
+   "en": "Vah Rudania Divine Helm",
+   "zh-CN": "神兽兵装·鲁达尼亚"
+  },
+  "Armor_196_Head": {
+   "en": "Vah Rudania Divine Helm",
+   "zh-CN": "神兽兵装·鲁达尼亚"
+  },
+  "Armor_197_Head": {
+   "en": "Vah Rudania Divine Helm",
+   "zh-CN": "神兽兵装·鲁达尼亚"
+  },
+  "Armor_198_Head": {
+   "en": "Vah Naboris Divine Helm",
+   "zh-CN": "神兽兵装·娜波力斯"
+  },
+  "Armor_199_Head": {
+   "en": "Vah Naboris Divine Helm",
+   "zh-CN": "神兽兵装·娜波力斯"
+  },
+  "Armor_200_Head": {
+   "en": "Cap of Time",
+   "zh-CN": "时光之勇者帽子"
+  },
+  "Armor_200_Lower": {
+   "en": "Trousers of Time",
+   "zh-CN": "时光之勇者裤子"
+  },
+  "Armor_200_Upper": {
+   "en": "Tunic of Time",
+   "zh-CN": "时光之勇者服"
+  },
+  "Armor_201_Head": {
+   "en": "Cap of Time",
+   "zh-CN": "时光之勇者帽子"
+  },
+  "Armor_201_Lower": {
+   "en": "Trousers of Time",
+   "zh-CN": "时光之勇者裤子"
+  },
+  "Armor_201_Upper": {
+   "en": "Tunic of Time",
+   "zh-CN": "时光之勇者服"
+  },
+  "Armor_202_Head": {
+   "en": "Cap of Time",
+   "zh-CN": "时光之勇者帽子"
+  },
+  "Armor_202_Lower": {
+   "en": "Trousers of Time",
+   "zh-CN": "时光之勇者裤子"
+  },
+  "Armor_202_Upper": {
+   "en": "Tunic of Time",
+   "zh-CN": "时光之勇者服"
+  },
+  "Armor_203_Head": {
+   "en": "Cap of Time",
+   "zh-CN": "时光之勇者帽子"
+  },
+  "Armor_203_Lower": {
+   "en": "Trousers of Time",
+   "zh-CN": "时光之勇者裤子"
+  },
+  "Armor_203_Upper": {
+   "en": "Tunic of Time",
+   "zh-CN": "时光之勇者服"
+  },
+  "Armor_204_Head": {
+   "en": "Cap of Time",
+   "zh-CN": "时光之勇者帽子"
+  },
+  "Armor_204_Lower": {
+   "en": "Trousers of Time",
+   "zh-CN": "时光之勇者裤子"
+  },
+  "Armor_204_Upper": {
+   "en": "Tunic of Time",
+   "zh-CN": "时光之勇者服"
+  },
+  "Armor_205_Head": {
+   "en": "Cap of the Wind",
+   "zh-CN": "风之勇者帽子"
+  },
+  "Armor_205_Lower": {
+   "en": "Trousers of the Wind",
+   "zh-CN": "风之勇者裤子"
+  },
+  "Armor_205_Upper": {
+   "en": "Tunic of the Wind",
+   "zh-CN": "风之勇者服"
+  },
+  "Armor_206_Head": {
+   "en": "Cap of the Wind",
+   "zh-CN": "风之勇者帽子"
+  },
+  "Armor_206_Lower": {
+   "en": "Trousers of the Wind",
+   "zh-CN": "风之勇者裤子"
+  },
+  "Armor_206_Upper": {
+   "en": "Tunic of the Wind",
+   "zh-CN": "风之勇者服"
+  },
+  "Armor_207_Head": {
+   "en": "Cap of the Wind",
+   "zh-CN": "风之勇者帽子"
+  },
+  "Armor_207_Lower": {
+   "en": "Trousers of the Wind",
+   "zh-CN": "风之勇者裤子"
+  },
+  "Armor_207_Upper": {
+   "en": "Tunic of the Wind",
+   "zh-CN": "风之勇者服"
+  },
+  "Armor_208_Head": {
+   "en": "Cap of the Wind",
+   "zh-CN": "风之勇者帽子"
+  },
+  "Armor_208_Lower": {
+   "en": "Trousers of the Wind",
+   "zh-CN": "风之勇者裤子"
+  },
+  "Armor_208_Upper": {
+   "en": "Tunic of the Wind",
+   "zh-CN": "风之勇者服"
+  },
+  "Armor_209_Head": {
+   "en": "Cap of the Wind",
+   "zh-CN": "风之勇者帽子"
+  },
+  "Armor_209_Lower": {
+   "en": "Trousers of the Wind",
+   "zh-CN": "风之勇者裤子"
+  },
+  "Armor_209_Upper": {
+   "en": "Tunic of the Wind",
+   "zh-CN": "风之勇者服"
+  },
+  "Armor_210_Head": {
+   "en": "Cap of Twilight",
+   "zh-CN": "黄昏之勇者帽子"
+  },
+  "Armor_210_Lower": {
+   "en": "Trousers of Twilight",
+   "zh-CN": "黄昏之勇者裤子"
+  },
+  "Armor_210_Upper": {
+   "en": "Tunic of Twilight",
+   "zh-CN": "黄昏之勇者服"
+  },
+  "Armor_211_Head": {
+   "en": "Cap of Twilight",
+   "zh-CN": "黄昏之勇者帽子"
+  },
+  "Armor_211_Lower": {
+   "en": "Trousers of Twilight",
+   "zh-CN": "黄昏之勇者裤子"
+  },
+  "Armor_211_Upper": {
+   "en": "Tunic of Twilight",
+   "zh-CN": "黄昏之勇者服"
+  },
+  "Armor_212_Head": {
+   "en": "Cap of Twilight",
+   "zh-CN": "黄昏之勇者帽子"
+  },
+  "Armor_212_Lower": {
+   "en": "Trousers of Twilight",
+   "zh-CN": "黄昏之勇者裤子"
+  },
+  "Armor_212_Upper": {
+   "en": "Tunic of Twilight",
+   "zh-CN": "黄昏之勇者服"
+  },
+  "Armor_213_Head": {
+   "en": "Cap of Twilight",
+   "zh-CN": "黄昏之勇者帽子"
+  },
+  "Armor_213_Lower": {
+   "en": "Trousers of Twilight",
+   "zh-CN": "黄昏之勇者裤子"
+  },
+  "Armor_213_Upper": {
+   "en": "Tunic of Twilight",
+   "zh-CN": "黄昏之勇者服"
+  },
+  "Armor_214_Head": {
+   "en": "Cap of Twilight",
+   "zh-CN": "黄昏之勇者帽子"
+  },
+  "Armor_214_Lower": {
+   "en": "Trousers of Twilight",
+   "zh-CN": "黄昏之勇者裤子"
+  },
+  "Armor_214_Upper": {
+   "en": "Tunic of Twilight",
+   "zh-CN": "黄昏之勇者服"
+  },
+  "Armor_215_Head": {
+   "en": "Cap of the Sky",
+   "zh-CN": "天空之勇者帽子"
+  },
+  "Armor_215_Lower": {
+   "en": "Trousers of the Sky",
+   "zh-CN": "天空之勇者裤子"
+  },
+  "Armor_215_Upper": {
+   "en": "Tunic of the Sky",
+   "zh-CN": "天空之勇者服"
+  },
+  "Armor_216_Head": {
+   "en": "Cap of the Sky",
+   "zh-CN": "天空之勇者帽子"
+  },
+  "Armor_216_Lower": {
+   "en": "Trousers of the Sky",
+   "zh-CN": "天空之勇者裤子"
+  },
+  "Armor_216_Upper": {
+   "en": "Tunic of the Sky",
+   "zh-CN": "天空之勇者服"
+  },
+  "Armor_217_Head": {
+   "en": "Cap of the Sky",
+   "zh-CN": "天空之勇者帽子"
+  },
+  "Armor_217_Lower": {
+   "en": "Trousers of the Sky",
+   "zh-CN": "天空之勇者裤子"
+  },
+  "Armor_217_Upper": {
+   "en": "Tunic of the Sky",
+   "zh-CN": "天空之勇者服"
+  },
+  "Armor_218_Head": {
+   "en": "Cap of the Sky",
+   "zh-CN": "天空之勇者帽子"
+  },
+  "Armor_218_Lower": {
+   "en": "Trousers of the Sky",
+   "zh-CN": "天空之勇者裤子"
+  },
+  "Armor_218_Upper": {
+   "en": "Tunic of the Sky",
+   "zh-CN": "天空之勇者服"
+  },
+  "Armor_219_Head": {
+   "en": "Cap of the Sky",
+   "zh-CN": "天空之勇者帽子"
+  },
+  "Armor_219_Lower": {
+   "en": "Trousers of the Sky",
+   "zh-CN": "天空之勇者裤子"
+  },
+  "Armor_219_Upper": {
+   "en": "Tunic of the Sky",
+   "zh-CN": "天空之勇者服"
+  },
+  "Armor_220_Head": {
+   "en": "Sheik's Mask",
+   "zh-CN": "希克面罩",
+   "ja": "シークのマスク"
+  },
+  "Armor_221_Head": {
+   "en": "Sheik's Mask",
+   "zh-CN": "希克面罩",
+   "ja": "シークのマスク"
+  },
+  "Armor_222_Head": {
+   "en": "Sheik's Mask",
+   "zh-CN": "希克面罩",
+   "ja": "シークのマスク"
+  },
+  "Armor_223_Head": {
+   "en": "Sheik's Mask",
+   "zh-CN": "希克面罩",
+   "ja": "シークのマスク"
+  },
+  "Armor_224_Head": {
+   "en": "Sheik's Mask",
+   "zh-CN": "希克面罩",
+   "ja": "シークのマスク"
+  },
+  "Armor_225_Head": {
+   "en": "Fierce Deity Mask",
+   "zh-CN": "鬼神帽子"
+  },
+  "Armor_225_Lower": {
+   "en": "Fierce Deity Boots",
+   "zh-CN": "鬼神靴"
+  },
+  "Armor_225_Upper": {
+   "en": "Fierce Deity Armor",
+   "zh-CN": "鬼神服"
+  },
+  "Armor_226_Head": {
+   "en": "Fierce Deity Mask",
+   "zh-CN": "鬼神帽子"
+  },
+  "Armor_226_Lower": {
+   "en": "Fierce Deity Boots",
+   "zh-CN": "鬼神靴"
+  },
+  "Armor_226_Upper": {
+   "en": "Fierce Deity Armor",
+   "zh-CN": "鬼神服"
+  },
+  "Armor_227_Head": {
+   "en": "Fierce Deity Mask",
+   "zh-CN": "鬼神帽子"
+  },
+  "Armor_227_Lower": {
+   "en": "Fierce Deity Boots",
+   "zh-CN": "鬼神靴"
+  },
+  "Armor_227_Upper": {
+   "en": "Fierce Deity Armor",
+   "zh-CN": "鬼神服"
+  },
+  "Armor_228_Head": {
+   "en": "Fierce Deity Mask",
+   "zh-CN": "鬼神帽子"
+  },
+  "Armor_228_Lower": {
+   "en": "Fierce Deity Boots",
+   "zh-CN": "鬼神靴"
+  },
+  "Armor_228_Upper": {
+   "en": "Fierce Deity Armor",
+   "zh-CN": "鬼神服"
+  },
+  "Armor_229_Head": {
+   "en": "Fierce Deity Mask",
+   "zh-CN": "鬼神帽子"
+  },
+  "Armor_229_Lower": {
+   "en": "Fierce Deity Boots",
+   "zh-CN": "鬼神靴"
+  },
+  "Armor_229_Upper": {
+   "en": "Fierce Deity Armor",
+   "zh-CN": "鬼神服"
+  },
+  "Armor_230_Head": {
+   "en": "Cap of the Hero",
+   "zh-CN": "初始之勇者帽子"
+  },
+  "Armor_230_Lower": {
+   "en": "Trousers of the Hero",
+   "zh-CN": "初始之勇者裤子"
+  },
+  "Armor_230_Upper": {
+   "en": "Tunic of the Hero",
+   "zh-CN": "初始之勇者服"
+  },
+  "Armor_231_Head": {
+   "en": "Cap of the Hero",
+   "zh-CN": "初始之勇者帽子"
+  },
+  "Armor_231_Lower": {
+   "en": "Trousers of the Hero",
+   "zh-CN": "初始之勇者裤子"
+  },
+  "Armor_231_Upper": {
+   "en": "Tunic of the Hero",
+   "zh-CN": "初始之勇者服"
+  },
+  "Armor_232_Head": {
+   "en": "Cap of the Hero",
+   "zh-CN": "初始之勇者帽子"
+  },
+  "Armor_232_Lower": {
+   "en": "Trousers of the Hero",
+   "zh-CN": "初始之勇者裤子"
+  },
+  "Armor_232_Upper": {
+   "en": "Tunic of the Hero",
+   "zh-CN": "初始之勇者服"
+  },
+  "Armor_233_Head": {
+   "en": "Cap of the Hero",
+   "zh-CN": "初始之勇者帽子"
+  },
+  "Armor_233_Lower": {
+   "en": "Trousers of the Hero",
+   "zh-CN": "初始之勇者裤子"
+  },
+  "Armor_233_Upper": {
+   "en": "Tunic of the Hero",
+   "zh-CN": "初始之勇者服"
+  },
+  "Armor_234_Head": {
+   "en": "Cap of the Hero",
+   "zh-CN": "初始之勇者帽子"
+  },
+  "Armor_234_Lower": {
+   "en": "Trousers of the Hero",
+   "zh-CN": "初始之勇者裤子"
+  },
+  "Armor_234_Upper": {
+   "en": "Tunic of the Hero",
+   "zh-CN": "初始之勇者服"
+  }
+ }
 }

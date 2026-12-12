@@ -11,5 +11,9 @@ identifier names of save flags, re-derived at build time from:
 The save format itself was documented by the BotW modding community
 (see phatnguyen-v1/botw-progress, MIT).
 
+Display names (shrines, monsters, compendium entries, armour) are short excerpts
+of the game's own message files, extracted locally from a copy the user owns.
+No other game text, art or audio is redistributed. See docs/names.md.
+
 "The Legend of Zelda" and "Breath of the Wild" are trademarks of Nintendo.
 This project is not affiliated with or endorsed by Nintendo.

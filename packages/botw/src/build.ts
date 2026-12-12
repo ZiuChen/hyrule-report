@@ -31,7 +31,9 @@ export const TABLES = tablesRaw as unknown as Tables
 
 export const KOROK_TOTAL = 900
 export const COMPENDIUM_TOTAL = TABLES.compendium.length
-export const SHRINE_TOTAL = TABLES.dungeons.length
+/** 120 base + 16 DLC = 136. Dungeon136 exists as a flag but the game gives it no shrine name. */
+export const SHRINE_DUNGEONS = TABLES.dungeons.filter((d) => d.index <= 135)
+export const SHRINE_TOTAL = SHRINE_DUNGEONS.length
 
 const hashes = new Map<string, number>()
 function h(name: string): number {
@@ -90,7 +92,7 @@ export function buildReport(folder: SaveFolder, opts: BuildOptions = {}): Report
       playtimeSec: num(t, "PlayReport_PlayTime"),
       mtime: slot.mtime,
       hearts: Math.floor(num(t, "MaxHartValue") / 4),
-      shrines: countFlags(t, TABLES.dungeons.map((d) => d.key))
+      shrines: countFlags(t, SHRINE_DUNGEONS.map((d) => d.key))
     }
   })
   const best = summaries.reduce((a, b) => (b.playtimeSec > a.playtimeSec ? b : a), summaries[0])
@@ -119,14 +121,13 @@ export function buildReport(folder: SaveFolder, opts: BuildOptions = {}): Report
 
   const inventory = chunkFixed(t.get(h("PorchItem")), 16)
 
-  const shrineKeys = TABLES.dungeons.map((d) => d.key)
-  const shrineStates: number[] = TABLES.dungeons.map((d) => {
+  const shrineStates: number[] = SHRINE_DUNGEONS.map((d) => {
     if (flag(t, d.key)) return 2
     if (flag(t, d.key.replace("Clear_", "Enter_"))) return 1
     return 0
   })
   const shrinesCleared = shrineStates.filter((s) => s === 2).length
-  const shrinesEntered = countFlags(t, TABLES.dungeons.map((d) => d.key.replace("Clear_", "Enter_")))
+  const shrinesEntered = countFlags(t, SHRINE_DUNGEONS.map((d) => d.key.replace("Clear_", "Enter_")))
   const towers = countFlags(t, TABLES.towers)
   const beasts = countFlags(t, TABLES.beasts)
   const locations = countFlags(t, TABLES.locations)

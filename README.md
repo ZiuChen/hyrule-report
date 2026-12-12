@@ -7,8 +7,9 @@ leaves your machine.
 [中文说明](#中文) · [Supported layouts](#supported-save-layouts) · [Data provenance](#data-provenance)
 
 - **Report**: play time, shrines / towers / Divine Beasts / Koroks / places / compendium,
-  the kill board (82 monster types, each with its compendium portrait), hearts, stamina,
-  rupees, inventory counts.
+  the kill board (80 monster types, each with its compendium portrait and its **official
+  name**, not a guess), hearts, stamina, rupees, inventory counts. A 136-cell trial board
+  shows every shrine you cleared, entered or never found.
 - **Card**: a 4:5 card with a pointer-driven 3D parallax preview, exported to PNG at 2160×2700.
 - **Privacy scan**: tells you what the file reveals about you (device name, user id,
   exact coordinates, the save screenshot, when you last played).
@@ -79,9 +80,12 @@ across them; only the file size differs, which we use as a sanity check.
 - [savage13/savefile.rs](https://github.com/savage13/savefile.rs) — `src/hash.rs` (BSD-2-Clause)
 - [savage13/botw-save-editor](https://github.com/savage13/botw-save-editor) — `src/gamedata.json` (BSD-2-Clause)
 
-Those two files list **internal identifiers only** (actor and flag names). We ship no
-game assets and no localised game text. Translations of internal taxonomy terms
-(`Bokoblin`, `Junior`…) live in `packages/botw/src/terms.ts` and are ours.
+Those two files list **internal identifiers only** (actor and flag names).
+
+Display names are different: `packages/botw/src/gen/names.json` is extracted from the
+game's own message files in en / zh-CN / ja (shrines, monsters, compendium, armour), so
+nothing is machine-translated. See [docs/names.md](docs/names.md) for the pipeline,
+coverage and the known Japanese ruby gap.
 
 The save format itself was documented by the BotW modding community, notably
 [phatnguyen-v1/botw-progress](https://github.com/phatnguyen-v1/botw-progress) (MIT).

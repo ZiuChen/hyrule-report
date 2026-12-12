@@ -160,7 +160,7 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
       </div>
     </section>
 
-    <div class="grid gap-5 lg:grid-cols-2">
+    <div class="grid items-start gap-5 lg:grid-cols-2">
       <!-- kills -->
       <section class="panel ornament px-6 py-5">
         <div class="section-title mb-1">{{ t("report.kills") }}</div>

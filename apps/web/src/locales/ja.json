@@ -51,7 +51,11 @@
     "loaded": "{n} スロットを読み込みました",
     "loggedAt": "セーブ日時",
     "source": "データ元",
-    "compendiumEmpty": "図鑑の登録はまだありません。撮影した項目がここに並びます。"
+    "compendiumEmpty": "図鑑の登録はまだありません。撮影した項目がここに並びます。",
+    "shrines": "試練",
+    "shrineCleared": "クリア",
+    "shrineEntered": "進入",
+    "shrineUntouched": "未到達"
   },
   "privacy": {
     "clean": "明らかなリスクはありません",

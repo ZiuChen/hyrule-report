@@ -51,7 +51,11 @@
     "loaded": "Loaded {n} slots",
     "loggedAt": "Saved at",
     "source": "Source",
-    "compendiumEmpty": "No compendium entries registered yet. The grid fills in as you take pictures."
+    "compendiumEmpty": "No compendium entries registered yet. The grid fills in as you take pictures.",
+    "shrines": "Trials",
+    "shrineCleared": "Cleared",
+    "shrineEntered": "Entered",
+    "shrineUntouched": "Untouched"
   },
   "privacy": {
     "clean": "No obvious privacy risks",

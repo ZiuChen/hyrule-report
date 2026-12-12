@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "source": "none",
+    "generatedAt": null,
+    "note": "Official display names, filled by tools/build-names.mjs. Empty means we fall back to derived names."
+  },
+  "enemy": {},
+  "shrine": {},
+  "compendium": {},
+  "armor": {}
+}

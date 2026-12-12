@@ -51,7 +51,11 @@
     "loaded": "已读取 {n} 个档位",
     "loggedAt": "存档时间",
     "source": "数据来源",
-    "compendiumEmpty": "还没有登记任何图鉴条目。拍过的照片会填满这张格子。"
+    "compendiumEmpty": "还没有登记任何图鉴条目。拍过的照片会填满这张格子。",
+    "shrines": "试炼",
+    "shrineCleared": "通关",
+    "shrineEntered": "进入",
+    "shrineUntouched": "未到"
   },
   "privacy": {
     "clean": "没有明显的隐私风险",

@@ -84,6 +84,8 @@ export interface Report {
     weapons: ProgressMetric
     items: ProgressMetric
   }
+  /** 0 = not entered, 1 = entered only, 2 = cleared. Same order as TABLES.dungeons. */
+  shrineStates: number[]
   compendium: {
     total: number
     registered: number

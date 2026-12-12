@@ -1,5 +1,6 @@
 import type { KillCount, Locale } from "./contract.js"
 import { ELEMENT, ENEMY_FAMILY, RANK, localise } from "./terms.js"
+import { officialName } from "./names.js"
 
 function humanise(slug: string): string {
   return slug.replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2")
@@ -17,7 +18,7 @@ const STAL_EN: Record<string, string> = {
   Lizalfos: "Stalizalfos"
 }
 
-export function killDisplayName(k: Pick<KillCount, "family" | "element" | "rank">, locale: Locale): string {
+function derivedName(k: Pick<KillCount, "family" | "element" | "rank">, locale: Locale): string {
   const family = familyName(k.family, locale)
 
   if (k.element === "Bone") {
@@ -31,4 +32,16 @@ export function killDisplayName(k: Pick<KillCount, "family" | "element" | "rank"
   if (k.rank) parts.push(localise(RANK, k.rank, locale))
   parts.push(family)
   return locale === "en" ? parts.join(" ") : parts.join("")
+}
+
+/** Official name first (when the table knows this slug), derived name otherwise. */
+export function killDisplayName(
+  k: Pick<KillCount, "family" | "element" | "rank"> & { slug?: string },
+  locale: Locale
+): string {
+  if (k.slug) {
+    const official = officialName("enemy", k.slug, locale)
+    if (official) return official
+  }
+  return derivedName(k, locale)
 }

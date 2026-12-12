@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { useRouter } from "vue-router"
 import {
-  ACHIEVEMENT_LOCALES, CATEGORY, TABLES, killDisplayName, localise,
+  ACHIEVEMENT_LOCALES, CATEGORY, TABLES, killDisplayName, localise, officialName,
   type Report
 } from "@hyrule-report/botw"
 import { formatDuration } from "@hyrule-report/card"
@@ -79,6 +79,15 @@ const stats = computed(() => {
 
 function catName(c: string): string {
   return localise(CATEGORY, c, locale.value as AppLocale)
+}
+
+function shrineLabel(index: number): string {
+  const key = "Dungeon" + String(index).padStart(3, "0")
+  return officialName("shrine", key, locale.value as AppLocale) ?? key
+}
+
+function actorLabel(actor: string): string {
+  return officialName("compendium", actor, locale.value as AppLocale) ?? actor
 }
 
 function achievementName(id: string): string {
@@ -207,6 +216,27 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
       </section>
     </div>
 
+    <!-- shrines -->
+    <section class="panel ornament px-7 py-6">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <div class="section-title flex-1">{{ t("report.shrines") }}</div>
+        <div class="flex items-center gap-4 text-[10.5px] text-faint">
+          <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-[2px] bg-gold" />{{ t("report.shrineCleared") }} {{ report.shrineStates.filter((s) => s === 2).length }}</span>
+          <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-[2px] border border-gold/60" />{{ t("report.shrineEntered") }} {{ report.shrineStates.filter((s) => s === 1).length }}</span>
+          <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-[2px] border border-line" />{{ t("report.shrineUntouched") }} {{ report.shrineStates.filter((s) => s === 0).length }}</span>
+        </div>
+      </div>
+      <div class="mt-5 grid gap-1" style="grid-template-columns: repeat(20, minmax(0, 1fr))">
+        <span
+          v-for="(state, i) in report.shrineStates"
+          :key="i"
+          :title="shrineLabel(TABLES.dungeons[i].index)"
+          class="aspect-square rounded-[2px] transition-colors"
+          :class="state === 2 ? 'bg-gold' : state === 1 ? 'border border-gold/60 bg-gold/15' : 'border border-line/60'"
+        />
+      </div>
+    </section>
+
     <!-- compendium -->
     <section class="panel ornament px-7 py-6">
       <div class="flex flex-wrap items-baseline justify-between gap-3">
@@ -227,7 +257,7 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
             <div
               v-for="cell in group.cells"
               :key="cell.actor"
-              :title="cell.actor"
+              :title="actorLabel(cell.actor)"
               class="h-6 w-6 overflow-hidden rounded-[3px] border"
               :class="report.compendium.flags[cell.index] ? 'border-line-strong bg-panel-strong' : 'border-line/40 bg-panel'"
             >

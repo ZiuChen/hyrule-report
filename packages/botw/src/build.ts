@@ -120,7 +120,12 @@ export function buildReport(folder: SaveFolder, opts: BuildOptions = {}): Report
   const inventory = chunkFixed(t.get(h("PorchItem")), 16)
 
   const shrineKeys = TABLES.dungeons.map((d) => d.key)
-  const shrinesCleared = countFlags(t, shrineKeys)
+  const shrineStates: number[] = TABLES.dungeons.map((d) => {
+    if (flag(t, d.key)) return 2
+    if (flag(t, d.key.replace("Clear_", "Enter_"))) return 1
+    return 0
+  })
+  const shrinesCleared = shrineStates.filter((s) => s === 2).length
   const shrinesEntered = countFlags(t, TABLES.dungeons.map((d) => d.key.replace("Clear_", "Enter_")))
   const towers = countFlags(t, TABLES.towers)
   const beasts = countFlags(t, TABLES.beasts)
@@ -227,6 +232,7 @@ export function buildReport(folder: SaveFolder, opts: BuildOptions = {}): Report
     player: { hearts, hp, stamina, rupees },
     position,
     progress,
+    shrineStates,
     compendium: { total: COMPENDIUM_TOTAL, registered: compendiumRegistered, flags: compendiumFlags, byCategory },
     kills,
     achievements,

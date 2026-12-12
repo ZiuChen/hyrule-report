@@ -189,8 +189,7 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
       <!-- privacy -->
       <section class="panel ornament px-6 py-5">
 
-        <div class="mt-6 hairline" />
-        <div class="section-title mt-5 mb-3">{{ t("report.privacy") }}</div>
+        <div class="section-title mb-3">{{ t("report.privacy") }}</div>
         <p v-if="report.privacy.risks.length === 0" class="text-[13px] text-accent">{{ t("privacy.clean") }}</p>
         <ul v-else class="flex flex-col gap-1.5">
           <li v-for="r in report.privacy.risks" :key="r.id" class="flex items-center gap-2 text-[11.5px]">

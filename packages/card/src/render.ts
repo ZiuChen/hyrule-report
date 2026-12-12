@@ -264,6 +264,7 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
   ctx.textAlign = "left"
 
   /* kills */
+  if (m.kills.length > 0) {
   const killsTop = 730
   ctx.fillStyle = p.dim
   ctx.font = serif(500, 17)
@@ -331,6 +332,7 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
     ctx.fillText(String(k.n), width - pad, y + 6)
     ctx.textAlign = "left"
   })
+  }
 
   /* chips */
   const chipY = 1082

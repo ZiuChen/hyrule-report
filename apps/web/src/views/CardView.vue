@@ -6,6 +6,7 @@ import { buildCardModel, renderCard, CARD_WIDTH, CARD_HEIGHT, type CardModel } f
 import type { Report } from "@hyrule-report/botw"
 import { useReportStore } from "@/stores/report"
 import { buildLabels } from "@/lib/cardLabels"
+import { encodeShare } from "@/lib/share"
 import { useTheme } from "@/lib/theme"
 import { type AppLocale } from "@/i18n"
 import CardLive from "@/components/CardLive.vue"
@@ -72,13 +73,15 @@ async function copyLink(): Promise<void> {
   if (!report.value) return
   const r = report.value
   const payload = {
-    s: r.slot + 1, p: r.playtimeSec, h: r.player.hearts, k: r.kills.total,
+    v: r.source.versionLabel, s: r.slot + 1, p: r.playtimeSec,
+    h: r.player.hearts, st: Math.round(r.player.stamina * 100) / 100, r: r.player.rupees,
+    w: r.progress.weapons.have, k: r.kills.total,
     sh: r.progress.shrines.have, t: r.progress.towers.have, b: r.progress.beasts.have,
     ko: r.progress.koroks.have, l: r.progress.locations.have, c: r.progress.compendium.have,
-    v: r.source.versionLabel
+    q: r.consistency.score,
+    tk: r.kills.kinds.slice(0, 4).map((x) => [x.slug, x.n] as [string, number])
   }
-  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
-  await navigator.clipboard.writeText(location.origin + location.pathname + "#/card?" + encoded)
+  await navigator.clipboard.writeText(location.origin + location.pathname + "#/s?d=" + encodeShare(payload))
   copied.value = true
   setTimeout(() => { copied.value = false }, 1800)
 }

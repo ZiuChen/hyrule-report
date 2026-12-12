@@ -123,5 +123,10 @@
     "close": "Close",
     "loading": "Parsing...",
     "unknown": "unknown"
+  },
+  "share": {
+    "broken": "This link is incomplete.",
+    "cta": "Make your own card",
+    "note": "A shared summary only carries numbers."
   }
 }

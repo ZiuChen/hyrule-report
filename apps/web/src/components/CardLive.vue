@@ -154,7 +154,7 @@ const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
             </div>
           </div>
 
-          <div class="layer" :style="layer(40)">
+          <div v-if="model.kills.length" class="layer" :style="layer(40)">
             <div class="kills-head">
               <span class="cap">{{ model.killsCaption.toUpperCase() }}</span>
               <span class="kills-total">{{ model.killTotalText }}</span>

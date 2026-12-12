@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "hyrule-report",
+    "tagline": "ブレス オブ ザ ワイルドのセーブ診断カード",
+    "privacy": "すべてブラウザ内で解析。送信しません。"
+  },
+  "nav": {
+    "home": "ホーム",
+    "report": "レポート",
+    "card": "カード",
+    "compare": "比較"
+  },
+  "home": {
+    "hero": "セーブデータをレポートカードに",
+    "sub": "プレイ時間、試練、討伐ランキング、図鑑、プライバシー診断を1枚のカードに。",
+    "drop": "セーブフォルダをドロップ",
+    "dropHint": "またはクリックして選択",
+    "single": "game_data.sav 単体でも可",
+    "supported": "MacNativeGames · Cemu · Yuzu · Ryujinx · iCloud ミラー",
+    "loading": "解析中…",
+    "error": "フォルダを読み込めません：{msg}",
+    "history": "最近のレポート",
+    "noHistory": "まだありません。レポートはこの端末にのみ保存されます。"
+  },
+  "report": {
+    "title": "セーブレポート",
+    "slot": "スロット",
+    "playtime": "プレイ時間",
+    "hostPlaytime": "ランチャー記録",
+    "hearts": "ハート",
+    "stamina": "スタミナ",
+    "rupees": "ルピー",
+    "hp": "セーブ時のHP",
+    "position": "位置",
+    "version": "バージョン",
+    "size": "ファイルサイズ",
+    "keys": "キー数",
+    "achievements": "実績",
+    "consistency": "データ整合性",
+    "privacy": "プライバシー診断",
+    "progress": "進捗",
+    "kills": "討伐ランキング",
+    "killTotal": "合計 {n}",
+    "killsEmpty": "討伐記録はまだありません",
+    "compendium": "図鑑",
+    "compendiumRegistered": "登録 {n} / {total}",
+    "slots": "セーブスロット",
+    "openCard": "カードを作成",
+    "compare": "比較",
+    "none": "なし",
+    "loaded": "{n} スロットを読み込みました",
+    "loggedAt": "セーブ日時",
+    "source": "データ元",
+    "compendiumEmpty": "図鑑の登録はまだありません。撮影した項目がここに並びます。"
+  },
+  "privacy": {
+    "clean": "明らかなリスクはありません",
+    "high": "高",
+    "medium": "中",
+    "low": "低",
+    "device": "デバイス名：{device}",
+    "uid": "ユーザーID：{uid}",
+    "position": "正確な座標が含まれています",
+    "screenshot": "セーブ時のスクリーンショットを含む",
+    "screenshotTruncated": "セーブ時のスクリーンショットを含む（破損ファイル）",
+    "mtime": "最終プレイ時刻が見えます",
+    "hostPlaytime": "ランチャーの記録時間が見えます"
+  },
+  "consistency": {
+    "score": "{n} / 100",
+    "clean": "矛盾は見つかりません",
+    "explain": "数値が同時に成立するかだけを確認します。1つのセーブでは何も証明できません。",
+    "playtime-zero": "プレイ時間が0なのに進行度がある",
+    "shrines-fast": "{hours}時間で試練{shrines}件は不可能",
+    "hearts-over": "ハート{hearts}は現在の進行度が出せる{ceiling}を超えています",
+    "kill-rate": "毎秒{rate}体の討伐は不自然",
+    "rich-early": "{locations}か所しか訪れていないのに{rupees}ルピー",
+    "korok-overflow": "コログ{have}はゲーム内の{total}を超えています",
+    "version-unknown": "不明なセーブバージョン",
+    "size-mismatch": "ファイルサイズがバージョンと一致しません",
+    "inventory-empty": "ポーチが空なのにアイテムフラグが立っています"
+  },
+  "card": {
+    "title": "カード",
+    "hint": "カードにポインタを重ねてください",
+    "export": "PNGを書き出す",
+    "size": "サイズ",
+    "share": "要約リンクをコピー",
+    "copied": "コピーしました",
+    "ratio45": "4:5",
+    "ratio169": "16:9",
+    "preview": "プレビュー",
+    "exporting": "描画中…",
+    "labelShrines": "試練",
+    "labelTowers": "タワー",
+    "labelBeasts": "神獣",
+    "labelKoroks": "コログ",
+    "labelLocations": "地名",
+    "labelCompendium": "図鑑",
+    "labelWeapons": "武器",
+    "subtitle": "ブレス オブ ザ ワイルド · セーブ診断",
+    "local": "ローカル解析 · 送信なし"
+  },
+  "compare": {
+    "title": "比較",
+    "empty": "レポートがありません",
+    "hint": "2つ選んで比較",
+    "playtime": "プレイ時間",
+    "shrines": "試練",
+    "difference": "差"
+  },
+  "slots": {
+    "slot": "スロット {n}",
+    "current": "最新"
+  },
+  "common": {
+    "back": "戻る",
+    "delete": "削除",
+    "close": "閉じる",
+    "loading": "解析中…",
+    "unknown": "不明"
+  }
+}

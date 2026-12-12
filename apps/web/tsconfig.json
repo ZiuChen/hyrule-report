@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@hyrule-report/core": [
+        "./../../packages/core/src/index.ts"
+      ],
+      "@hyrule-report/botw": [
+        "./../../packages/botw/src/index.ts"
+      ],
+      "@hyrule-report/card": [
+        "./../../packages/card/src/index.ts"
+      ],
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "types": [
+      "vite/client",
+      "node"
+    ]
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "vite.config.ts"
+  ]
+}

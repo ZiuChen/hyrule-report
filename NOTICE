@@ -1,0 +1,15 @@
+hyrule-report
+=============
+
+This project reads The Legend of Zelda: Breath of the Wild save files.
+It ships no game assets and no game text; it only knows the *internal*
+identifier names of save flags, re-derived at build time from:
+
+  savage13/savefile.rs        src/hash.rs          BSD-2-Clause (c) 2025 savage13
+  savage13/botw-save-editor   src/gamedata.json    BSD-2-Clause (c) 2024 savage13
+
+The save format itself was documented by the BotW modding community
+(see phatnguyen-v1/botw-progress, MIT).
+
+"The Legend of Zelda" and "Breath of the Wild" are trademarks of Nintendo.
+This project is not affiliated with or endorsed by Nintendo.

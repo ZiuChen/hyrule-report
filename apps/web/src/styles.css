@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #eaf6f2;
+  --color-dim: #94b3ad;
+  --color-faint: #5d7975;
+  --color-accent: #7ff5d4;
+  --color-sky: #78c8ff;
+  --color-gold: #ffd479;
+  --color-danger: #ff8f7a;
+  --color-canvas: #070d0e;
+  --font-display: "SF Pro Display", "Helvetica Neue", "PingFang SC", "Hiragino Sans", Arial, sans-serif;
+  --font-ui: "SF Pro Text", "PingFang SC", "Hiragino Sans", Arial, sans-serif;
+}
+
+:root { color-scheme: dark; }
+
+html, body, #app { height: 100%; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 700px at 82% -10%, rgba(127,245,212,0.10), transparent 60%),
+    radial-gradient(900px 600px at 10% 110%, rgba(120,200,255,0.08), transparent 60%),
+    #070d0e;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(127,245,212,0.25); }
+
+.panel {
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: radial-gradient(rgba(255,255,255,0.08) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

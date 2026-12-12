@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "hyrule-report",
+    "tagline": "A save report card for Breath of the Wild",
+    "privacy": "Parsed in your browser. Nothing is uploaded."
+  },
+  "nav": {
+    "home": "Home",
+    "report": "Report",
+    "card": "Card",
+    "compare": "Compare"
+  },
+  "home": {
+    "hero": "Turn a save file into a report card",
+    "sub": "Play time, shrines, the kill board, the compendium and a privacy scan, rendered into one shareable card.",
+    "drop": "Drop your save folder here",
+    "dropHint": "or click to choose a folder",
+    "single": "A single game_data.sav works too",
+    "supported": "MacNativeGames · Cemu · Yuzu · Ryujinx · iCloud mirror",
+    "loading": "Parsing...",
+    "error": "Could not read this folder: {msg}",
+    "history": "Recent reports",
+    "noHistory": "Nothing yet. Your reports stay on this device."
+  },
+  "report": {
+    "title": "Save report",
+    "slot": "Slot",
+    "playtime": "Play time",
+    "hostPlaytime": "Launcher time",
+    "hearts": "Hearts",
+    "stamina": "Stamina",
+    "rupees": "Rupees",
+    "hp": "HP at save",
+    "position": "Position",
+    "version": "Version",
+    "size": "File size",
+    "keys": "Keys",
+    "achievements": "Achievements",
+    "consistency": "Data consistency",
+    "privacy": "Privacy scan",
+    "progress": "Progress",
+    "kills": "Kill board",
+    "killTotal": "{n} defeats",
+    "killsEmpty": "No defeats recorded yet",
+    "compendium": "Compendium",
+    "compendiumRegistered": "{n} / {total} registered",
+    "slots": "Save slots",
+    "openCard": "Create card",
+    "compare": "Compare",
+    "none": "None",
+    "loaded": "Loaded {n} slots",
+    "loggedAt": "Saved at",
+    "source": "Source",
+    "compendiumEmpty": "No compendium entries registered yet. The grid fills in as you take pictures."
+  },
+  "privacy": {
+    "clean": "No obvious privacy risks",
+    "high": "high",
+    "medium": "medium",
+    "low": "low",
+    "device": "Device name: {device}",
+    "uid": "User id: {uid}",
+    "position": "Exact player position is stored",
+    "screenshot": "Save screenshot included",
+    "screenshotTruncated": "Save screenshot included (truncated file)",
+    "mtime": "Last played time is visible",
+    "hostPlaytime": "Launcher play time is visible"
+  },
+  "consistency": {
+    "score": "{n} / 100",
+    "clean": "No contradictions found",
+    "explain": "Only checks whether the numbers can be true at the same time. A single save is never proof of anything.",
+    "playtime-zero": "Play time is 0 but progress is not",
+    "shrines-fast": "{shrines} shrines in {hours}h is impossible",
+    "hearts-over": "{hearts} hearts exceeds the {ceiling} this progress can provide",
+    "kill-rate": "A kill rate of {rate} per second is implausible",
+    "rich-early": "{rupees} rupees after visiting only {locations} places",
+    "korok-overflow": "{have} koroks exceeds the {total} in the game",
+    "version-unknown": "Unknown save version",
+    "size-mismatch": "File size does not match this version",
+    "inventory-empty": "Inventory is empty but item flags are set"
+  },
+  "card": {
+    "title": "Card",
+    "hint": "Move the pointer over the card",
+    "export": "Export PNG",
+    "size": "Size",
+    "share": "Copy summary link",
+    "copied": "Copied",
+    "ratio45": "4:5",
+    "ratio169": "16:9",
+    "preview": "Preview",
+    "exporting": "Rendering...",
+    "labelShrines": "Shrines",
+    "labelTowers": "Towers",
+    "labelBeasts": "Beasts",
+    "labelKoroks": "Koroks",
+    "labelLocations": "Places",
+    "labelCompendium": "Compendium",
+    "labelWeapons": "Weapons",
+    "subtitle": "Breath of the Wild · save report",
+    "local": "LOCAL · NO UPLOAD"
+  },
+  "compare": {
+    "title": "Compare",
+    "empty": "No reports yet",
+    "hint": "Pick two reports",
+    "playtime": "Play time",
+    "shrines": "Shrines",
+    "difference": "Difference"
+  },
+  "slots": {
+    "slot": "Slot {n}",
+    "current": "newest"
+  },
+  "common": {
+    "back": "Back",
+    "delete": "Delete",
+    "close": "Close",
+    "loading": "Parsing...",
+    "unknown": "unknown"
+  }
+}

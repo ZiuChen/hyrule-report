@@ -1,0 +1,26 @@
+{
+  "name": "hyrule-report",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @hyrule-report/web dev",
+    "build": "pnpm --filter @hyrule-report/web build",
+    "preview": "pnpm --filter @hyrule-report/web preview",
+    "gen": "node tools/gen-data.mjs",
+    "fetch:data": "node tools/fetch-sources.mjs",
+    "test:parser": "node tools/test-parser.mjs",
+    "test:card": "node tools/render-card.mjs",
+    "typecheck": "vue-tsc --noEmit -p apps/web/tsconfig.json"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "esbuild": "^0.28.2",
+    "playwright": "1.66.0",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.4.1"
+  }
+}

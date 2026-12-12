@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "hyrule-report",
+    "tagline": "旷野之息存档体检卡",
+    "privacy": "全部在浏览器里解析，不上传任何数据。"
+  },
+  "nav": {
+    "home": "首页",
+    "report": "报告",
+    "card": "卡片",
+    "compare": "对比"
+  },
+  "home": {
+    "hero": "把存档变成一张战绩卡",
+    "sub": "游玩时长、神庙、击杀榜、图鉴、隐私扫描，一次渲染成可分享的卡片。",
+    "drop": "把存档文件夹拖进来",
+    "dropHint": "或点击选择文件夹",
+    "single": "单个 game_data.sav 也行",
+    "supported": "MacNativeGames · Cemu · Yuzu · Ryujinx · iCloud 镜像",
+    "loading": "解析中…",
+    "error": "读不了这个文件夹：{msg}",
+    "history": "最近的报告",
+    "noHistory": "还没有。报告只存在这台设备上。"
+  },
+  "report": {
+    "title": "存档报告",
+    "slot": "档位",
+    "playtime": "游玩时长",
+    "hostPlaytime": "宿主记录",
+    "hearts": "红心",
+    "stamina": "精力",
+    "rupees": "卢比",
+    "hp": "存档时血量",
+    "position": "位置",
+    "version": "版本",
+    "size": "文件大小",
+    "keys": "键数",
+    "achievements": "成就",
+    "consistency": "数据一致性",
+    "privacy": "隐私扫描",
+    "progress": "进度",
+    "kills": "击杀榜",
+    "killTotal": "合计 {n}",
+    "killsEmpty": "还没有击杀记录",
+    "compendium": "图鉴",
+    "compendiumRegistered": "已登记 {n} / {total}",
+    "slots": "存档档位",
+    "openCard": "生成卡片",
+    "compare": "对比",
+    "none": "无",
+    "loaded": "已读取 {n} 个档位",
+    "loggedAt": "存档时间",
+    "source": "数据来源",
+    "compendiumEmpty": "还没有登记任何图鉴条目。拍过的照片会填满这张格子。"
+  },
+  "privacy": {
+    "clean": "没有明显的隐私风险",
+    "high": "高",
+    "medium": "中",
+    "low": "低",
+    "device": "设备名：{device}",
+    "uid": "用户 ID：{uid}",
+    "position": "存档里有精确坐标",
+    "screenshot": "包含存档截图",
+    "screenshotTruncated": "包含存档截图（文件被截断）",
+    "mtime": "能看到最后游玩时间",
+    "hostPlaytime": "能看到启动器记录的时长"
+  },
+  "consistency": {
+    "score": "{n} / 100",
+    "clean": "没有发现矛盾",
+    "explain": "只检查这些数字能否同时成立。单份存档不能证明任何事。",
+    "playtime-zero": "时长为 0 却有进度",
+    "shrines-fast": "{hours} 小时内完成 {shrines} 座神庙不可能",
+    "hearts-over": "{hearts} 颗心超过了当前进度能提供的 {ceiling} 颗",
+    "kill-rate": "平均每秒击杀 {rate} 只，不合理",
+    "rich-early": "只去过 {locations} 个地点却有 {rupees} 卢比",
+    "korok-overflow": "{have} 颗呀哈哈超过了全游戏的 {total}",
+    "version-unknown": "存档版本未知",
+    "size-mismatch": "文件大小与版本不匹配",
+    "inventory-empty": "背包为空但物品标记已置位"
+  },
+  "card": {
+    "title": "卡片",
+    "hint": "把鼠标移到卡片上",
+    "export": "导出 PNG",
+    "size": "尺寸",
+    "share": "复制摘要链接",
+    "copied": "已复制",
+    "ratio45": "4:5",
+    "ratio169": "16:9",
+    "preview": "预览",
+    "exporting": "渲染中…",
+    "labelShrines": "神庙",
+    "labelTowers": "塔",
+    "labelBeasts": "神兽",
+    "labelKoroks": "呀哈哈",
+    "labelLocations": "地点",
+    "labelCompendium": "图鉴",
+    "labelWeapons": "武器",
+    "subtitle": "旷野之息 · 存档体检",
+    "local": "本地解析 · 零上传"
+  },
+  "compare": {
+    "title": "对比",
+    "empty": "还没有报告",
+    "hint": "选两份报告对比",
+    "playtime": "游玩时长",
+    "shrines": "神庙",
+    "difference": "差值"
+  },
+  "slots": {
+    "slot": "档位 {n}",
+    "current": "最新"
+  },
+  "common": {
+    "back": "返回",
+    "delete": "删除",
+    "close": "关闭",
+    "loading": "解析中…",
+    "unknown": "未知"
+  }
+}

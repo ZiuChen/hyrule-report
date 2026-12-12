@@ -1,0 +1,21 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+
+# native postinstall scripts we actually want
+onlyBuiltDependencies:
+  - esbuild
+  - '@tailwindcss/oxide'
+  - vue-demi
+
+# pnpm verifies the dependency tree before every "run", which turns the ignored
+# build script of esbuild into a hard error. esbuild ships a prebuilt binary via
+# its optional platform package, so the postinstall is not required.
+verifyDepsBeforeRun: false
+
+# vue-router 5.7.1 was published hours ago and trips the local release-age policy.
+minimumReleaseAgeExclude:
+  - vue-router@5.7.1
+
+allowBuilds:
+  esbuild: set this to true or false

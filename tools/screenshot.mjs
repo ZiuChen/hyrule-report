@@ -10,10 +10,10 @@ async function run(theme) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 2 })
   const page = await ctx.newPage()
   page.on("pageerror", (e) => console.log("page error:", e.message))
-  await page.addInitScript((t) => {
-    localStorage.setItem("hyrule-report:locale", "zh-CN")
+  await page.addInitScript(([t, loc]) => {
+    localStorage.setItem("hyrule-report:locale", loc)
     localStorage.setItem("hyrule-report:theme", t)
-  }, theme)
+  }, [theme, process.env.LOCALE ?? "zh-CN"])
   await page.goto(base + "/", { waitUntil: "networkidle" })
   await page.screenshot({ path: outDir + "/" + theme + "-home.png", fullPage: true })
 

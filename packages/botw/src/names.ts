@@ -22,6 +22,12 @@ export function hasOfficialNames(kind?: NameKind): boolean {
   return (["enemy", "shrine", "compendium", "armor"] as NameKind[]).some((k) => Object.keys(names[k]).length > 0)
 }
 
+/** Exact-locale lookup: no English fallback. Use when a derived name reads better. */
+export function officialNameStrict(kind: NameKind, key: string, locale: Locale): string | null {
+  const value = names[kind][key]?.[locale]
+  return value && value.length > 0 ? value : null
+}
+
 /**
  * Official localised name, when the table has it. Callers keep their derived
  * fallback so a partial table degrades per-entry instead of per-language.

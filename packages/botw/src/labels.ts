@@ -1,6 +1,6 @@
 import type { KillCount, Locale } from "./contract.js"
 import { ELEMENT, ENEMY_FAMILY, RANK, localise } from "./terms.js"
-import { officialName } from "./names.js"
+import { officialNameStrict } from "./names.js"
 
 function humanise(slug: string): string {
   return slug.replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2")
@@ -40,7 +40,8 @@ export function killDisplayName(
   locale: Locale
 ): string {
   if (k.slug) {
-    const official = officialName("enemy", k.slug, locale)
+    // Strict: a derived Japanese name ("青ボコブリン") beats an English fallback.
+    const official = officialNameStrict("enemy", k.slug, locale)
     if (official) return official
   }
   return derivedName(k, locale)

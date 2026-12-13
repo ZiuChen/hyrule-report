@@ -38,8 +38,8 @@
     "achievements": "Achievements",
     "privacy": "Privacy scan",
     "progress": "Progress",
-    "kills": "Kill board",
-    "killTotal": "{n} defeats",
+    "kills": "Defeat tally",
+    "killTotal": "{n} species",
     "killsEmpty": "No defeats recorded yet",
     "compendium": "Compendium",
     "compendiumRegistered": "{n} / {total} registered",
@@ -55,9 +55,10 @@
     "shrineCleared": "Cleared",
     "shrineEntered": "Entered",
     "shrineUntouched": "Untouched",
-    "bosses": "Field bosses",
+    "bosses": "Boss tally",
     "bossesEmpty": "No field boss defeated yet",
-    "achievementsNote": "unofficial · derived from save data"
+    "achievementsNote": "unofficial · derived from save data",
+    "killCapNote": "The game only stores up to 10 defeats per species — “10+” means maxed out."
   },
   "privacy": {
     "clean": "No obvious privacy risks",

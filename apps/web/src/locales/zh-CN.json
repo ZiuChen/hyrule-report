@@ -38,8 +38,8 @@
     "achievements": "成就",
     "privacy": "隐私扫描",
     "progress": "进度",
-    "kills": "击杀榜",
-    "killTotal": "合计 {n}",
+    "kills": "讨伐记录",
+    "killTotal": "{n} 种",
     "killsEmpty": "还没有击杀记录",
     "compendium": "图鉴",
     "compendiumRegistered": "已登记 {n} / {total}",
@@ -55,9 +55,10 @@
     "shrineCleared": "通关",
     "shrineEntered": "进入",
     "shrineUntouched": "未到",
-    "bosses": "Boss 击杀",
+    "bosses": "BOSS 讨伐",
     "bossesEmpty": "还没有击败过区域 Boss",
-    "achievementsNote": "非官方 · 由存档数据推导"
+    "achievementsNote": "非官方 · 由存档数据推导",
+    "killCapNote": "游戏对每种怪物只记录到 10 次，显示“10+”表示已记录满。"
   },
   "privacy": {
     "clean": "没有明显的隐私风险",

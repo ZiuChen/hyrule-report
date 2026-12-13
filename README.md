@@ -7,8 +7,9 @@ leaves your machine.
 [中文说明](#中文) · [Supported layouts](#supported-save-layouts) · [Data provenance](#data-provenance)
 
 - **Report**: play time, shrines / towers / Divine Beasts / Koroks / places / compendium,
-  the kill board (80 monster types, each with its compendium portrait and its **official
-  name**, not a guess), a separate field-boss board (Hinox / Talus / Molduga), hearts,
+  the defeat tally (80 monster types, each with its compendium portrait and its **official
+  name**, not a guess — note that the game stores at most **10 defeats per species**, so
+  "10+" means "10 or more"), a separate field-boss board (Hinox / Talus / Molduga), hearts,
   stamina, rupees, inventory counts. A 136-cell trial board shows every shrine you cleared,
   entered or never found.
 - **Card**: a 4:5 card with a pointer-driven 3D parallax preview, exported to PNG at 2160×2700.

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue"
-import { heartPath, type CardModel } from "@hyrule-report/card"
+import { formatKillCount, heartPath, type CardModel } from "@hyrule-report/card"
 
 const props = defineProps<{ model: CardModel }>()
 const W = 1080
@@ -213,7 +213,7 @@ const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
                   <span v-else class="kill-dot" />
                 </span>
                 <span class="kill-name">{{ k.label }}</span>
-                <span class="kill-n">{{ k.n }}</span>
+                <span class="kill-n">{{ formatKillCount(k.n) }}</span>
               </div>
             </div>
 

@@ -1,4 +1,4 @@
-import type { CardModel } from "./model.js"
+import { formatKillCount, type CardModel } from "./model.js"
 import { HEART_PIXELS, HEART_W } from "./heart.js"
 
 export const CARD_WIDTH = 1080
@@ -429,7 +429,7 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
       ctx.textAlign = "right"
       ctx.fillStyle = p.gold
       ctx.font = serif(700, 24)
-      ctx.fillText(String(k.n), x + killColW, y + 6)
+      ctx.fillText(formatKillCount(k.n), x + killColW, y + 6)
       ctx.textAlign = "left"
     })
   }

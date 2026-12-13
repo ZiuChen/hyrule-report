@@ -9,6 +9,7 @@ import {
 import { formatDuration } from "@hyrule-report/card"
 import { useReportStore } from "@/stores/report"
 import type { AppLocale } from "@/i18n"
+import { formatKillCount } from "@hyrule-report/card"
 import { compendiumIcon, enemyIcon } from "@/lib/icons"
 import { privacyKey } from "@/lib/privacy"
 import Badge from "@/components/ui/Badge.vue"
@@ -178,7 +179,7 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
       <!-- kills -->
       <section class="panel ornament px-6 py-5 lg:col-span-2">
         <div class="section-title mb-1">{{ t("report.kills") }}</div>
-        <div class="mb-3 text-right text-[11px] text-gold">{{ t("report.killTotal", { n: report.kills.normalTotal }) }}</div>
+        <div class="mb-3 text-right text-[11px] text-gold">{{ t("report.killTotal", { n: report.kills.normal.length }) }}</div>
 
         <p v-if="topKills.length === 0" class="py-8 text-center text-sm text-faint">{{ t("report.killsEmpty") }}</p>
         <div v-else class="flex flex-col">
@@ -195,15 +196,16 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
               <span v-else class="h-1.5 w-1.5 rotate-45 bg-gold/70" />
             </span>
             <span class="min-w-0 flex-1 truncate text-[13px] text-ink">{{ k.name }}</span>
-            <span class="serif w-7 text-right text-[13px] text-gold">{{ k.n }}</span>
+            <span class="serif w-7 text-right text-[13px] text-gold">{{ formatKillCount(k.n) }}</span>
           </div>
+          <p class="mt-4 border-t border-line/40 pt-3 text-[10px] leading-relaxed text-faint">{{ t("report.killCapNote") }}</p>
         </div>
       </section>
 
       <!-- bosses -->
       <section class="panel ornament px-6 py-5">
         <div class="section-title mb-1">{{ t("report.bosses") }}</div>
-        <div class="mb-3 text-right text-[11px] text-gold">{{ t("report.killTotal", { n: report.kills.bossTotal }) }}</div>
+        <div class="mb-3 text-right text-[11px] text-gold">{{ t("report.killTotal", { n: report.kills.bosses.length }) }}</div>
 
         <p v-if="bossKills.length === 0" class="py-8 text-center text-[11.5px] text-faint">{{ t("report.bossesEmpty") }}</p>
         <div v-else class="flex flex-col">
@@ -220,7 +222,7 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
               <span v-else class="h-1.5 w-1.5 rotate-45 bg-gold/70" />
             </span>
             <span class="min-w-0 flex-1 truncate text-[12.5px] text-ink">{{ k.name }}</span>
-            <span class="serif text-[13px] text-gold">{{ k.n }}</span>
+            <span class="serif text-[13px] text-gold">{{ formatKillCount(k.n) }}</span>
           </div>
         </div>
       </section>

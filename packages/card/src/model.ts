@@ -77,6 +77,12 @@ export function mergeKills(list: KillModel[]): KillModel[] {
   return out
 }
 
+/** The game stores at most 10 defeats per species, so a "10" means "10 or more". */
+export const KILL_CAP = 10
+export function formatKillCount(n: number): string {
+  return n >= KILL_CAP ? KILL_CAP + "+" : String(n)
+}
+
 const RING_COLORS = ["#d8b26a", "#79e0d2", "#efcb8b", "#d8b26a", "#79e0d2", "#8fb8d8"]
 
 export function formatDuration(sec: number, locale: string): string {
@@ -140,10 +146,10 @@ export function buildCardModel(report: Report, labels: CardLabels): CardModel {
     rings,
     kills,
     killsCaption: labels.kills,
-    killTotalText: labels.killTotal.replace("{n}", String(report.kills.normalTotal)),
+    killTotalText: labels.killTotal.replace("{n}", String(report.kills.normal.length)),
     bossKills,
     bossCaption: labels.bosses,
-    bossTotalText: labels.killTotal.replace("{n}", String(report.kills.bossTotal)),
+    bossTotalText: labels.killTotal.replace("{n}", String(report.kills.bosses.length)),
     gradeLetter: report.grade.letter,
     achievementsUnlocked: report.achievements.filter((a) => a.unlocked).length,
     achievementsTotal: report.achievements.length,

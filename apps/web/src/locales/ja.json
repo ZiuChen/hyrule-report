@@ -38,8 +38,8 @@
     "achievements": "実績",
     "privacy": "プライバシー診断",
     "progress": "進捗",
-    "kills": "討伐ランキング",
-    "killTotal": "合計 {n}",
+    "kills": "討伐記録",
+    "killTotal": "{n} 種",
     "killsEmpty": "討伐記録はまだありません",
     "compendium": "図鑑",
     "compendiumRegistered": "登録 {n} / {total}",
@@ -55,9 +55,10 @@
     "shrineCleared": "クリア",
     "shrineEntered": "進入",
     "shrineUntouched": "未到達",
-    "bosses": "フィールドボス",
+    "bosses": "ボス討伐",
     "bossesEmpty": "フィールドボス討伐はまだありません",
-    "achievementsNote": "非公式 · セーブデータから算出"
+    "achievementsNote": "非公式 · セーブデータから算出",
+    "killCapNote": "ゲームは種類ごとに10体までしか記録しません。「10+」は上限到達です。"
   },
   "privacy": {
     "clean": "明らかなリスクはありません",

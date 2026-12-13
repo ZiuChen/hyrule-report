@@ -72,6 +72,7 @@ function readKills(t: GamedataTable): {
   bossTotal: number
 } {
   const kinds: KillCount[] = []
+  /** Sum of capped per-species counters: a lower bound, never the real total. */
   let total = 0
   const push = (slug: string, n: number, family: string, element: string | null, rank: string | null) => {
     if (n <= 0) return

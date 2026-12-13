@@ -32,7 +32,8 @@ function rows(a: StoredReport, b: StoredReport) {
     { label: t("compare.shrines"), a: a.report.progress.shrines.have + " / " + a.report.progress.shrines.total, b: b.report.progress.shrines.have + " / " + b.report.progress.shrines.total },
     { label: t("card.labelTowers"), a: String(a.report.progress.towers.have), b: String(b.report.progress.towers.have) },
     { label: t("card.labelKoroks"), a: String(a.report.progress.koroks.have), b: String(b.report.progress.koroks.have) },
-    { label: t("report.kills"), a: String(a.report.kills.total), b: String(b.report.kills.total) },
+    // The game only stores a capped counter per species; there is no total.
+    { label: t("report.kills"), a: t("report.killTotal", { n: a.report.kills.kinds.length }), b: t("report.killTotal", { n: b.report.kills.kinds.length }) },
     { label: t("report.achievements"), a: String(a.report.achievements.filter((x) => x.unlocked).length), b: String(b.report.achievements.filter((x) => x.unlocked).length) }
   ]
 }

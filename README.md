@@ -8,8 +8,9 @@ leaves your machine.
 
 - **Report**: play time, shrines / towers / Divine Beasts / Koroks / places / compendium,
   the defeat tally (80 monster types, each with its compendium portrait and its **official
-  name**, not a guess — note that the game stores at most **10 defeats per species**, so
-  "10+" means "10 or more"), a separate field-boss board (Hinox / Talus / Molduga), hearts,
+  name**; the game stores at most **10 defeats per species** and **no total**, so "10+"
+  means "10 or more" and the board counts species, not kills), a separate field-boss board
+  (Hinox / Talus / Molduga), hearts,
   stamina, rupees, inventory counts. A 136-cell trial board shows every shrine you cleared,
   entered or never found.
 - **Card**: a 4:5 card with a pointer-driven 3D parallax preview, exported to PNG at 2160×2700.
@@ -129,7 +130,7 @@ path on purpose: DOM 3D cannot be screenshotted reliably.
 
 把《旷野之息》存档变成一份**体检报告**和一张可分享的**3D 卡片**。全程浏览器本地解析，不上传。
 
-- 报告：游玩时长、神庙/塔/神兽/呀哈哈/地点/图鉴、击杀榜（82 类魔物）、红心精力卢比、收集数
+- 报告：游玩时长、神庙/塔/神兽/呀哈哈/地点/图鉴、讨伐记录（每种最多记录 10 次，存档没有总击杀数）、红心精力卢比、收集数
 - 卡片：4:5，鼠标跟随的 3D 视差预览，导出 2160×2700 PNG
 - 隐私扫描：这个文件会暴露你什么（设备名、用户 ID、精确坐标、存档截图、上次游玩时间）
 - 中文 / English / 日本語

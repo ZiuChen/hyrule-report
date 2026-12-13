@@ -19,11 +19,9 @@ async function run(theme) {
 
   await page.locator("input[type=file]").setInputFiles(saveDir)
   await page.waitForURL(/\/r\//, { timeout: 30000 })
-  await page.waitForTimeout(1200)
-  await page.screenshot({ path: outDir + "/" + theme + "-report.png", fullPage: true })
+  await page.waitForTimeout(1400)
 
-  await page.goto(page.url().replace(/\/r\/([^/]+)$/, "/r/$1/card"), { waitUntil: "networkidle" })
-  await page.waitForTimeout(900)
+  // landing page is the card now
   await page.addStyleTag({ content: "header{position:static !important}" })
   const stage = page.locator(".stage").first()
   const box = await stage.boundingBox()
@@ -31,7 +29,15 @@ async function run(theme) {
     await page.mouse.move(box.x + box.width * 0.72, box.y + box.height * 0.3, { steps: 12 })
     await page.waitForTimeout(700)
     await stage.screenshot({ path: outDir + "/" + theme + "-card.png" })
+    await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5, { steps: 8 })
+    await page.waitForTimeout(400)
   }
+
+  const cardUrl = page.url()
+  await page.goto(cardUrl.replace(/\/r\/([^/]+)\/card$/, "/r/$1"), { waitUntil: "networkidle" })
+  await page.waitForTimeout(900)
+  await page.screenshot({ path: outDir + "/" + theme + "-report.png", fullPage: true })
+
   await ctx.close()
 }
 

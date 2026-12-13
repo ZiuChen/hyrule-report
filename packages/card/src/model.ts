@@ -2,7 +2,6 @@ import type { Report } from "@hyrule-report/botw"
 
 export interface RingModel { id: string; label: string; have: number; total: number; pct: number; color: string }
 export interface KillModel { slug: string; label: string; n: number; pct: number; icon: string | null }
-export interface ChipModel { label: string; value: string }
 
 export interface CardLabels {
   title: string
@@ -15,10 +14,6 @@ export interface CardLabels {
   noUpload: string
   slot: string
   footer: string
-  chipHearts: string
-  chipStamina: string
-  chipRupees: string
-  chipWeapons: string
   ringShrines: string
   ringTowers: string
   ringBeasts: string
@@ -38,6 +33,11 @@ export interface CardModel {
   playtimeCaption: string
   hostPlaytimeText: string | null
   hostPlaytimeCaption: string
+  /** max hearts, drawn as pixel hearts top-left */
+  hearts: number
+  /** stamina wheels (1 = base wheel) */
+  stamina: number
+  rupees: number
   rings: RingModel[]
   kills: KillModel[]
   killsCaption: string
@@ -45,7 +45,10 @@ export interface CardModel {
   achievementsUnlocked: number
   achievementsTotal: number
   achievementsCaption: string
-  chips: ChipModel[]
+  /** project link, bottom-left */
+  url: string
+  /** QR modules for the same link, bottom-right (true = dark) */
+  qr: boolean[][] | null
   footer: string
   privacyNote: string
 }
@@ -88,14 +91,6 @@ export function buildCardModel(report: Report, labels: CardLabels): CardModel {
     icon: labels.killIcon ? labels.killIcon(k.slug) : null
   }))
 
-  const unlocked = report.achievements.filter((a) => a.unlocked).length
-  const chips: ChipModel[] = [
-    { label: labels.chipHearts, value: String(report.player.hearts) },
-    { label: labels.chipStamina, value: String(Math.round(report.player.stamina * 100) / 100) },
-    { label: labels.chipRupees, value: String(report.player.rupees) },
-    { label: labels.chipWeapons, value: String(report.progress.weapons.have) }
-  ]
-
   return {
     title: labels.title,
     subtitle: labels.subtitle,
@@ -105,15 +100,19 @@ export function buildCardModel(report: Report, labels: CardLabels): CardModel {
     playtimeCaption: labels.playtime,
     hostPlaytimeText: report.hostPlaytimeSec ? formatDuration(report.hostPlaytimeSec, report.locale) : null,
     hostPlaytimeCaption: labels.hostPlaytime,
+    hearts: report.player.hearts,
+    stamina: report.player.stamina,
+    rupees: report.player.rupees,
     rings,
     kills,
     killsCaption: labels.kills,
     killTotalText: labels.killTotal.replace("{n}", String(report.kills.total)),
-    achievementsUnlocked: unlocked,
+    achievementsUnlocked: report.achievements.filter((a) => a.unlocked).length,
     achievementsTotal: report.achievements.length,
     achievementsCaption: labels.achievements,
-    chips,
+    url: "",
+    qr: null,
     footer: labels.footer,
-    privacyNote: labels.noUpload,
+    privacyNote: labels.noUpload
   }
 }

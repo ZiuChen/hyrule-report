@@ -27,7 +27,7 @@ async function handle(files: PickedFile[]): Promise<void> {
     const folder = await loadFolder(files)
     const report = buildReport(folder, { locale: locale.value as AppLocale })
     const id = await store.setReport(report)
-    await router.push({ name: "report", params: { id } })
+    await router.push({ name: "card", params: { id } })
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e)
     error.value = msg === "NO_SAVE" ? t("home.error", { msg: "game_data.sav" }) : t("home.error", { msg })

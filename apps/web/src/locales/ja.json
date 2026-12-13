@@ -54,7 +54,10 @@
     "shrines": "試練",
     "shrineCleared": "クリア",
     "shrineEntered": "進入",
-    "shrineUntouched": "未到達"
+    "shrineUntouched": "未到達",
+    "bosses": "フィールドボス",
+    "bossesEmpty": "フィールドボス討伐はまだありません",
+    "achievementsNote": "非公式 · セーブデータから算出"
   },
   "privacy": {
     "clean": "明らかなリスクはありません",
@@ -88,7 +91,8 @@
     "labelCompendium": "図鑑",
     "labelWeapons": "武器",
     "subtitle": "ブレス オブ ザ ワイルド · セーブ診断",
-    "local": "ローカル解析 · 送信なし"
+    "local": "ローカル解析 · 送信なし",
+    "openReport": "レポートを見る"
   },
   "compare": {
     "title": "比較",

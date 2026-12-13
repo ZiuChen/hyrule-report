@@ -54,7 +54,10 @@
     "shrines": "试炼",
     "shrineCleared": "通关",
     "shrineEntered": "进入",
-    "shrineUntouched": "未到"
+    "shrineUntouched": "未到",
+    "bosses": "Boss 击杀",
+    "bossesEmpty": "还没有击败过区域 Boss",
+    "achievementsNote": "非官方 · 由存档数据推导"
   },
   "privacy": {
     "clean": "没有明显的隐私风险",
@@ -88,7 +91,8 @@
     "labelCompendium": "图鉴",
     "labelWeapons": "武器",
     "subtitle": "旷野之息 · 存档体检",
-    "local": "本地解析 · 零上传"
+    "local": "本地解析 · 零上传",
+    "openReport": "查看完整报告"
   },
   "compare": {
     "title": "对比",

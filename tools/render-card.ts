@@ -2,6 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas"
 import { buildReport, killDisplayName, type SaveFolder, type SaveSlotInput } from "../packages/botw/src/index.js"
+import { encode } from "qrcode-encoder"
 import { buildCardModel, renderCard, CARD_WIDTH, CARD_HEIGHT, type CardLabels, type Theme } from "../packages/card/src/index.js"
 
 const base = process.env.SAVE_DIR ?? ""
@@ -53,7 +54,8 @@ const labels: CardLabels = {
   killIcon: (slug) => CDN + "/Compendium/Enemy_" + slug + ".jpg"
 }
 
-const model = buildCardModel(report, labels)
+const URL = "https://github.com/ZiuChen/hyrule-report"
+const model = { ...buildCardModel(report, labels), url: URL, qr: encode(URL) }
 const images = await Promise.all(
   model.kills.map(async (k) => {
     if (!k.icon) return null

@@ -87,7 +87,7 @@ export interface Report {
     flags: boolean[]
     byCategory: Record<string, { have: number; total: number }>
   }
-  kills: { total: number; kinds: KillCount[] }
+  kills: { total: number; kinds: KillCount[]; bosses: KillCount[]; bossTotal: number }
   achievements: Achievement[]
   privacy: { risks: PrivacyRisk[] }
   slots: SlotSummary[]

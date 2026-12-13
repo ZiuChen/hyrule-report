@@ -29,6 +29,11 @@ html {
   --card-bg: linear-gradient(135deg, #080d0e 0%, #0a1214 55%, #101a1c 100%);
   --card-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.8);
   --card-grain: rgba(255, 255, 255, 0.10);
+  --card-heart: #e5645c;
+  --card-stamina: #8ef07a;
+  --card-rupee: #7fd86a;
+  --card-qr-plate: #f4ecdd;
+  --card-qr-ink: #0b0f10;
 }
 
 html[data-theme="light"] {
@@ -36,6 +41,11 @@ html[data-theme="light"] {
   --card-bg: linear-gradient(135deg, #f8f1e5 0%, #f3e8d5 55%, #ece0cb 100%);
   --card-shadow: 0 40px 90px -55px rgba(80, 60, 30, 0.45);
   --card-grain: rgba(60, 40, 20, 0.12);
+  --card-heart: #bf3b33;
+  --card-stamina: #3f8f3f;
+  --card-rupee: #2f7a3a;
+  --card-qr-plate: #fffdf6;
+  --card-qr-ink: #2a2118;
   --color-canvas: #f2e9da;
   --color-panel: rgba(255, 253, 246, 0.72);
   --color-panel-strong: rgba(255, 253, 246, 0.92);

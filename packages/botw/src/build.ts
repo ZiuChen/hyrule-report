@@ -59,7 +59,10 @@ function hasJpegEnd(bytes: Uint8Array | undefined): boolean {
   return bytes[bytes.length - 2] === 0xff && bytes[bytes.length - 1] === 0xd9
 }
 
-function readKills(t: GamedataTable): { total: number; kinds: KillCount[] } {
+/** Field bosses with a health bar: Hinox, Stalnox, Talus, Molduga, Molduking. */
+export const BOSS_FAMILIES = new Set(["Giant", "Golem", "Sandworm", "SandwormR"])
+
+function readKills(t: GamedataTable): { total: number; kinds: KillCount[]; bosses: KillCount[]; bossTotal: number } {
   const kinds: KillCount[] = []
   let total = 0
   const push = (slug: string, n: number, family: string, element: string | null, rank: string | null) => {
@@ -70,7 +73,9 @@ function readKills(t: GamedataTable): { total: number; kinds: KillCount[] } {
   for (const e of TABLES.enemies) push(e.slug, num(t, e.key), e.family, e.element, e.rank)
   for (const e of TABLES.legacyEnemies) push(e.slug, num(t, e.key), e.slug, null, null)
   kinds.sort((a, b) => b.n - a.n)
-  return { total, kinds }
+  const bosses = kinds.filter((k) => BOSS_FAMILIES.has(k.family))
+  const bossTotal = bosses.reduce((sum, k) => sum + k.n, 0)
+  return { total, kinds, bosses, bossTotal }
 }
 
 export function buildReport(folder: SaveFolder, opts: BuildOptions = {}): Report {
@@ -215,7 +220,8 @@ export function buildReport(folder: SaveFolder, opts: BuildOptions = {}): Report
     },
     slot: best.slot,
     playtimeSec,
-    hostPlaytimeSec: folder.hostPlaytimeSec,
+    // the launcher counts wall-clock time; a lower value just means the file is stale
+    hostPlaytimeSec: folder.hostPlaytimeSec !== null && folder.hostPlaytimeSec > playtimeSec ? folder.hostPlaytimeSec : null,
     saveMtime: slotInput.mtime,
     player: { hearts, hp, stamina, rupees },
     position,

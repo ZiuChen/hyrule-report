@@ -56,7 +56,7 @@ function speciesOf(slug: string): Species {
 }
 
 /** A shared summary only carries numbers, so the card is rebuilt from them. */
-export function modelFromShare(p: SharePayload, labels: CardLabels, locale: string): CardModel {
+export function modelFromShare(p: SharePayload, labels: CardLabels, locale: string, url: string, qr: boolean[][] | null): CardModel {
   const ring = (id: string, label: string, have: number, total: number, color: string) => ({
     id, label, have, total, pct: total > 0 ? Math.min(1, have / total) : 0, color
   })
@@ -97,12 +97,11 @@ export function modelFromShare(p: SharePayload, labels: CardLabels, locale: stri
     achievementsUnlocked: 0,
     achievementsTotal: 0,
     achievementsCaption: labels.achievements,
-    chips: [
-      { label: labels.chipHearts, value: String(p.h) },
-      { label: labels.chipStamina, value: String(p.st) },
-      { label: labels.chipRupees, value: String(p.r) },
-      { label: labels.chipWeapons, value: String(p.w) }
-    ],
+    hearts: p.h,
+    stamina: p.st,
+    rupees: p.r,
+    url,
+    qr,
     footer: labels.footer,
     privacyNote: labels.noUpload
   }

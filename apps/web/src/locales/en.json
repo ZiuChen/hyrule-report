@@ -54,7 +54,10 @@
     "shrines": "Trials",
     "shrineCleared": "Cleared",
     "shrineEntered": "Entered",
-    "shrineUntouched": "Untouched"
+    "shrineUntouched": "Untouched",
+    "bosses": "Field bosses",
+    "bossesEmpty": "No field boss defeated yet",
+    "achievementsNote": "unofficial · derived from save data"
   },
   "privacy": {
     "clean": "No obvious privacy risks",
@@ -88,7 +91,8 @@
     "labelCompendium": "Compendium",
     "labelWeapons": "Weapons",
     "subtitle": "Breath of the Wild · save report",
-    "local": "LOCAL · NO UPLOAD"
+    "local": "LOCAL · NO UPLOAD",
+    "openReport": "Full report"
   },
   "compare": {
     "title": "Compare",

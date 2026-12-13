@@ -50,6 +50,23 @@ const topKills = computed(() => {
   return top.map((k) => ({ ...k, name: killDisplayName(k, locale.value as AppLocale), pct: k.n / max, icon: enemyIcon(k.slug) }))
 })
 
+const bossKills = computed(() => {
+  const r = report.value
+  if (!r) return []
+  const merged = new Map<string, { slug: string; name: string; n: number; icon: string | null }>()
+  for (const k of r.kills.bosses) {
+    const name = killDisplayName(k, locale.value as AppLocale)
+    const found = merged.get(name)
+    if (found) {
+      found.n += k.n
+      found.icon = found.icon ?? enemyIcon(k.slug)
+    } else {
+      merged.set(name, { slug: k.slug, name, n: k.n, icon: enemyIcon(k.slug) })
+    }
+  }
+  return [...merged.values()].sort((a, b) => b.n - a.n)
+})
+
 const compendiumGroups = computed(() => {
   const r = report.value
   if (!r) return []
@@ -186,12 +203,37 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
         </div>
       </section>
 
-      <!-- privacy -->
+      <!-- bosses -->
       <section class="panel ornament px-6 py-5">
+        <div class="section-title mb-1">{{ t("report.bosses") }}</div>
+        <div class="mb-3 text-right text-[11px] text-gold">{{ t("report.killTotal", { n: report.kills.bossTotal }) }}</div>
+
+        <p v-if="bossKills.length === 0" class="py-8 text-center text-[11.5px] text-faint">{{ t("report.bossesEmpty") }}</p>
+        <div v-else class="flex flex-col">
+          <div v-for="k in bossKills" :key="k.slug" class="flex items-center gap-3 border-b border-line/40 py-2 last:border-0">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line-strong bg-panel-strong">
+              <img
+                v-if="k.icon"
+                :src="k.icon"
+                class="h-full w-full scale-[1.3] object-cover"
+                loading="lazy"
+                alt=""
+                @error="(e) => ((e.target as HTMLImageElement).style.display = 'none')"
+              />
+              <span v-else class="h-1.5 w-1.5 rotate-45 bg-gold/70" />
+            </span>
+            <span class="min-w-0 flex-1 truncate text-[12.5px] text-ink">{{ k.name }}</span>
+            <span class="serif text-[13px] text-gold">{{ k.n }}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- privacy -->
+      <section class="panel ornament px-6 py-5 lg:col-span-3">
 
         <div class="section-title mb-3">{{ t("report.privacy") }}</div>
         <p v-if="report.privacy.risks.length === 0" class="text-[13px] text-accent">{{ t("privacy.clean") }}</p>
-        <ul v-else class="flex flex-col gap-1.5">
+        <ul v-else class="flex flex-wrap gap-x-6 gap-y-2">
           <li v-for="r in report.privacy.risks" :key="r.id" class="flex items-center gap-2 text-[11.5px]">
             <Badge :tone="r.level === 'high' ? 'danger' : r.level === 'medium' ? 'gold' : 'dim'">{{ t("privacy." + r.level) }}</Badge>
             <span class="text-dim">{{ t("privacy." + privacyKey(r.id, r.level), r.params ?? {}) }}</span>
@@ -262,7 +304,8 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
     <section class="panel ornament px-7 py-6">
       <div class="flex items-baseline justify-between">
         <div class="section-title flex-1">{{ t("report.achievements") }}</div>
-        <span class="serif text-[13px] text-gold">{{ report.achievements.filter((a) => a.unlocked).length }} / {{ report.achievements.length }}</span>
+        <span class="text-[10.5px] text-faint">{{ t("report.achievementsNote") }}</span>
+        <span class="serif ml-4 text-[13px] text-gold">{{ report.achievements.filter((a) => a.unlocked).length }} / {{ report.achievements.length }}</span>
       </div>
       <div class="mt-4 grid grid-cols-1 gap-x-6 gap-y-0 sm:grid-cols-2 lg:grid-cols-3">
         <div

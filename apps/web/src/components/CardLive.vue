@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue"
-import type { CardModel } from "@hyrule-report/card"
+import { heartPath, type CardModel } from "@hyrule-report/card"
 
 const props = defineProps<{ model: CardModel }>()
 const W = 1080
 const H = 1350
 const stage = ref<HTMLElement | null>(null)
 const scale = ref(0.5)
+const HEART = heartPath()
 
 const target = reactive({ rx: 0, ry: 0, mx: 0.5, my: 0.5, active: 0 })
 const cur = reactive({ rx: 0, ry: 0, mx: 0.5, my: 0.5 })
@@ -92,6 +93,23 @@ const sheenStyle = computed(() => ({
 }))
 
 const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
+
+const heartList = computed(() => Array.from({ length: Math.max(0, Math.min(40, Math.round(props.model.hearts))) }, (_, i) => i))
+const heartSize = computed(() => (props.model.hearts > 20 ? 22 : props.model.hearts > 10 ? 26 : 30))
+const staminaPct = computed(() => Math.max(0, Math.min(1, props.model.stamina / 3)) * 100)
+
+const qrPath = computed(() => {
+  const m = props.model.qr
+  if (!m || m.length === 0) return ""
+  let d = ""
+  for (let r = 0; r < m.length; r++) {
+    for (let c = 0; c < m[r].length; c++) {
+      if (m[r][c]) d += "M" + c + " " + r + "h1v1h-1z"
+    }
+  }
+  return d
+})
+const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
 </script>
 
 <template>
@@ -111,21 +129,40 @@ const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
             <div class="noise" />
           </div>
 
-          <div class="layer" :style="layer(28)">
-            <div class="title">{{ model.title }}</div>
-            <div class="subtitle">{{ model.subtitle }}</div>
-            <div class="corner">
-              <div class="corner-dim">{{ model.slotLabel }}</div>
-              <div class="corner-accent">{{ model.versionLabel }}</div>
+          <!-- HUD -->
+          <div class="layer" :style="layer(50)">
+            <div class="hud-hearts" :style="{ gap: (heartSize > 26 ? 7 : 5) + 'px' }">
+              <svg
+                v-for="i in heartList" :key="i" :width="heartSize" :height="heartSize * 0.86"
+                viewBox="0 0 7 6" class="heart"
+              ><path :d="HEART" /></svg>
             </div>
-            <span class="br br-tl" /><span class="br br-tr" /><span class="br br-bl" /><span class="br br-br" />
+            <div class="hud-stamina">
+              <span class="stamina-fill" :style="{ width: staminaPct + '%' }" />
+              <i class="seg s1" /><i class="seg s2" />
+            </div>
+            <div class="hud-rupees">
+              <span class="rupee-ico" />
+              <span class="rupee-n">{{ model.rupees }}</span>
+            </div>
           </div>
 
+          <!-- brand -->
+          <div class="layer" :style="layer(44)">
+            <div class="brand">{{ model.title.toUpperCase() }}</div>
+            <div class="brand-sub">{{ model.subtitle }}</div>
+          </div>
+
+          <!-- hero -->
           <div class="layer" :style="layer(46)">
             <div class="caption">{{ model.playtimeCaption.toUpperCase() }}</div>
             <div class="playtime">{{ model.playtimeText }}</div>
             <div v-if="model.hostPlaytimeText" class="host">{{ model.hostPlaytimeCaption }} · {{ model.hostPlaytimeText }}</div>
             <div class="hero-rule"><span /></div>
+            <div class="corner">
+              <div class="corner-dim">{{ model.slotLabel }}</div>
+              <div class="corner-accent">{{ model.versionLabel }}</div>
+            </div>
           </div>
 
           <div class="layer" :style="layer(62)">
@@ -152,7 +189,7 @@ const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
               <span class="cap">{{ model.killsCaption.toUpperCase() }}</span>
               <span class="kills-total">{{ model.killTotalText }}</span>
             </div>
-            <div v-for="(k, i) in model.kills" :key="k.slug" class="kill-row" :style="{ top: 766 + i * 74 + 'px' }">
+            <div v-for="(k, i) in model.kills" :key="k.slug" class="kill-row" :style="{ top: 680 + i * 72 + 'px' }">
               <span class="kill-ico">
                 <img v-if="k.icon" :src="k.icon" alt="" loading="lazy" @error="(e) => ((e.target as HTMLImageElement).style.display = 'none')" />
                 <span v-else class="kill-dot" />
@@ -163,15 +200,6 @@ const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
             </div>
           </div>
 
-          <div class="layer" :style="layer(34)">
-            <div class="chips">
-              <div v-for="c in model.chips" :key="c.label" class="chip">
-                <div class="chip-label">{{ c.label.toUpperCase() }}</div>
-                <div class="chip-value">{{ c.value }}</div>
-              </div>
-            </div>
-          </div>
-
           <div class="layer" :style="layer(30)">
             <div class="ach">
               <div class="ach-num">{{ model.achievementsUnlocked }} / {{ model.achievementsTotal }}</div>
@@ -179,10 +207,16 @@ const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
             </div>
           </div>
 
+          <!-- footer: link + QR -->
           <div class="layer" :style="layer(26)">
             <div class="foot-line" />
-            <div class="foot-left">{{ model.footer }}</div>
-            <div class="foot-right">{{ model.privacyNote }}</div>
+            <div class="foot-url">{{ model.url || model.footer }}</div>
+            <div class="foot-note">{{ model.privacyNote }}</div>
+            <div class="foot-brand">{{ model.footer }}</div>
+            <svg v-if="model.qr" class="qr" :viewBox="'0 0 ' + qrSize + ' ' + qrSize" :width="132" :height="132">
+              <rect x="0" y="0" :width="qrSize" :height="qrSize" fill="var(--card-qr-plate)" />
+              <path :d="qrPath" fill="var(--card-qr-ink)" />
+            </svg>
           </div>
 
           <div class="layer sheen" :style="{ ...layer(96), ...sheenStyle }" />
@@ -212,24 +246,31 @@ const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
   background-image: radial-gradient(var(--card-grain) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
 }
-.br { position: absolute; width: 26px; height: 26px; border: 1px solid var(--color-line-strong); }
-.br-tl { top: 30px; left: 30px; border-right: 0; border-bottom: 0; }
-.br-tr { top: 30px; right: 30px; border-left: 0; border-bottom: 0; }
-.br-bl { bottom: 30px; left: 30px; border-right: 0; border-top: 0; }
-.br-br { bottom: 30px; right: 30px; border-left: 0; border-top: 0; }
 
-.title { position: absolute; left: 74px; top: 84px; font-family: var(--font-display); font-size: 30px; letter-spacing: 7px; color: var(--color-gold); }
-.subtitle { position: absolute; left: 74px; top: 124px; font-size: 20px; color: var(--color-dim); }
-.corner { position: absolute; right: 74px; top: 82px; text-align: right; font-size: 19px; }
+.hud-hearts { position: absolute; left: 74px; top: 58px; display: flex; flex-wrap: wrap; width: 372px; row-gap: 6px; }
+.heart { fill: var(--card-heart); }
+.hud-stamina { position: absolute; left: 74px; top: 106px; width: 300px; height: 11px; border-radius: 6px; background: var(--color-line); overflow: hidden; }
+.stamina-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--card-stamina); }
+.seg { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,0.25); }
+.seg.s1 { left: 33.33%; }
+.seg.s2 { left: 66.66%; }
+.hud-rupees { position: absolute; right: 74px; top: 54px; display: flex; align-items: center; gap: 12px; }
+.rupee-ico { width: 20px; height: 28px; background: var(--card-rupee); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.rupee-n { font-family: var(--font-display); font-weight: 700; font-size: 34px; color: var(--color-ink); line-height: 1; }
+
+.brand { position: absolute; left: 0; right: 0; top: 60px; text-align: center; font-family: var(--font-display); font-size: 22px; letter-spacing: 6px; color: var(--color-gold); }
+.brand-sub { position: absolute; left: 0; right: 0; top: 94px; text-align: center; font-size: 15px; color: var(--color-dim); }
+
+.caption { position: absolute; left: 74px; top: 182px; font-family: var(--font-display); font-size: 24px; letter-spacing: 3px; color: var(--color-dim); }
+.playtime { position: absolute; left: 70px; top: 212px; font-family: var(--font-display); font-weight: 700; font-size: 96px; line-height: 1.1; color: var(--color-ink); }
+.host { position: absolute; left: 74px; top: 322px; font-size: 19px; color: var(--color-gold-soft); }
+.hero-rule { position: absolute; left: 74px; right: 74px; top: 380px; height: 1px; background: var(--color-line); }
+.hero-rule span { position: absolute; left: 0; top: -2.5px; width: 5px; height: 5px; transform: rotate(45deg); background: var(--color-gold); }
+.corner { position: absolute; right: 74px; top: 228px; text-align: right; font-size: 17px; }
 .corner-dim { color: var(--color-faint); }
 .corner-accent { margin-top: 8px; color: var(--color-gold); font-weight: 500; }
-.caption { position: absolute; left: 74px; top: 206px; font-family: var(--font-display); font-size: 26px; letter-spacing: 3px; color: var(--color-dim); }
-.playtime { position: absolute; left: 70px; top: 234px; font-family: var(--font-display); font-weight: 700; font-size: 112px; line-height: 1.15; color: var(--color-ink); }
-.host { position: absolute; left: 74px; top: 356px; font-size: 21px; color: var(--color-gold-soft); }
-.hero-rule { position: absolute; left: 74px; right: 74px; top: 418px; height: 1px; background: var(--color-line); }
-.hero-rule span { position: absolute; left: 0; top: -2.5px; width: 5px; height: 5px; transform: rotate(45deg); background: var(--color-gold); }
 
-.rings { position: absolute; left: 74px; right: 74px; top: 522px; display: grid; grid-template-columns: repeat(6, 1fr); }
+.rings { position: absolute; left: 74px; right: 74px; top: 436px; display: grid; grid-template-columns: repeat(6, 1fr); }
 .ring-cell { position: relative; display: flex; flex-direction: column; align-items: center; }
 .ring-svg { transform: rotate(-90deg); }
 .ring-text { position: absolute; top: 24px; display: flex; flex-direction: column; align-items: center; }
@@ -237,7 +278,7 @@ const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
 .ring-total { font-size: 14px; color: var(--color-faint); }
 .ring-label { margin-top: 16px; font-size: 19px; color: var(--color-dim); }
 
-.kills-head { position: absolute; left: 74px; right: 74px; top: 708px; display: flex; justify-content: space-between; }
+.kills-head { position: absolute; left: 74px; right: 74px; top: 618px; display: flex; justify-content: space-between; }
 .cap { font-family: var(--font-display); font-size: 22px; letter-spacing: 3px; color: var(--color-dim); }
 .kills-total { font-size: 20px; color: var(--color-gold); }
 .kill-row { position: absolute; left: 74px; right: 74px; display: flex; align-items: center; gap: 16px; }
@@ -253,15 +294,14 @@ const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
 .kill-fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: linear-gradient(90deg, var(--color-gold), var(--color-gold-soft)); }
 .kill-n { width: 54px; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--color-gold); }
 
-.chips { position: absolute; left: 74px; right: 74px; top: 1082px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.chip { height: 80px; border-radius: 10px; background: var(--color-panel); border: 1px solid var(--color-line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
-.chip-label { font-size: 16px; letter-spacing: 1px; color: var(--color-faint); }
-.chip-value { font-family: var(--font-display); font-weight: 700; font-size: 30px; color: var(--color-ink); }
-.ach { position: absolute; left: 0; right: 0; top: 1198px; text-align: center; }
+.ach { position: absolute; left: 0; right: 0; top: 962px; text-align: center; }
 .ach-num { font-family: var(--font-display); font-weight: 700; font-size: 36px; color: var(--color-gold); }
-.ach-cap { font-size: 17px; color: var(--color-dim); }
-.foot-line { position: absolute; left: 74px; right: 74px; top: 1272px; height: 1px; background: var(--color-line); }
-.foot-left { position: absolute; left: 74px; top: 1294px; font-size: 16px; color: var(--color-faint); }
-.foot-right { position: absolute; right: 74px; top: 1294px; font-size: 16px; color: var(--color-gold); }
+.ach-cap { font-size: 16px; color: var(--color-dim); }
+
+.foot-line { position: absolute; left: 74px; right: 74px; top: 1120px; height: 1px; background: var(--color-line); }
+.foot-url { position: absolute; left: 74px; top: 1146px; font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--color-ink); }
+.foot-note { position: absolute; left: 74px; top: 1178px; font-size: 15px; color: var(--color-faint); }
+.foot-brand { position: absolute; left: 74px; top: 1204px; font-size: 15px; color: var(--color-faint); }
+.qr { position: absolute; right: 74px; top: 1140px; }
 .sheen { pointer-events: none; opacity: 0.75; }
 </style>

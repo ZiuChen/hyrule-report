@@ -3,9 +3,11 @@ import { computed, onMounted, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { useRouter } from "vue-router"
 import { buildCardModel, renderCard, CARD_WIDTH, CARD_HEIGHT, type CardModel } from "@hyrule-report/card"
+import { encode } from "qrcode-encoder"
 import type { Report } from "@hyrule-report/botw"
 import { useReportStore } from "@/stores/report"
 import { buildLabels } from "@/lib/cardLabels"
+import { PROJECT_URL } from "@/lib/config"
 import { encodeShare } from "@/lib/share"
 import { useTheme } from "@/lib/theme"
 import { type AppLocale } from "@/i18n"
@@ -28,7 +30,8 @@ onMounted(async () => {
 
 const model = computed<CardModel | null>(() => {
   if (!report.value) return null
-  return buildCardModel(report.value, buildLabels(t, locale.value as AppLocale))
+  const base = buildCardModel(report.value, buildLabels(t, locale.value as AppLocale))
+  return { ...base, url: PROJECT_URL, qr: encode(PROJECT_URL) }
 })
 
 function loadImage(url: string | null): Promise<HTMLImageElement | null> {
@@ -101,6 +104,7 @@ async function copyLink(): Promise<void> {
         <div class="flex flex-col gap-2">
           <Button :disabled="exporting" @click="download">{{ exporting ? t("card.exporting") : t("card.export") }}</Button>
           <Button variant="outline" @click="copyLink">{{ copied ? t("card.copied") : t("card.share") }}</Button>
+          <Button variant="outline" @click="router.push({ name: 'report', params: { id: props.id } })">{{ t("card.openReport") }}</Button>
           <Button variant="ghost" @click="router.back()">{{ t("common.back") }}</Button>
         </div>
       </div>

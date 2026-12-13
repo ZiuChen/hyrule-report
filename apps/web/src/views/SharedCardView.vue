@@ -2,9 +2,10 @@
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { useRoute, useRouter } from "vue-router"
-import { buildCardModel } from "@hyrule-report/card"
 import { buildLabels } from "@/lib/cardLabels"
 import { decodeShare, modelFromShare, type SharePayload } from "@/lib/share"
+import { PROJECT_URL } from "@/lib/config"
+import { encode } from "qrcode-encoder"
 import { type AppLocale } from "@/i18n"
 import CardLive from "@/components/CardLive.vue"
 import Button from "@/components/ui/Button.vue"
@@ -20,7 +21,7 @@ const payload = computed<SharePayload | null>(() => {
 
 const model = computed(() => {
   if (!payload.value) return null
-  return modelFromShare(payload.value, buildLabels(t, locale.value as AppLocale), locale.value)
+  return modelFromShare(payload.value, buildLabels(t, locale.value as AppLocale), locale.value, PROJECT_URL, encode(PROJECT_URL))
 })
 </script>
 

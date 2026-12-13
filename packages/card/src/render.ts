@@ -109,26 +109,6 @@ function background(ctx: CanvasRenderingContext2D, w: number, h: number, p: Pale
   ctx.fillStyle = glow
   ctx.fillRect(0, 0, w, h)
 
-  ctx.save()
-  ctx.translate(w * 0.88, h * 0.1)
-  ctx.strokeStyle = p.line
-  for (const r of [140, 220, 320, 430]) {
-    ctx.lineWidth = r === 320 ? 1.4 : 0.8
-    ctx.beginPath()
-    ctx.arc(0, 0, r, 0, Math.PI * 2)
-    ctx.stroke()
-  }
-  ctx.lineWidth = 0.8
-  for (let i = 0; i < 60; i++) {
-    const a = (i / 60) * Math.PI * 2
-    const inner = i % 5 === 0 ? 140 : 152
-    ctx.beginPath()
-    ctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner)
-    ctx.lineTo(Math.cos(a) * 220, Math.sin(a) * 220)
-    ctx.stroke()
-  }
-  ctx.restore()
-
   const rand = mulberry(20261212)
   ctx.fillStyle = p.ink
   for (let i = 0; i < 1100; i++) {
@@ -227,6 +207,34 @@ function drawRupee(ctx: CanvasRenderingContext2D, rightX: number, baseline: numb
   ctx.textAlign = "left"
 }
 
+function drawGrade(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, letter: string, p: Palette): void {
+  ctx.strokeStyle = p.line
+  ctx.lineWidth = 1
+  ctx.beginPath()
+  ctx.arc(cx, cy, r + 34, 0, Math.PI * 2)
+  ctx.stroke()
+  ctx.setLineDash([1, 5])
+  ctx.beginPath()
+  ctx.arc(cx, cy, r + 16, 0, Math.PI * 2)
+  ctx.stroke()
+  ctx.setLineDash([])
+
+  ctx.fillStyle = p.panel
+  ctx.beginPath()
+  ctx.arc(cx, cy, r, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.strokeStyle = p.lineStrong
+  ctx.beginPath()
+  ctx.arc(cx, cy, r, 0, Math.PI * 2)
+  ctx.stroke()
+
+  ctx.fillStyle = p.gold
+  ctx.font = serif(700, letter.length > 1 ? 46 : 54)
+  ctx.textAlign = "center"
+  ctx.fillText(letter, cx, cy + 18)
+  ctx.textAlign = "left"
+}
+
 function drawQr(ctx: CanvasRenderingContext2D, matrix: boolean[][], x: number, y: number, size: number, p: Palette): void {
   const n = matrix.length
   const quiet = 2
@@ -251,7 +259,7 @@ function drawQr(ctx: CanvasRenderingContext2D, matrix: boolean[][], x: number, y
 
 export interface RenderOptions {
   theme?: Theme
-  images?: (CanvasImageSource | null | undefined)[]
+  images?: Record<string, CanvasImageSource | null | undefined>
 }
 
 export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = CARD_WIDTH, height = CARD_HEIGHT, opts: RenderOptions = {}): void {
@@ -262,10 +270,16 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
 
   ctx.textBaseline = "alphabetic"
 
-  /* HUD row: hearts + stamina left, rupees right */
+  /* HUD: hearts + stamina left */
   const heartsBottom = drawHearts(ctx, pad, 58, m.hearts, p)
   drawStamina(ctx, pad, heartsBottom + 10, m.stamina, p)
-  drawRupee(ctx, width - pad, 90, m.rupees, p)
+
+  /* grade medallion, top-right, rupees to its left */
+  const medalR = 58
+  const medalX = width - pad - medalR
+  const medalY = 122
+  drawGrade(ctx, medalX, medalY, medalR, m.gradeLetter, p)
+  drawRupee(ctx, medalX - medalR - 26, medalY + 10, m.rupees, p)
 
   /* brand, centred between the two HUD blocks */
   ctx.textAlign = "center"
@@ -295,16 +309,6 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
     ctx.font = sans(400, 19)
     ctx.fillText(m.hostPlaytimeCaption + " · " + m.hostPlaytimeText, pad, 338)
   }
-
-  /* slot + version, right of the hero */
-  ctx.textAlign = "right"
-  ctx.fillStyle = p.faint
-  ctx.font = sans(400, 17)
-  ctx.fillText(m.slotLabel, width - pad, 250)
-  ctx.fillStyle = p.gold
-  ctx.font = sans(500, 17)
-  ctx.fillText(m.versionLabel, width - pad, 276)
-  ctx.textAlign = "left"
 
   /* rule */
   const ruleY = 380
@@ -356,27 +360,33 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
   })
   ctx.textAlign = "left"
 
-  /* kills */
-  if (m.kills.length > 0) {
-    const killsTop = 640
+  /* kills: field monsters left, bosses right */
+  const killColW = 440
+  const colGap = 52
+  const leftX = pad
+  const rightX = pad + killColW + colGap
+  const killsTop = 620
+  const rowH = 68
+  const rowTop = killsTop + 40
+
+  const drawKillColumn = (list: typeof m.kills, x: number, caption: string, total: string): void => {
     ctx.fillStyle = p.dim
-    ctx.font = serif(500, 22)
-    ctx.letterSpacing = "3px"
-    ctx.fillText(m.killsCaption.toUpperCase(), pad, killsTop)
+    ctx.font = serif(500, 20)
+    ctx.letterSpacing = "2px"
+    ctx.fillText(caption.toUpperCase(), x, killsTop)
     ctx.letterSpacing = "0px"
     ctx.textAlign = "right"
     ctx.fillStyle = p.gold
-    ctx.font = sans(500, 20)
-    ctx.fillText(m.killTotalText, width - pad, killsTop)
+    ctx.font = sans(500, 17)
+    ctx.fillText(total, x + killColW, killsTop)
     ctx.textAlign = "left"
 
-    const rowH = 72
-    m.kills.forEach((k, i) => {
-      const y = killsTop + 40 + i * rowH
-      const cx = pad + 30
+    list.forEach((k, i) => {
+      const y = rowTop + i * rowH
+      const cx = x + 22
       const cy = y - 4
-      const r = 30
-      const img = opts.images ? opts.images[i] : null
+      const rad = 22
+      const img = opts.images ? opts.images[k.slug] : null
       if (img) {
         const iw = (img as { width?: number }).width ?? 0
         const ih = (img as { height?: number }).height ?? 0
@@ -384,50 +394,41 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
         const insetY = ih * 0.12
         ctx.save()
         ctx.beginPath()
-        ctx.arc(cx, cy, r, 0, Math.PI * 2)
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2)
         ctx.clip()
-        ctx.drawImage(img, insetX, insetY, iw - insetX * 2, ih - insetY * 2, cx - r, cy - r, r * 2, r * 2)
+        ctx.drawImage(img, insetX, insetY, iw - insetX * 2, ih - insetY * 2, cx - rad, cy - rad, rad * 2, rad * 2)
         ctx.restore()
       } else {
         ctx.fillStyle = p.panel
         ctx.beginPath()
-        ctx.arc(cx, cy, r, 0, Math.PI * 2)
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2)
         ctx.fill()
       }
       ctx.strokeStyle = p.lineStrong
       ctx.lineWidth = 1
       ctx.beginPath()
-      ctx.arc(cx, cy, r, 0, Math.PI * 2)
+      ctx.arc(cx, cy, rad, 0, Math.PI * 2)
       ctx.stroke()
 
-      const textX = pad + 72
+      const textX = x + 52
       ctx.fillStyle = p.ink
-      ctx.font = sans(500, 26)
+      ctx.font = sans(500, 22)
       let label = k.label
-      const maxLabel = 210
+      const maxLabel = killColW - 52 - 44
       while (ctx.measureText(label).width > maxLabel && label.length > 3) label = label.slice(0, -2)
       if (label !== k.label) label = label.trimEnd() + "…"
       ctx.fillText(label, textX, y + 6)
 
-      const barX = pad + 320
-      const barW = width - pad - 122 - barX
-      ctx.fillStyle = p.line
-      roundRect(ctx, barX, y - 6, barW, 6, 3)
-      ctx.fill()
-      const grad = ctx.createLinearGradient(barX, 0, barX + barW, 0)
-      grad.addColorStop(0, p.gold)
-      grad.addColorStop(1, p.goldSoft)
-      ctx.fillStyle = grad
-      roundRect(ctx, barX, y - 6, Math.max(8, barW * k.pct), 6, 3)
-      ctx.fill()
-
       ctx.textAlign = "right"
       ctx.fillStyle = p.gold
-      ctx.font = serif(700, 28)
-      ctx.fillText(String(k.n), width - pad, y + 6)
+      ctx.font = serif(700, 24)
+      ctx.fillText(String(k.n), x + killColW, y + 6)
       ctx.textAlign = "left"
     })
   }
+
+  drawKillColumn(m.kills, leftX, m.killsCaption, m.killTotalText)
+  if (m.bossKills.length > 0) drawKillColumn(m.bossKills, rightX, m.bossCaption, m.bossTotalText)
 
   /* achievements */
   const achY = 1000
@@ -461,5 +462,5 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
   ctx.fillStyle = p.faint
   ctx.font = sans(400, 15)
   ctx.fillText(m.privacyNote, pad, footY + 90)
-  ctx.fillText(m.footer, pad, footY + 116)
+  ctx.fillText(m.footer + "  ·  " + m.slotLabel + "  ·  " + m.versionLabel, pad, footY + 116)
 }

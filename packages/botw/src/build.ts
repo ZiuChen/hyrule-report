@@ -5,6 +5,7 @@ import {
 import tablesRaw from "./gen/tables.json"
 import { ACHIEVEMENTS, type AchievementInput } from "./achievements.js"
 import { scanPrivacy } from "./privacy.js"
+import { computeGrade } from "./grade.js"
 import type {
   BuildOptions, KillCount, Locale, ProgressMetric, Report, SaveFolder, SlotSummary,
 } from "./contract.js"
@@ -62,7 +63,14 @@ function hasJpegEnd(bytes: Uint8Array | undefined): boolean {
 /** Field bosses with a health bar: Hinox, Stalnox, Talus, Molduga, Molduking. */
 export const BOSS_FAMILIES = new Set(["Giant", "Golem", "Sandworm", "SandwormR"])
 
-function readKills(t: GamedataTable): { total: number; kinds: KillCount[]; bosses: KillCount[]; bossTotal: number } {
+function readKills(t: GamedataTable): {
+  total: number
+  kinds: KillCount[]
+  normal: KillCount[]
+  normalTotal: number
+  bosses: KillCount[]
+  bossTotal: number
+} {
   const kinds: KillCount[] = []
   let total = 0
   const push = (slug: string, n: number, family: string, element: string | null, rank: string | null) => {
@@ -75,7 +83,9 @@ function readKills(t: GamedataTable): { total: number; kinds: KillCount[]; bosse
   kinds.sort((a, b) => b.n - a.n)
   const bosses = kinds.filter((k) => BOSS_FAMILIES.has(k.family))
   const bossTotal = bosses.reduce((sum, k) => sum + k.n, 0)
-  return { total, kinds, bosses, bossTotal }
+  const normal = kinds.filter((k) => !BOSS_FAMILIES.has(k.family))
+  const normalTotal = normal.reduce((sum, k) => sum + k.n, 0)
+  return { total, kinds, normal, normalTotal, bosses, bossTotal }
 }
 
 export function buildReport(folder: SaveFolder, opts: BuildOptions = {}): Report {
@@ -203,6 +213,19 @@ export function buildReport(folder: SaveFolder, opts: BuildOptions = {}): Report
     progress: Math.round(a.progress(achievementInput) * 1000) / 1000
   }))
 
+  const grade = computeGrade({
+    playtimeSec,
+    shrines: progress.shrines.have,
+    towers: progress.towers.have,
+    beasts: progress.beasts.have,
+    koroks: progress.koroks.have,
+    locations: progress.locations.have,
+    compendium: progress.compendium.have,
+    kills: kills.total,
+    achievementsUnlocked: achievements.filter((a) => a.unlocked).length,
+    achievementsTotal: achievements.length
+  })
+
   return {
     schema: 1,
     game: "botw",
@@ -229,6 +252,7 @@ export function buildReport(folder: SaveFolder, opts: BuildOptions = {}): Report
     shrineStates,
     compendium: { total: COMPENDIUM_TOTAL, registered: compendiumRegistered, flags: compendiumFlags, byCategory },
     kills,
+    grade,
     achievements,
     privacy: { risks: privacy },
     slots: summaries,

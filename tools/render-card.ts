@@ -36,6 +36,8 @@ const labels: CardLabels = {
   hostPlaytime: locale === "zh-CN" ? "宿主记录" : locale === "ja" ? "ランチャー記録" : "Launcher time",
   kills: locale === "zh-CN" ? "击杀榜" : locale === "ja" ? "討伐ランキング" : "Kill board",
   killTotal: locale === "zh-CN" ? "合计 {n}" : locale === "ja" ? "合計 {n}" : "{n} defeats",
+  bosses: locale === "zh-CN" ? "Boss 击杀" : locale === "ja" ? "フィールドボス" : "Field bosses",
+  grade: "GRADE",
   achievements: locale === "zh-CN" ? "成就" : locale === "ja" ? "実績" : "Achievements",
   noUpload: locale === "zh-CN" ? "本地解析 · 零上传" : locale === "ja" ? "ローカル解析 · 送信なし" : "LOCAL · NO UPLOAD",
   slot: locale === "zh-CN" ? "档位" : locale === "ja" ? "スロット" : "Slot",
@@ -56,12 +58,15 @@ const labels: CardLabels = {
 
 const URL = "https://github.com/ZiuChen/hyrule-report"
 const model = { ...buildCardModel(report, labels), url: URL, qr: encode(URL) }
-const images = await Promise.all(
-  model.kills.map(async (k) => {
+const allKills = [...model.kills, ...model.bossKills]
+const loaded = await Promise.all(
+  allKills.map(async (k) => {
     if (!k.icon) return null
     try { return await loadImage(k.icon) } catch { return null }
   })
 )
+const images: Record<string, Awaited<ReturnType<typeof loadImage>> | null> = {}
+allKills.forEach((k, i) => { images[k.slug] = loaded[i] })
 
 const scale = 2
 const canvas = createCanvas(CARD_WIDTH * scale, CARD_HEIGHT * scale)

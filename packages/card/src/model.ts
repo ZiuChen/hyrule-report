@@ -10,6 +10,8 @@ export interface CardLabels {
   hostPlaytime: string
   kills: string
   killTotal: string
+  bosses: string
+  grade: string
   achievements: string
   noUpload: string
   slot: string
@@ -42,6 +44,10 @@ export interface CardModel {
   kills: KillModel[]
   killsCaption: string
   killTotalText: string
+  bossKills: KillModel[]
+  bossCaption: string
+  bossTotalText: string
+  gradeLetter: string
   achievementsUnlocked: number
   achievementsTotal: number
   achievementsCaption: string
@@ -51,6 +57,24 @@ export interface CardModel {
   qr: boolean[][] | null
   footer: string
   privacyNote: string
+}
+
+/** Collapse variants that share a display name (e.g. two Talus entries). */
+export function mergeKills(list: KillModel[]): KillModel[] {
+  const merged = new Map<string, KillModel>()
+  for (const k of list) {
+    const found = merged.get(k.label)
+    if (found) {
+      found.n += k.n
+      found.icon = found.icon ?? k.icon
+    } else {
+      merged.set(k.label, { ...k })
+    }
+  }
+  const out = [...merged.values()].sort((a, b) => b.n - a.n)
+  const max = out.length > 0 ? out[0].n : 1
+  for (const k of out) k.pct = max > 0 ? k.n / max : 0
+  return out
 }
 
 const RING_COLORS = ["#d8b26a", "#79e0d2", "#efcb8b", "#d8b26a", "#79e0d2", "#8fb8d8"]
@@ -81,7 +105,7 @@ export function buildCardModel(report: Report, labels: CardLabels): CardModel {
     color: RING_COLORS[i % RING_COLORS.length]
   }))
 
-  const topKills = report.kills.kinds.slice(0, 4)
+  const topKills = report.kills.normal.slice(0, 4)
   const maxKill = topKills.length > 0 ? topKills[0].n : 1
   const kills: KillModel[] = topKills.map((k) => ({
     slug: k.slug,
@@ -90,6 +114,16 @@ export function buildCardModel(report: Report, labels: CardLabels): CardModel {
     pct: maxKill > 0 ? k.n / maxKill : 0,
     icon: labels.killIcon ? labels.killIcon(k.slug) : null
   }))
+
+  const bossKills: KillModel[] = mergeKills(
+    report.kills.bosses.map((k) => ({
+      slug: k.slug,
+      label: labels.killName(k),
+      n: k.n,
+      pct: 0,
+      icon: labels.killIcon ? labels.killIcon(k.slug) : null
+    }))
+  ).slice(0, 4)
 
   return {
     title: labels.title,
@@ -106,7 +140,11 @@ export function buildCardModel(report: Report, labels: CardLabels): CardModel {
     rings,
     kills,
     killsCaption: labels.kills,
-    killTotalText: labels.killTotal.replace("{n}", String(report.kills.total)),
+    killTotalText: labels.killTotal.replace("{n}", String(report.kills.normalTotal)),
+    bossKills,
+    bossCaption: labels.bosses,
+    bossTotalText: labels.killTotal.replace("{n}", String(report.kills.bossTotal)),
+    gradeLetter: report.grade.letter,
     achievementsUnlocked: report.achievements.filter((a) => a.unlocked).length,
     achievementsTotal: report.achievements.length,
     achievementsCaption: labels.achievements,

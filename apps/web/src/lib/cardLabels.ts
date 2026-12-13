@@ -12,6 +12,8 @@ export function buildLabels(t: Composer["t"], locale: AppLocale): CardLabels {
     hostPlaytime: t("report.hostPlaytime"),
     kills: t("report.kills"),
     killTotal: t("report.killTotal", { n: "{n}" }),
+    bosses: t("report.bosses"),
+    grade: "GRADE",
     achievements: t("report.achievements"),
     noUpload: t("card.local"),
     slot: t("report.slot"),

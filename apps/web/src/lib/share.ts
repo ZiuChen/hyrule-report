@@ -1,5 +1,5 @@
 import { KOROK_TOTAL, SHRINE_TOTAL, TABLES, killDisplayName } from "@hyrule-report/botw"
-import { formatDuration, type CardModel, type CardLabels } from "@hyrule-report/card"
+import { formatDuration, mergeKills, type CardModel, type CardLabels } from "@hyrule-report/card"
 import { enemyIcon } from "@/lib/icons"
 
 export interface SharePayload {
@@ -19,6 +19,10 @@ export interface SharePayload {
   c: number
   /** top kills: [slug, count] */
   tk?: [string, number][]
+  /** top boss kills: [slug, count] */
+  tb?: [string, number][]
+  /** grade letter */
+  g?: string
 }
 
 const TOTALS = {
@@ -61,18 +65,21 @@ export function modelFromShare(p: SharePayload, labels: CardLabels, locale: stri
     id, label, have, total, pct: total > 0 ? Math.min(1, have / total) : 0, color
   })
 
-  const pairs = p.tk ?? []
-  const max = pairs.length > 0 ? pairs[0][1] : 1
-  const kills = pairs.slice(0, 4).map(([slug, n]) => {
-    const species = speciesOf(slug)
-    return {
-      slug,
-      label: killDisplayName({ ...species, slug }, locale as never),
-      n,
-      pct: max > 0 ? n / max : 0,
-      icon: enemyIcon(slug)
-    }
-  })
+  const build = (pairs: [string, number][]) => {
+    const max = pairs.length > 0 ? pairs[0][1] : 1
+    return pairs.slice(0, 4).map(([slug, n]) => {
+      const species = speciesOf(slug)
+      return {
+        slug,
+        label: killDisplayName({ ...species, slug }, locale as never),
+        n,
+        pct: max > 0 ? n / max : 0,
+        icon: enemyIcon(slug)
+      }
+    })
+  }
+  const kills = build(p.tk ?? [])
+  const bossKills = mergeKills(build(p.tb ?? []))
 
   return {
     title: labels.title,
@@ -94,6 +101,10 @@ export function modelFromShare(p: SharePayload, labels: CardLabels, locale: stri
     kills,
     killsCaption: labels.kills,
     killTotalText: labels.killTotal.replace("{n}", String(p.k)),
+    bossKills,
+    bossCaption: labels.bosses,
+    bossTotalText: labels.killTotal.replace("{n}", String(p.tb ? p.tb.reduce((s, x) => s + x[1], 0) : 0)),
+    gradeLetter: p.g ?? "-",
     achievementsUnlocked: 0,
     achievementsTotal: 0,
     achievementsCaption: labels.achievements,

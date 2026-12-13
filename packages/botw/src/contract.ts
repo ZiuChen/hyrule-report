@@ -87,7 +87,17 @@ export interface Report {
     flags: boolean[]
     byCategory: Record<string, { have: number; total: number }>
   }
-  kills: { total: number; kinds: KillCount[]; bosses: KillCount[]; bossTotal: number }
+  kills: {
+    total: number
+    /** everything, bosses included */
+    kinds: KillCount[]
+    /** field monsters only */
+    normal: KillCount[]
+    normalTotal: number
+    bosses: KillCount[]
+    bossTotal: number
+  }
+  grade: { score: number; letter: string; next: string | null; nextAt: number | null }
   achievements: Achievement[]
   privacy: { risks: PrivacyRisk[] }
   slots: SlotSummary[]

@@ -45,7 +45,7 @@ const ringDefs = computed(() => {
 const topKills = computed(() => {
   const r = report.value
   if (!r) return []
-  const top = r.kills.kinds.slice(0, 10)
+  const top = r.kills.normal.slice(0, 10)
   const max = top.length > 0 ? top[0].n : 1
   return top.map((k) => ({ ...k, name: killDisplayName(k, locale.value as AppLocale), pct: k.n / max, icon: enemyIcon(k.slug) }))
 })
@@ -178,7 +178,7 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
       <!-- kills -->
       <section class="panel ornament px-6 py-5 lg:col-span-2">
         <div class="section-title mb-1">{{ t("report.kills") }}</div>
-        <div class="mb-3 text-right text-[11px] text-gold">{{ t("report.killTotal", { n: report.kills.total }) }}</div>
+        <div class="mb-3 text-right text-[11px] text-gold">{{ t("report.killTotal", { n: report.kills.normalTotal }) }}</div>
 
         <p v-if="topKills.length === 0" class="py-8 text-center text-sm text-faint">{{ t("report.killsEmpty") }}</p>
         <div v-else class="flex flex-col">
@@ -194,10 +194,7 @@ function gotoCompare(): void { void router.push({ name: "compare" }) }
               />
               <span v-else class="h-1.5 w-1.5 rotate-45 bg-gold/70" />
             </span>
-            <span class="w-[136px] shrink-0 truncate text-[13px] text-ink">{{ k.name }}</span>
-            <span class="h-[3px] flex-1 overflow-hidden rounded-full bg-line/60">
-              <span class="block h-full rounded-full bg-gradient-to-r from-gold to-gold-soft" :style="{ width: Math.max(4, k.pct * 100) + '%' }" />
-            </span>
+            <span class="min-w-0 flex-1 truncate text-[13px] text-ink">{{ k.name }}</span>
             <span class="serif w-7 text-right text-[13px] text-gold">{{ k.n }}</span>
           </div>
         </div>

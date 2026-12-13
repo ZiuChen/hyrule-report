@@ -55,7 +55,10 @@ async function download(): Promise<void> {
     canvas.height = CARD_HEIGHT * scale
     const ctx = canvas.getContext("2d")
     if (!ctx) return
-    const images = await Promise.all(model.value.kills.map((k) => loadImage(k.icon)))
+    const all = [...model.value.kills, ...model.value.bossKills]
+    const loaded = await Promise.all(all.map((k) => loadImage(k.icon)))
+    const images: Record<string, HTMLImageElement | null> = {}
+    all.forEach((k, i) => { images[k.slug] = loaded[i] })
     ctx.scale(scale, scale)
     renderCard(ctx, model.value, CARD_WIDTH, CARD_HEIGHT, { theme: resolved.value, images })
     canvas.toBlob((blob) => {
@@ -81,7 +84,9 @@ async function copyLink(): Promise<void> {
     w: r.progress.weapons.have, k: r.kills.total,
     sh: r.progress.shrines.have, t: r.progress.towers.have, b: r.progress.beasts.have,
     ko: r.progress.koroks.have, l: r.progress.locations.have, c: r.progress.compendium.have,
-    tk: r.kills.kinds.slice(0, 4).map((x) => [x.slug, x.n] as [string, number])
+    tk: r.kills.normal.slice(0, 4).map((x) => [x.slug, x.n] as [string, number]),
+    tb: r.kills.bosses.slice(0, 4).map((x) => [x.slug, x.n] as [string, number]),
+    g: r.grade.letter
   }
   await navigator.clipboard.writeText(location.origin + location.pathname + "#/s?d=" + encodeShare(payload))
   copied.value = true

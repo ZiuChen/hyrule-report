@@ -118,14 +118,6 @@ const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
       <div class="card-scaler" :style="scalerStyle">
         <div class="card3d" :style="cardStyle">
           <div class="layer base" :style="layer(0)">
-            <svg class="compass" viewBox="0 0 900 900" fill="none">
-              <circle cx="450" cy="450" r="200" stroke="currentColor" stroke-width="1" opacity="0.55" />
-              <circle cx="450" cy="450" r="300" stroke="currentColor" stroke-width="0.8" opacity="0.35" />
-              <circle cx="450" cy="450" r="390" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 6" opacity="0.3" />
-              <g stroke="currentColor" stroke-width="0.8" opacity="0.4">
-                <path v-for="i in 60" :key="i" d="M450 250 L450 300" :transform="'rotate(' + i * 6 + ' 450 450)'" />
-              </g>
-            </svg>
             <div class="noise" />
           </div>
 
@@ -145,6 +137,9 @@ const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
               <span class="rupee-ico" />
               <span class="rupee-n">{{ model.rupees }}</span>
             </div>
+            <div class="medal">
+              <span class="medal-letter">{{ model.gradeLetter }}</span>
+            </div>
           </div>
 
           <!-- brand -->
@@ -159,10 +154,6 @@ const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
             <div class="playtime">{{ model.playtimeText }}</div>
             <div v-if="model.hostPlaytimeText" class="host">{{ model.hostPlaytimeCaption }} · {{ model.hostPlaytimeText }}</div>
             <div class="hero-rule"><span /></div>
-            <div class="corner">
-              <div class="corner-dim">{{ model.slotLabel }}</div>
-              <div class="corner-accent">{{ model.versionLabel }}</div>
-            </div>
           </div>
 
           <div class="layer" :style="layer(62)">
@@ -184,19 +175,35 @@ const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
             </div>
           </div>
 
-          <div v-if="model.kills.length" class="layer" :style="layer(40)">
-            <div class="kills-head">
-              <span class="cap">{{ model.killsCaption.toUpperCase() }}</span>
-              <span class="kills-total">{{ model.killTotalText }}</span>
+          <div class="layer" :style="layer(40)">
+            <div class="kill-col" style="left: 74px">
+              <div class="kills-head">
+                <span class="cap">{{ model.killsCaption.toUpperCase() }}</span>
+                <span class="kills-total">{{ model.killTotalText }}</span>
+              </div>
+              <div v-for="(k, i) in model.kills" :key="k.slug" class="kill-row" :style="{ top: 52 + i * 68 + 'px' }">
+                <span class="kill-ico">
+                  <img v-if="k.icon" :src="k.icon" alt="" loading="lazy" @error="(e) => ((e.target as HTMLImageElement).style.display = 'none')" />
+                  <span v-else class="kill-dot" />
+                </span>
+                <span class="kill-name">{{ k.label }}</span>
+                <span class="kill-n">{{ k.n }}</span>
+              </div>
             </div>
-            <div v-for="(k, i) in model.kills" :key="k.slug" class="kill-row" :style="{ top: 680 + i * 72 + 'px' }">
-              <span class="kill-ico">
-                <img v-if="k.icon" :src="k.icon" alt="" loading="lazy" @error="(e) => ((e.target as HTMLImageElement).style.display = 'none')" />
-                <span v-else class="kill-dot" />
-              </span>
-              <span class="kill-name">{{ k.label }}</span>
-              <span class="kill-track"><span class="kill-fill" :style="{ width: Math.max(4, k.pct * 100) + '%' }" /></span>
-              <span class="kill-n">{{ k.n }}</span>
+
+            <div v-if="model.bossKills.length" class="kill-col" style="left: 566px">
+              <div class="kills-head">
+                <span class="cap">{{ model.bossCaption.toUpperCase() }}</span>
+                <span class="kills-total">{{ model.bossTotalText }}</span>
+              </div>
+              <div v-for="(k, i) in model.bossKills" :key="k.slug" class="kill-row" :style="{ top: 52 + i * 68 + 'px' }">
+                <span class="kill-ico">
+                  <img v-if="k.icon" :src="k.icon" alt="" loading="lazy" @error="(e) => ((e.target as HTMLImageElement).style.display = 'none')" />
+                  <span v-else class="kill-dot" />
+                </span>
+                <span class="kill-name">{{ k.label }}</span>
+                <span class="kill-n">{{ k.n }}</span>
+              </div>
             </div>
           </div>
 
@@ -212,7 +219,7 @@ const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
             <div class="foot-line" />
             <div class="foot-url">{{ model.url || model.footer }}</div>
             <div class="foot-note">{{ model.privacyNote }}</div>
-            <div class="foot-brand">{{ model.footer }}</div>
+            <div class="foot-brand">{{ model.footer }} · {{ model.slotLabel }} · {{ model.versionLabel }}</div>
             <svg v-if="model.qr" class="qr" :viewBox="'0 0 ' + qrSize + ' ' + qrSize" :width="132" :height="132">
               <rect x="0" y="0" :width="qrSize" :height="qrSize" fill="var(--card-qr-plate)" />
               <path :d="qrPath" fill="var(--card-qr-ink)" />
@@ -240,7 +247,6 @@ const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
 }
 .layer { position: absolute; inset: 0; }
 .base { color: var(--color-gold); }
-.compass { position: absolute; right: -230px; top: -250px; width: 900px; height: 900px; }
 .noise {
   position: absolute; inset: 0; opacity: 0.5;
   background-image: radial-gradient(var(--card-grain) 0.5px, transparent 0.5px);
@@ -250,11 +256,25 @@ const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
 .hud-hearts { position: absolute; left: 74px; top: 58px; display: flex; flex-wrap: wrap; width: 372px; row-gap: 6px; }
 .heart { fill: var(--card-heart); }
 .hud-stamina { position: absolute; left: 74px; top: 106px; width: 300px; height: 11px; border-radius: 6px; background: var(--color-line); overflow: hidden; }
+.medal {
+  position: absolute; right: 74px; top: 64px; width: 116px; height: 116px; border-radius: 9999px;
+  background: var(--color-panel); border: 1px solid var(--color-line-strong);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 16px transparent, 0 0 0 1px transparent;
+}
+.medal::before {
+  content: ""; position: absolute; inset: -17px; border-radius: 9999px; border: 1px dashed var(--color-line);
+}
+.medal::after {
+  content: ""; position: absolute; inset: -35px; border-radius: 9999px; border: 1px solid var(--color-line);
+}
+.medal-letter { font-family: var(--font-display); font-weight: 700; font-size: 54px; color: var(--color-gold); line-height: 1; }
+.medal-letter:where(:first-letter) { letter-spacing: 0; }
 .stamina-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--card-stamina); }
 .seg { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,0.25); }
 .seg.s1 { left: 33.33%; }
 .seg.s2 { left: 66.66%; }
-.hud-rupees { position: absolute; right: 74px; top: 54px; display: flex; align-items: center; gap: 12px; }
+.hud-rupees { position: absolute; right: 216px; top: 100px; display: flex; align-items: center; gap: 12px; }
 .rupee-ico { width: 20px; height: 28px; background: var(--card-rupee); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .rupee-n { font-family: var(--font-display); font-weight: 700; font-size: 34px; color: var(--color-ink); line-height: 1; }
 
@@ -266,9 +286,6 @@ const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
 .host { position: absolute; left: 74px; top: 322px; font-size: 19px; color: var(--color-gold-soft); }
 .hero-rule { position: absolute; left: 74px; right: 74px; top: 380px; height: 1px; background: var(--color-line); }
 .hero-rule span { position: absolute; left: 0; top: -2.5px; width: 5px; height: 5px; transform: rotate(45deg); background: var(--color-gold); }
-.corner { position: absolute; right: 74px; top: 228px; text-align: right; font-size: 17px; }
-.corner-dim { color: var(--color-faint); }
-.corner-accent { margin-top: 8px; color: var(--color-gold); font-weight: 500; }
 
 .rings { position: absolute; left: 74px; right: 74px; top: 436px; display: grid; grid-template-columns: repeat(6, 1fr); }
 .ring-cell { position: relative; display: flex; flex-direction: column; align-items: center; }
@@ -278,21 +295,20 @@ const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
 .ring-total { font-size: 14px; color: var(--color-faint); }
 .ring-label { margin-top: 16px; font-size: 19px; color: var(--color-dim); }
 
-.kills-head { position: absolute; left: 74px; right: 74px; top: 618px; display: flex; justify-content: space-between; }
-.cap { font-family: var(--font-display); font-size: 22px; letter-spacing: 3px; color: var(--color-dim); }
+.kill-col { position: absolute; top: 604px; width: 440px; }
+.kills-head { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; }
+.cap { font-family: var(--font-display); font-size: 20px; letter-spacing: 2px; color: var(--color-dim); }
 .kills-total { font-size: 20px; color: var(--color-gold); }
-.kill-row { position: absolute; left: 74px; right: 74px; display: flex; align-items: center; gap: 16px; }
+.kill-row { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: 12px; }
 .kill-ico {
-  width: 60px; height: 60px; border-radius: 9999px; border: 1px solid var(--color-line-strong);
+  width: 48px; height: 48px; border-radius: 9999px; border: 1px solid var(--color-line-strong);
   display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--color-panel);
   flex-shrink: 0;
 }
 .kill-ico img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); }
 .kill-dot { width: 8px; height: 8px; transform: rotate(45deg); background: var(--color-gold); opacity: 0.7; }
-.kill-name { width: 230px; font-size: 26px; font-weight: 500; color: var(--color-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.kill-track { flex: 1; height: 6px; border-radius: 3px; background: var(--color-line); position: relative; overflow: hidden; }
-.kill-fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: linear-gradient(90deg, var(--color-gold), var(--color-gold-soft)); }
-.kill-n { width: 54px; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--color-gold); }
+.kill-name { flex: 1; min-width: 0; font-size: 22px; font-weight: 500; color: var(--color-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kill-n { width: 44px; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 24px; color: var(--color-gold); }
 
 .ach { position: absolute; left: 0; right: 0; top: 962px; text-align: center; }
 .ach-num { font-family: var(--font-display); font-weight: 700; font-size: 36px; color: var(--color-gold); }

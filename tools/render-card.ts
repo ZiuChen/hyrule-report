@@ -39,7 +39,7 @@ const labels: CardLabels = {
   bosses: locale === "zh-CN" ? "Boss 击杀" : locale === "ja" ? "フィールドボス" : "Field bosses",
   grade: "GRADE",
   achievements: locale === "zh-CN" ? "成就" : locale === "ja" ? "実績" : "Achievements",
-  noUpload: locale === "zh-CN" ? "本地解析 · 零上传" : locale === "ja" ? "ローカル解析 · 送信なし" : "LOCAL · NO UPLOAD",
+  tagline: locale === "zh-CN" ? "把《旷野之息》存档变成一张可分享的战绩卡。" : locale === "ja" ? "セーブを共有できるカードに。" : "Turn a BotW save into a shareable report card.",
   slot: locale === "zh-CN" ? "档位" : locale === "ja" ? "スロット" : "Slot",
   footer: "hyrule-report",
   chipHearts: locale === "zh-CN" ? "红心" : locale === "ja" ? "ハート" : "Hearts",

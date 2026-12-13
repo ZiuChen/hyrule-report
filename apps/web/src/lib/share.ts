@@ -114,6 +114,6 @@ export function modelFromShare(p: SharePayload, labels: CardLabels, locale: stri
     url,
     qr,
     footer: labels.footer,
-    privacyNote: labels.noUpload
+    tagline: labels.tagline
   }
 }

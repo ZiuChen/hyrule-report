@@ -92,7 +92,8 @@
     "labelWeapons": "武器",
     "subtitle": "旷野之息 · 存档体检",
     "local": "本地解析 · 零上传",
-    "openReport": "查看完整报告"
+    "openReport": "查看完整报告",
+    "tagline": "把《旷野之息》存档变成一张可分享的战绩卡。"
   },
   "compare": {
     "title": "对比",

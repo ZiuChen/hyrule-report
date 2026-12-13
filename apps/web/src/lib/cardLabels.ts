@@ -15,7 +15,7 @@ export function buildLabels(t: Composer["t"], locale: AppLocale): CardLabels {
     bosses: t("report.bosses"),
     grade: "GRADE",
     achievements: t("report.achievements"),
-    noUpload: t("card.local"),
+    tagline: t("card.tagline"),
     slot: t("report.slot"),
     footer: "hyrule-report",
     ringShrines: t("card.labelShrines"),

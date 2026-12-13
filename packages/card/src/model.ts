@@ -13,7 +13,7 @@ export interface CardLabels {
   bosses: string
   grade: string
   achievements: string
-  noUpload: string
+  tagline: string
   slot: string
   footer: string
   ringShrines: string
@@ -56,7 +56,7 @@ export interface CardModel {
   /** QR modules for the same link, bottom-right (true = dark) */
   qr: boolean[][] | null
   footer: string
-  privacyNote: string
+  tagline: string
 }
 
 /** Collapse variants that share a display name (e.g. two Talus entries). */
@@ -151,6 +151,6 @@ export function buildCardModel(report: Report, labels: CardLabels): CardModel {
     url: "",
     qr: null,
     footer: labels.footer,
-    privacyNote: labels.noUpload
+    tagline: labels.tagline
   }
 }

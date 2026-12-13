@@ -96,7 +96,25 @@ const layer = (z: number) => ({ transform: "translateZ(" + z + "px)" })
 
 const heartList = computed(() => Array.from({ length: Math.max(0, Math.min(40, Math.round(props.model.hearts))) }, (_, i) => i))
 const heartSize = computed(() => (props.model.hearts > 20 ? 22 : props.model.hearts > 10 ? 26 : 30))
-const staminaPct = computed(() => Math.max(0, Math.min(1, props.model.stamina / 3)) * 100)
+const STAMINA_RINGS = [
+  { r: 20, w: 9 },
+  { r: 31, w: 5.5 },
+  { r: 38, w: 4 }
+]
+const staminaRings = computed(() => {
+  const total = Math.max(1, Math.min(3, Math.ceil(props.model.stamina - 0.001)))
+  return STAMINA_RINGS.slice(0, total).map((ring, i) => ({
+    ...ring,
+    pct: Math.max(0, Math.min(1, props.model.stamina - i)),
+    c: 2 * Math.PI * ring.r
+  }))
+})
+const staminaTop = computed(() => {
+  const size = props.model.hearts > 20 ? 22 : props.model.hearts > 10 ? 26 : 30
+  const gap = props.model.hearts > 20 ? 5 : 7
+  const rows = Math.max(1, Math.ceil(Math.min(40, Math.round(props.model.hearts)) / 10))
+  return 58 + rows * (size * 0.86 + gap) + 6
+})
 
 const qrPath = computed(() => {
   const m = props.model.qr
@@ -129,10 +147,18 @@ const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
                 viewBox="0 0 7 6" class="heart"
               ><path :d="HEART" /></svg>
             </div>
-            <div class="hud-stamina">
-              <span class="stamina-fill" :style="{ width: staminaPct + '%' }" />
-              <i class="seg s1" /><i class="seg s2" />
-            </div>
+            <svg class="hud-stamina" :style="{ top: staminaTop + 'px' }" width="84" height="84" viewBox="0 0 84 84">
+              <g v-for="(ring, i) in staminaRings" :key="i">
+                <circle :cx="42" :cy="42" :r="ring.r" fill="none" stroke="var(--color-line)" :stroke-width="ring.w" />
+                <circle
+                  v-if="ring.pct > 0"
+                  :cx="42" :cy="42" :r="ring.r" fill="none"
+                  stroke="var(--card-stamina)" :stroke-width="ring.w" stroke-linecap="round"
+                  :stroke-dasharray="ring.c * ring.pct + ' ' + ring.c"
+                  :transform="'rotate(-90 42 42)'"
+                />
+              </g>
+            </svg>
             <div class="hud-rupees">
               <span class="rupee-ico" />
               <span class="rupee-n">{{ model.rupees }}</span>
@@ -218,11 +244,10 @@ const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
           <div class="layer" :style="layer(26)">
             <div class="foot-line" />
             <div class="foot-url">{{ model.url || model.footer }}</div>
-            <div class="foot-note">{{ model.privacyNote }}</div>
+            <div class="foot-note">{{ model.tagline }}</div>
             <div class="foot-brand">{{ model.footer }} · {{ model.slotLabel }} · {{ model.versionLabel }}</div>
-            <svg v-if="model.qr" class="qr" :viewBox="'0 0 ' + qrSize + ' ' + qrSize" :width="132" :height="132">
-              <rect x="0" y="0" :width="qrSize" :height="qrSize" fill="var(--card-qr-plate)" />
-              <path :d="qrPath" fill="var(--card-qr-ink)" />
+            <svg v-if="model.qr" class="qr" :viewBox="'-2 -2 ' + (qrSize + 4) + ' ' + (qrSize + 4)" :width="132" :height="132">
+              <path :d="qrPath" fill="var(--color-ink)" />
             </svg>
           </div>
 
@@ -255,7 +280,7 @@ const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
 
 .hud-hearts { position: absolute; left: 74px; top: 58px; display: flex; flex-wrap: wrap; width: 372px; row-gap: 6px; }
 .heart { fill: var(--card-heart); }
-.hud-stamina { position: absolute; left: 74px; top: 106px; width: 300px; height: 11px; border-radius: 6px; background: var(--color-line); overflow: hidden; }
+.hud-stamina { position: absolute; left: 74px; }
 .medal {
   position: absolute; right: 74px; top: 64px; width: 116px; height: 116px; border-radius: 9999px;
   background: var(--color-panel); border: 1px solid var(--color-line-strong);
@@ -274,16 +299,16 @@ const qrSize = computed(() => (props.model.qr ? props.model.qr.length : 1))
 .seg { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,0.25); }
 .seg.s1 { left: 33.33%; }
 .seg.s2 { left: 66.66%; }
-.hud-rupees { position: absolute; right: 216px; top: 100px; display: flex; align-items: center; gap: 12px; }
+.hud-rupees { position: absolute; right: 252px; top: 100px; display: flex; align-items: center; gap: 12px; }
 .rupee-ico { width: 20px; height: 28px; background: var(--card-rupee); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .rupee-n { font-family: var(--font-display); font-weight: 700; font-size: 34px; color: var(--color-ink); line-height: 1; }
 
 .brand { position: absolute; left: 0; right: 0; top: 60px; text-align: center; font-family: var(--font-display); font-size: 22px; letter-spacing: 6px; color: var(--color-gold); }
 .brand-sub { position: absolute; left: 0; right: 0; top: 94px; text-align: center; font-size: 15px; color: var(--color-dim); }
 
-.caption { position: absolute; left: 74px; top: 182px; font-family: var(--font-display); font-size: 24px; letter-spacing: 3px; color: var(--color-dim); }
+.caption { position: absolute; left: 74px; top: 190px; font-family: var(--font-display); font-size: 24px; letter-spacing: 3px; color: var(--color-dim); }
 .playtime { position: absolute; left: 70px; top: 212px; font-family: var(--font-display); font-weight: 700; font-size: 96px; line-height: 1.1; color: var(--color-ink); }
-.host { position: absolute; left: 74px; top: 322px; font-size: 19px; color: var(--color-gold-soft); }
+.host { position: absolute; left: 74px; top: 328px; font-size: 19px; color: var(--color-gold-soft); }
 .hero-rule { position: absolute; left: 74px; right: 74px; top: 380px; height: 1px; background: var(--color-line); }
 .hero-rule span { position: absolute; left: 0; top: -2.5px; width: 5px; height: 5px; transform: rotate(45deg); background: var(--color-gold); }
 

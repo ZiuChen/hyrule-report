@@ -92,7 +92,8 @@
     "labelWeapons": "武器",
     "subtitle": "ブレス オブ ザ ワイルド · セーブ診断",
     "local": "ローカル解析 · 送信なし",
-    "openReport": "レポートを見る"
+    "openReport": "レポートを見る",
+    "tagline": "ブレス オブ ザ ワイルドのセーブを共有できるカードに。"
   },
   "compare": {
     "title": "比較",

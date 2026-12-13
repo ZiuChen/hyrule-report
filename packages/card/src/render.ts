@@ -41,8 +41,8 @@ export const PALETTES: Record<Theme, Palette> = {
     heart: "#e5645c",
     stamina: "#8ef07a",
     rupee: "#7fd86a",
-    qrPlate: "#f4ecdd",
-    qrInk: "#0b0f10"
+    qrPlate: "transparent",
+    qrInk: "#f2e9d8"
   },
   light: {
     bg1: "#f6efe2",
@@ -59,7 +59,7 @@ export const PALETTES: Record<Theme, Palette> = {
     heart: "#bf3b33",
     stamina: "#3f8f3f",
     rupee: "#2f7a3a",
-    qrPlate: "#fffdf6",
+    qrPlate: "transparent",
     qrInk: "#2a2118"
   }
 }
@@ -157,27 +157,36 @@ function drawHearts(ctx: CanvasRenderingContext2D, x: number, y: number, hearts:
   return y + rows * (size * 0.86 + gap)
 }
 
-function drawStamina(ctx: CanvasRenderingContext2D, x: number, y: number, stamina: number, p: Palette): void {
-  const trackW = 300
-  const h = 11
-  ctx.fillStyle = p.line
-  roundRect(ctx, x, y, trackW, h, h / 2)
-  ctx.fill()
-  const pct = Math.max(0, Math.min(1, stamina / 3))
-  const w = Math.max(h, trackW * pct)
-  ctx.fillStyle = p.stamina
-  roundRect(ctx, x, y, w, h, h / 2)
-  ctx.fill()
-  // segment marks at each wheel
-  ctx.strokeStyle = "rgba(0,0,0,0.22)"
-  ctx.lineWidth = 1
-  for (let i = 1; i < 3; i++) {
-    const sx = x + (trackW / 3) * i
+/**
+ * In-game stamina gauge: one thick inner wheel, thinner wheels stacking outward
+ * as vessels are collected. Same numbers are used by the DOM card.
+ */
+export const STAMINA_RINGS = [
+  { r: 20, w: 9 },
+  { r: 31, w: 5.5 },
+  { r: 38, w: 4 }
+] as const
+
+function drawStamina(ctx: CanvasRenderingContext2D, cx: number, cy: number, stamina: number, p: Palette): void {
+  const rings = Math.max(1, Math.min(3, Math.ceil(stamina - 0.001)))
+  for (let i = 0; i < rings; i++) {
+    const ring = STAMINA_RINGS[i]
+    const pct = Math.max(0, Math.min(1, stamina - i))
+    ctx.lineWidth = ring.w
+    ctx.strokeStyle = p.line
+    ctx.lineCap = "butt"
     ctx.beginPath()
-    ctx.moveTo(sx, y + 1)
-    ctx.lineTo(sx, y + h - 1)
+    ctx.arc(cx, cy, ring.r, 0, Math.PI * 2)
+    ctx.stroke()
+    if (pct <= 0) continue
+    ctx.strokeStyle = p.stamina
+    ctx.lineCap = "round"
+    const start = -Math.PI / 2
+    ctx.beginPath()
+    ctx.arc(cx, cy, ring.r, start, start + Math.PI * 2 * pct)
     ctx.stroke()
   }
+  ctx.lineCap = "butt"
 }
 
 function drawRupee(ctx: CanvasRenderingContext2D, rightX: number, baseline: number, rupees: number, p: Palette): void {
@@ -238,14 +247,9 @@ function drawGrade(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: num
 function drawQr(ctx: CanvasRenderingContext2D, matrix: boolean[][], x: number, y: number, size: number, p: Palette): void {
   const n = matrix.length
   const quiet = 2
-  const plate = size
-  ctx.fillStyle = p.qrPlate
-  roundRect(ctx, x, y, plate, plate, 10)
-  ctx.fill()
-  const inner = plate - 16
-  const module = inner / (n + quiet * 2)
-  const offset = x + 8 + module * quiet
-  const offsetY = y + 8 + module * quiet
+  const module = size / (n + quiet * 2)
+  const offset = x + module * quiet
+  const offsetY = y + module * quiet
   ctx.fillStyle = p.qrInk
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
@@ -270,16 +274,19 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
 
   ctx.textBaseline = "alphabetic"
 
-  /* HUD: hearts + stamina left */
+  /* HUD: hearts, then the stamina wheel under them */
   const heartsBottom = drawHearts(ctx, pad, 58, m.hearts, p)
-  drawStamina(ctx, pad, heartsBottom + 10, m.stamina, p)
+  const staminaSize = m.hearts >= 20 ? 60 : m.hearts >= 10 ? 68 : 78
+  const staminaCx = pad + staminaSize / 2
+  const staminaCy = heartsBottom + 8 + staminaSize / 2
+  drawStamina(ctx, staminaCx, staminaCy, m.stamina, p)
 
   /* grade medallion, top-right, rupees to its left */
   const medalR = 58
   const medalX = width - pad - medalR
   const medalY = 122
   drawGrade(ctx, medalX, medalY, medalR, m.gradeLetter, p)
-  drawRupee(ctx, medalX - medalR - 26, medalY + 10, m.rupees, p)
+  drawRupee(ctx, medalX - medalR - 44, medalY + 10, m.rupees, p)
 
   /* brand, centred between the two HUD blocks */
   ctx.textAlign = "center"
@@ -297,17 +304,17 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
   ctx.fillStyle = p.dim
   ctx.font = serif(500, 24)
   ctx.letterSpacing = "3px"
-  ctx.fillText(m.playtimeCaption.toUpperCase(), pad, 208)
+  ctx.fillText(m.playtimeCaption.toUpperCase(), pad, 216)
   ctx.letterSpacing = "0px"
 
   ctx.fillStyle = p.ink
   ctx.font = serif(700, 96)
-  ctx.fillText(m.playtimeText, pad - 4, 300)
+  ctx.fillText(m.playtimeText, pad - 4, 306)
 
   if (m.hostPlaytimeText) {
     ctx.fillStyle = p.goldSoft
     ctx.font = sans(400, 19)
-    ctx.fillText(m.hostPlaytimeCaption + " · " + m.hostPlaytimeText, pad, 338)
+    ctx.fillText(m.hostPlaytimeCaption + " · " + m.hostPlaytimeText, pad, 344)
   }
 
   /* rule */
@@ -461,6 +468,6 @@ export function renderCard(ctx: CanvasRenderingContext2D, m: CardModel, width = 
 
   ctx.fillStyle = p.faint
   ctx.font = sans(400, 15)
-  ctx.fillText(m.privacyNote, pad, footY + 90)
+  ctx.fillText(m.tagline, pad, footY + 90)
   ctx.fillText(m.footer + "  ·  " + m.slotLabel + "  ·  " + m.versionLabel, pad, footY + 116)
 }

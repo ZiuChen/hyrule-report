@@ -4,7 +4,10 @@ Turn a *The Legend of Zelda: Breath of the Wild* save file into a **save report*
 and a **shareable 3D card**. Everything runs in the browser — the save never
 leaves your machine.
 
-[中文说明](#中文) · [Supported layouts](#supported-save-layouts) · [Data provenance](#data-provenance)
+**[Open the live app →](https://ziuchen.github.io/hyrule-report/)** ·
+[![deploy](https://github.com/ZiuChen/hyrule-report/actions/workflows/deploy.yml/badge.svg)](https://github.com/ZiuChen/hyrule-report/actions/workflows/deploy.yml)
+
+[Live demo](https://ziuchen.github.io/hyrule-report/) · [中文说明](#中文) · [Supported layouts](#supported-save-layouts) · [Data provenance](#data-provenance)
 
 - **Report**: play time, shrines / towers / Divine Beasts / Koroks / places / compendium,
   the defeat tally (80 monster types, each with its compendium portrait and its **official
@@ -129,6 +132,8 @@ path on purpose: DOM 3D cannot be screenshotted reliably.
 ## 中文
 
 把《旷野之息》存档变成一份**体检报告**和一张可分享的**3D 卡片**。全程浏览器本地解析，不上传。
+
+在线试用：[ziuchen.github.io/hyrule-report](https://ziuchen.github.io/hyrule-report/)
 
 - 报告：游玩时长、神庙/塔/神兽/呀哈哈/地点/图鉴、讨伐记录（每种最多记录 10 次，存档没有总击杀数）、红心精力卢比、收集数
 - 卡片：4:5，鼠标跟随的 3D 视差预览，导出 2160×2700 PNG

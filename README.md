@@ -8,9 +8,12 @@ leaves your machine.
 
 - **Report**: play time, shrines / towers / Divine Beasts / Koroks / places / compendium,
   the kill board (80 monster types, each with its compendium portrait and its **official
-  name**, not a guess), hearts, stamina, rupees, inventory counts. A 136-cell trial board
-  shows every shrine you cleared, entered or never found.
+  name**, not a guess), a separate field-boss board (Hinox / Talus / Molduga), hearts,
+  stamina, rupees, inventory counts. A 136-cell trial board shows every shrine you cleared,
+  entered or never found.
 - **Card**: a 4:5 card with a pointer-driven 3D parallax preview, exported to PNG at 2160×2700.
+  It opens straight after parsing: pixel hearts and a stamina bar top-left, rupees top-right,
+  the kill board in the middle, and a QR code to this repository bottom-right.
 - **Privacy scan**: tells you what the file reveals about you (device name, user id,
   exact coordinates, the save screenshot, when you last played).
 - **Compare**: keep reports locally and diff two of them.

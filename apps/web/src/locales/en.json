@@ -12,7 +12,7 @@
   },
   "home": {
     "hero": "Turn a save file into a report card",
-    "sub": "Play time, shrines, the kill board, the compendium and a privacy scan, rendered into one shareable card.",
+    "sub": "Play time, shrines, the defeat tally, the compendium and a privacy scan, rendered into one shareable card.",
     "drop": "Drop your save folder here",
     "dropHint": "or click to choose a folder",
     "single": "A single game_data.sav works too",
@@ -58,7 +58,7 @@
     "bosses": "Boss tally",
     "bossesEmpty": "No field boss defeated yet",
     "achievementsNote": "unofficial · derived from save data",
-    "killCapNote": "The game only stores up to 10 defeats per species — “10+” means maxed out."
+    "killCapNote": "The game stores only the first 10 defeats per species and no total — “10+” means maxed out."
   },
   "privacy": {
     "clean": "No obvious privacy risks",

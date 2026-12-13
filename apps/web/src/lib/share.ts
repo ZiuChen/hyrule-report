@@ -10,7 +10,6 @@ export interface SharePayload {
   st: number
   r: number
   w: number
-  k: number
   sh: number
   t: number
   b: number

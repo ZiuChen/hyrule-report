@@ -81,7 +81,7 @@ async function copyLink(): Promise<void> {
   const payload = {
     v: r.source.versionLabel, s: r.slot + 1, p: r.playtimeSec,
     h: r.player.hearts, st: Math.round(r.player.stamina * 100) / 100, r: r.player.rupees,
-    w: r.progress.weapons.have, k: r.kills.total,
+    w: r.progress.weapons.have,
     sh: r.progress.shrines.have, t: r.progress.towers.have, b: r.progress.beasts.have,
     ko: r.progress.koroks.have, l: r.progress.locations.have, c: r.progress.compendium.have,
     tk: r.kills.normal.slice(0, 4).map((x) => [x.slug, x.n] as [string, number]),
